@@ -103,11 +103,12 @@ function forlanga(lvl){
   const dens=[2,3,4,5];const d=pick(dens),n=R(1,d-1);
   const factor=lvl<=1?R(2,3):lvl===2?R(3,6):R(2,8);
   const nd=d*factor,nn=n*factor;
+  const circVis=nd<=12?`<div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(d,n,'#45765c')}<span style="font-size:1.3em">=</span>${fracCircleSVG(nd,nn,'#45765c')}</div><div class="vis-cap">${M(frac(n,d))} och ${M(frac(nn,nd))} – samma andel är färgad, bråken är lika värda.</div>`:'';
   return{q:`Förläng bråket med ${factor}: &nbsp;${M(frac(n,d)+' = '+frac('?',nd))} &nbsp;Vad ska stå istället för ?`,
     type:'num',ans:nn,
     steps:[`Att förlänga: multiplicera täljare <b>och</b> nämnare med samma tal (${factor}).`,
       `Nämnaren: ${d} × ${factor} = ${nd}. ✓`,
-      `Täljaren: ${n} × ${factor} = ${nn}.`],
+      `Täljaren: ${n} × ${factor} = ${nn}.${circVis}`],
     final:`Svar: ${nn}`};}
 
 /* ---------- 4. Förkorta bråk ---------- */
@@ -115,12 +116,13 @@ function forkorta(lvl){
   const dens=[2,3,4,5,6];const d=pick(dens);
   const factor=lvl<=1?pick([2,3]):lvl===2?pick([3,4,5]):pick([2,3,4,5]);
   const bigD=d*factor,bigN=R(1,d-1)*factor,n=bigN/factor;
+  const circVis=bigD<=12?`<div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(bigD,bigN,'#45765c')}<span style="font-size:1.3em">=</span>${fracCircleSVG(d,n,'#45765c')}</div><div class="vis-cap">${M(frac(bigN,bigD))} och ${M(frac(n,d))} – samma andel är färgad, bråken är lika värda.</div>`:'';
   return{q:`Förkorta bråket: &nbsp;${M(frac(bigN,bigD))} &nbsp;Skriv svaret t.ex. 1/3.`,
     type:'expr',ans:`${n}/${d}`,show:M(frac(n,d)),
     steps:[`Att förkorta: dela täljare <b>och</b> nämnare med samma tal.`,
       `${bigN} och ${bigD} är båda delbara med ${factor}.`,
       `${bigN} ÷ ${factor} = ${n}, &nbsp;${bigD} ÷ ${factor} = ${d}.`,
-      `Förkortningen ger ${M(frac(n,d))}.`],
+      `Förkortningen ger ${M(frac(n,d))}.${circVis}`],
     final:`Svar: ${M(frac(n,d))}`};}
 
 /* ---------- 5. Addition och subtraktion med bråk ---------- */
