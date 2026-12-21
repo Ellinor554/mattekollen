@@ -175,11 +175,11 @@ function oaktaTillBlandat(){
   const ansExpr=rem===0?String(whole):`${whole}+${rem}/${d}`;
   const circRow=fracCircleRow(d,n,'#45765c');
   const splitCap=rem===0?`<div class="vis-cap">${whole} hela cirklar = ${whole}.</div>`:`<div class="vis-cap">${whole} hela cirklar + ${rem} delar av ${d} = ${M(`${whole}${frac(rem,d)}`)}.</div>`;
-  return{q:`Skriv ${M(frac(n,d))} som blandat tal. Skriv t.ex. 2+1/3.${circRow}`,
+  return{q:`Skriv ${M(frac(n,d))} som blandad form. Skriv t.ex. 2+1/3.${circRow}`,
     type:'expr',ans:ansExpr,show:disp,
     steps:[`Dela täljaren med nämnaren: ${n} ÷ ${d} = ${whole} rest ${rem}.`,
       rem===0?`Jämnt delbart – svaret är ${whole}.`:`Heltalet är ${whole} (hela cirklar). Resten ${rem} är ny täljare med nämnaren ${d}.${circRow}${splitCap}`,
-      rem===0?'':`Blandat tal: ${M(`${whole}${frac(rem,d)}`)}.`].filter(s=>s),
+      rem===0?'':`Blandad form: ${M(`${whole}${frac(rem,d)}`)}.`].filter(s=>s),
     final:`Svar: ${disp}`};}
 
 function blandat(){
