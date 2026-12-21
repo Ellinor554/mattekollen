@@ -324,7 +324,7 @@ const TOPICS=[
 <div class="ex">${M(frac(3,4))} av 20: &nbsp;20 ÷ 4 = 5. &nbsp;3 × 5 = 15.</div>`},
 
  {id:'forlanga',
-  art:`<svg viewBox="0 0 30 23" aria-hidden="true"><text x="5" y="10" font-size="9" fill="currentColor" text-anchor="middle">1</text><path d="M1 12h8" stroke="currentColor" stroke-width="1.4"/><text x="5" y="22" font-size="9" fill="currentColor" text-anchor="middle">3</text><text x="13" y="14" font-size="9" fill="currentColor">=</text><text x="22" y="10" font-size="9" fill="currentColor" text-anchor="middle">2</text><path d="M17 12h10" stroke="currentColor" stroke-width="1.4"/><text x="22" y="22" font-size="9" fill="currentColor" text-anchor="middle">6</text></svg>`,
+  art:`<svg viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="1" width="24" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><rect x="1" y="1" width="8" height="7" rx="1" fill="currentColor"/><line x1="9" y1="2" x2="9" y2="7" stroke="currentColor" stroke-width="0.8"/><line x1="17" y1="2" x2="17" y2="7" stroke="currentColor" stroke-width="0.8"/><rect x="1" y="10" width="24" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><rect x="1" y="10" width="8" height="7" rx="1" fill="currentColor"/><line x1="5" y1="11" x2="5" y2="16" stroke="white" stroke-width="0.8" opacity="0.6"/><line x1="9" y1="11" x2="9" y2="16" stroke="currentColor" stroke-width="0.8"/><line x1="13" y1="11" x2="13" y2="16" stroke="currentColor" stroke-width="0.8"/><line x1="17" y1="11" x2="17" y2="16" stroke="currentColor" stroke-width="0.8"/><line x1="21" y1="11" x2="21" y2="16" stroke="currentColor" stroke-width="0.8"/></svg>`,
   name:'Förlänga bråk',icon:'×n',c:'#6b4f41',cl:'#f0e8e2',
   lv:[[(lvl)=>forlanga(1)],[(lvl)=>forlanga(2)],[(lvl)=>forlanga(3)]],
   levels:{n:5,names:['Faktor 2–3','Faktor 3–6','Blandat']},
@@ -336,7 +336,7 @@ ${M(frac(1,3)+' = '+frac('1·4','3·4')+' = '+frac(4,12))} (förlängd med 4)</d
 <p>Man förlänger för att få gemensam nämnare inför addition, subtraktion eller jämförelse.</p>`},
 
  {id:'forkorta',
-  art:`<svg viewBox="0 0 30 23" aria-hidden="true"><text x="5" y="10" font-size="9" fill="currentColor" text-anchor="middle">4</text><path d="M1 12h8" stroke="currentColor" stroke-width="1.4"/><text x="5" y="22" font-size="9" fill="currentColor" text-anchor="middle">6</text><text x="13" y="14" font-size="9" fill="currentColor">=</text><text x="22" y="10" font-size="9" fill="currentColor" text-anchor="middle">2</text><path d="M17 12h10" stroke="currentColor" stroke-width="1.4"/><text x="22" y="22" font-size="9" fill="currentColor" text-anchor="middle">3</text></svg>`,
+  art:`<svg viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="1" width="24" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><rect x="1" y="1" width="16" height="7" rx="1" fill="currentColor"/><line x1="5" y1="2" x2="5" y2="7" stroke="white" stroke-width="0.8" opacity="0.6"/><line x1="9" y1="2" x2="9" y2="7" stroke="white" stroke-width="0.8" opacity="0.6"/><line x1="13" y1="2" x2="13" y2="7" stroke="white" stroke-width="0.8" opacity="0.6"/><line x1="17" y1="2" x2="17" y2="7" stroke="currentColor" stroke-width="0.8"/><line x1="21" y1="2" x2="21" y2="7" stroke="currentColor" stroke-width="0.8"/><rect x="1" y="10" width="24" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><rect x="1" y="10" width="16" height="7" rx="1" fill="currentColor"/><line x1="9" y1="11" x2="9" y2="16" stroke="white" stroke-width="0.8" opacity="0.6"/><line x1="17" y1="11" x2="17" y2="16" stroke="currentColor" stroke-width="0.8"/></svg>`,
   name:'Förkorta bråk',icon:'÷n',c:'#9a7c58',cl:'#f3ece1',
   lv:[[(lvl)=>forkorta(1)],[(lvl)=>forkorta(2)],[(lvl)=>forkorta(3)]],
   levels:{n:5,names:['Dividera med 2–3','Dividera med 3–5','Enklaste form']},
@@ -377,7 +377,7 @@ ${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
 <div class="ex">${M(frac(1,2)+' + '+frac(1,3))}: MGN = 6 → ${M(frac(3,6)+' + '+frac(2,6)+' = '+frac(5,6))}</div>`},
 
  {id:'blandat',
-  art:`<svg viewBox="0 0 30 24" aria-hidden="true"><text x="4" y="17" font-size="14" fill="currentColor">2</text><text x="21" y="10" font-size="9" fill="currentColor" text-anchor="middle">1</text><path d="M16 12h10" stroke="currentColor" stroke-width="1.4"/><text x="21" y="22" font-size="9" fill="currentColor" text-anchor="middle">3</text></svg>`,
+  art:`<svg viewBox="0 0 22 20" aria-hidden="true"><circle cx="6" cy="10" r="5" fill="currentColor"/><circle cx="16" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M16,10 L16,5 A5,5,0,1,1,11.67,12.5 Z" fill="currentColor"/></svg>`,
   name:'Bråkform och blandad form',icon:'2⅓',c:'#6e7a66',cl:'#eaede4',
   lv:[[blandat,oaktaTillBlandat],[blandat,oaktaTillBlandat],[blandat,oaktaTillBlandat]],
   levels:{n:5,names:['Bråkform','Blandad form','Blandat']},
