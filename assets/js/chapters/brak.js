@@ -391,7 +391,7 @@ ${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
 <div class="ex">${M('3'+frac(2,5))}: 3 × 5 + 2 = 17 → ${M(frac(17,5))}</div>`},
 
  {id:'dec',
-  art:`<svg viewBox="0 0 30 22" aria-hidden="true"><text x="1" y="10" font-size="8" fill="currentColor">3</text><path d="M1 12h8" stroke="currentColor" stroke-width="1.4"/><text x="1" y="21" font-size="8" fill="currentColor">4</text><text x="11" y="14" font-size="9" fill="currentColor">=</text><text x="17" y="15" font-size="9" fill="currentColor">0,75</text></svg>`,
+  art:`<svg viewBox="0 0 26 20" aria-hidden="true"><circle cx="6" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6,10 L6,4.5 A5.5,5.5,0,1,1,0.5,10 Z" fill="currentColor"/><path d="M13,10 L15,10 M14,8.5 L15.5,10 L14,11.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="17" y="6" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="17" y="6" width="6" height="8" rx="1" fill="currentColor"/></svg>`,
   name:'Bråkform och decimalform',icon:'0,5',c:'#3e5a4b',cl:'#e3ebe5',
   lv:[[brakTillDec,decTillBrak],[brakTillDec,decTillBrak],[brakTillDec,decTillBrak]],
   levels:{n:5,names:['Enkla bråk','Tiondelar','Blandat']},
