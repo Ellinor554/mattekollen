@@ -40,6 +40,14 @@ function barSegSVG(nSeg,mFilled,color){
     g+=`<rect x="${x.toFixed(1)}" y="${pad}" width="${segW.toFixed(1)}" height="${H-2*pad}" rx="${rx.toFixed(1)}" fill="${i<mFilled?color:'none'}" stroke="${color}" stroke-width="1.2"/>`;}
   return g+'</svg>';}
 
+function marbleRowSVG(red,blue){
+  const r=9,gap=5,pad=4,tot=red+blue;
+  const W=tot*(2*r+gap)-gap+2*pad,H=2*r+2*pad;
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${red} röda och ${blue} blå kulor">`;
+  for(let i=0;i<tot;i++){const cx=pad+r+i*(2*r+gap),cy=pad+r;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${i<red?'#9a4f3d':'#5b7fa6'}"/>`;}
+  return g+'</svg>';}
+
 /* =====================================================================
    Uppgiftsgeneratorer
    ===================================================================== */
@@ -308,9 +316,9 @@ function procentAvAntal(){
 /* ---------- 11. Sannolikhet ---------- */
 function sannolEnkel(){
   const scenarios=[
-    ()=>{const target=R(1,6);return{q:`Du kastar en vanlig tärning (siffror 1–6). Vad är sannolikheten att få ${target}? Skriv t.ex. 1/6.`,fav:1,tot:6};},
-    ()=>{const red=R(1,4),blue=R(1,4),tot=red+blue;const color=Math.random()<0.5?'röd':'blå';return{q:`I en påse finns ${red} röda och ${blue} blå kulor. Vad är sannolikheten att plocka upp en ${color} kula? Skriv t.ex. 2/5.`,fav:color==='röd'?red:blue,tot};},
-    ()=>{const d=pick([4,5,6,8,10]),win=R(1,d-1);return{q:`En snurra är delad i ${d} lika delar. ${win} av delarna är gröna. Vad är sannolikheten att snurran stannar på grönt? Skriv t.ex. 1/4.`,fav:win,tot:d};}];
+    ()=>{const target=R(1,6);return{q:`Du kastar en vanlig tärning (siffror 1–6). Vad är sannolikheten att få ${target}? Skriv t.ex. 1/6.<div class="vis" style="margin:12px 0">${barSegSVG(6,1,C1)}<p class="vis-cap">1 av 6 möjliga sidor</p></div>`,fav:1,tot:6};},
+    ()=>{const red=R(1,4),blue=R(1,4),tot=red+blue;const color=Math.random()<0.5?'röd':'blå';return{q:`I en påse finns ${red} röda och ${blue} blå kulor. Vad är sannolikheten att plocka upp en ${color} kula? Skriv t.ex. 2/5.<div class="vis" style="margin:12px 0">${marbleRowSVG(red,blue)}<p class="vis-cap">${red} röda + ${blue} blå = ${tot} kulor totalt</p></div>`,fav:color==='röd'?red:blue,tot};},
+    ()=>{const d=pick([4,5,6,8,10]),win=R(1,d-1);return{q:`En snurra är delad i ${d} lika delar. ${win} av delarna är gröna. Vad är sannolikheten att snurran stannar på grönt? Skriv t.ex. 1/4.<div class="vis" style="margin:12px 0">${fracCircleSVG(d,win,C1)}<p class="vis-cap">${win} av ${d} delar är gröna</p></div>`,fav:win,tot:d};}];
   const {q,fav,tot}=pick(scenarios)();const g2=gcd(fav,tot),rn=fav/g2,rd=tot/g2;
   return{q,type:'expr',ans:`${rn}/${rd}`,show:M(frac(rn,rd)),
     steps:[`Räkna hur många sätt det kan hända: <b>${fav}</b>.`,
@@ -322,7 +330,7 @@ function sannolKomplement(){
   const d=pick([4,5,6,8,10]),win=R(1,d-1),lose=d-win;
   const g2=gcd(lose,d),rn=lose/g2,rd=d/g2;
   const gw=gcd(win,d),wn=win/gw,wd=d/gw;
-  return{q:`En snurra har ${d} lika delar. ${win} delar är röda. Vad är sannolikheten att <b>inte</b> landa på rött? Skriv t.ex. 2/3.`,
+  return{q:`En snurra har ${d} lika delar. ${win} delar är röda. Vad är sannolikheten att <b>inte</b> landa på rött? Skriv t.ex. 2/3.<div class="vis" style="margin:12px 0">${fracCircleSVG(d,win,C2)}<p class="vis-cap">${win} röda av ${d} delar</p></div>`,
     type:'expr',ans:`${rn}/${rd}`,show:M(frac(rn,rd)),
     steps:[`Räkna de röda delarna: <b>${win}</b> av <b>${d}</b> delar är röda.`,
       `De delar som <b>inte</b> är röda: ${d} − ${win} = <b>${lose}</b> delar.`,
