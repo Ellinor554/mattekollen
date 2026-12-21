@@ -310,22 +310,6 @@ const TOPICS=[
 <p>Dela helheten i lika delar, ta sedan det antal täljaren säger.</p>
 <div class="ex">${M(frac(3,4))} av 20: &nbsp;20 ÷ 4 = 5. &nbsp;3 × 5 = 15.</div>`},
 
- {id:'jamfora',
-  art:`<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="8" cy="13" r="6" fill="#dfe8d6" stroke="currentColor" stroke-width="1.5"/><path d="M8 7A6 6 0 0 1 14 13H8Z" fill="#45765c"/><circle cx="19" cy="13" r="6" fill="#ede6dd" stroke="currentColor" stroke-width="1.5"/><path d="M19 7A6 6 0 0 1 25 13H19Z" fill="#9a4f3d"/><path d="M19 7A6 6 0 0 0 13 13H19Z" fill="#9a4f3d"/></svg>`,
-  name:'Storleksjämföra bråk',icon:'<>',c:'#5e7f78',cl:'#e4ecea',
-  lv:[[compareSamNamnare],[compareSamNamnare,compareOlikaNamnare],[compareOlikaNamnare]],
-  levels:{n:5,names:['Samma nämnare','Olika nämnare','Blandat']},
-  theory:`<h3>Samma nämnare</h3>
-<p>Jämför bara täljarna.</p>
-<div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(5,2,C1)}<span style="font-size:1.2em">&lt;</span>${fracCircleSVG(5,4,C2)}</div>
-<div class="ex">${M(frac(2,5)+' < '+frac(4,5))} eftersom 2 < 4.</div>
-<h3>Olika nämnare – hitta MGN</h3>
-<p>Förläng till gemensam nämnare (MGN = minsta gemensamma nämnare).</p>
-<div class="ex">Jämför ${M(frac(1,3))} och ${M(frac(1,2))}. &nbsp;MGN = 6.<br>
-${M(frac(1,3)+' = '+frac(2,6)+'  och  '+frac(1,2)+' = '+frac(3,6))}<br>
-${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
-<div style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(3,1,C1)}<span>&lt;</span>${fracCircleSVG(2,1,C2)}</div></div>`},
-
  {id:'forlanga',
   art:`<svg viewBox="0 0 28 22" aria-hidden="true"><text x="2" y="10" font-size="9" fill="currentColor">1</text><path d="M2 12h7" stroke="currentColor" stroke-width="1.4"/><text x="2" y="21" font-size="9" fill="currentColor">3</text><text x="11" y="14" font-size="9" fill="currentColor">=</text><text x="17" y="10" font-size="9" fill="currentColor">4</text><path d="M16 12h11" stroke="currentColor" stroke-width="1.4"/><text x="17" y="21" font-size="9" fill="currentColor">12</text></svg>`,
   name:'Förlänga bråk',icon:'×n',c:'#6b4f41',cl:'#f0e8e2',
@@ -349,6 +333,22 @@ ${M(frac(1,3)+' = '+frac('1·4','3·4')+' = '+frac(4,12))} (förlängd med 4)</d
 <div class="vis" style="display:flex;gap:16px;align-items:center;margin:8px 0">${fracCircleSVG(8,6,C1)}<span>=</span>${fracCircleSVG(4,3,C1)}</div>
 <p>Ett bråk är i <b>enklaste form</b> när täljaren och nämnaren bara har 1 som gemensam faktor.</p>
 <div class="ex">${M(frac(12,16))} → dela med 4 → ${M(frac(3,4))} (enklaste form, GGD = 4)</div>`},
+
+ {id:'jamfora',
+  art:`<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="8" cy="13" r="6" fill="#dfe8d6" stroke="currentColor" stroke-width="1.5"/><path d="M8 7A6 6 0 0 1 14 13H8Z" fill="#45765c"/><circle cx="19" cy="13" r="6" fill="#ede6dd" stroke="currentColor" stroke-width="1.5"/><path d="M19 7A6 6 0 0 1 25 13H19Z" fill="#9a4f3d"/><path d="M19 7A6 6 0 0 0 13 13H19Z" fill="#9a4f3d"/></svg>`,
+  name:'Storleksjämföra bråk',icon:'<>',c:'#5e7f78',cl:'#e4ecea',
+  lv:[[compareSamNamnare],[compareSamNamnare,compareOlikaNamnare],[compareOlikaNamnare]],
+  levels:{n:5,names:['Samma nämnare','Olika nämnare','Blandat']},
+  theory:`<h3>Samma nämnare</h3>
+<p>Jämför bara täljarna.</p>
+<div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(5,2,C1)}<span style="font-size:1.2em">&lt;</span>${fracCircleSVG(5,4,C2)}</div>
+<div class="ex">${M(frac(2,5)+' < '+frac(4,5))} eftersom 2 < 4.</div>
+<h3>Olika nämnare – hitta MGN</h3>
+<p>Förläng till gemensam nämnare (MGN = minsta gemensamma nämnare).</p>
+<div class="ex">Jämför ${M(frac(1,3))} och ${M(frac(1,2))}. &nbsp;MGN = 6.<br>
+${M(frac(1,3)+' = '+frac(2,6)+'  och  '+frac(1,2)+' = '+frac(3,6))}<br>
+${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
+<div style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(3,1,C1)}<span>&lt;</span>${fracCircleSVG(2,1,C2)}</div></div>`},
 
  {id:'addsub',
   art:`<svg viewBox="0 0 30 22" aria-hidden="true"><text x="1" y="10" font-size="8" fill="currentColor">1</text><path d="M1 12h8" stroke="currentColor" stroke-width="1.4"/><text x="1" y="21" font-size="8" fill="currentColor">5</text><text x="10" y="14" font-size="9" fill="currentColor">+</text><text x="16" y="10" font-size="8" fill="currentColor">2</text><path d="M15 12h9" stroke="currentColor" stroke-width="1.4"/><text x="16" y="21" font-size="8" fill="currentColor">5</text></svg>`,
