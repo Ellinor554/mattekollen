@@ -173,7 +173,7 @@ function oaktaTillBlandat(){
 function blandat(){
   const dens=[3,4,5,6,8];const d=pick(dens),whole=R(1,4),rem=R(1,d-1);
   const n=whole*d+rem;
-  return{q:`Skriv ${M(`${whole}${frac(rem,d)}`)} som oäkta bråk. Skriv t.ex. 7/4.`,
+  return{q:`Skriv ${M(`${whole}${frac(rem,d)}`)} som bråkform. Skriv t.ex. 7/4.`,
     type:'expr',ans:`${n}/${d}`,show:M(frac(n,d)),
     steps:[`Multiplicera heltalet med nämnaren: ${whole} × ${d} = ${whole*d}.`,
       `Lägg till täljaren: ${whole*d} + ${rem} = ${n}.`,
@@ -367,14 +367,14 @@ ${M(frac(1,3)+' = '+frac('1·4','3·4')+' = '+frac(4,12))} (förlängd med 4)</d
   art:`<svg viewBox="0 0 28 22" aria-hidden="true"><text x="1" y="18" font-size="12" fill="currentColor">2</text><text x="13" y="10" font-size="8" fill="currentColor">1</text><path d="M12 12h9" stroke="currentColor" stroke-width="1.4"/><text x="13" y="21" font-size="8" fill="currentColor">3</text></svg>`,
   name:'Bråkform och blandad form',icon:'2⅓',c:'#6e7a66',cl:'#eaede4',
   lv:[[blandat,oaktaTillBlandat],[blandat,oaktaTillBlandat],[blandat,oaktaTillBlandat]],
-  levels:{n:5,names:['Oäkta bråk','Blandade tal','Blandat']},
-  theory:`<h3>Oäkta bråk och blandade tal</h3>
-<p>Ett <b>oäkta bråk</b> har täljaren ≥ nämnaren: ${M(frac(7,3))}.<br>
-Ett <b>blandat tal</b> har ett heltal + ett äkta bråk: ${M('2'+frac(1,3))}.</p>
+  levels:{n:5,names:['Bråkform','Blandad form','Blandat']},
+  theory:`<h3>Bråkform och blandad form</h3>
+<p><b>Bråkform</b> – täljaren är större än nämnaren: ${M(frac(7,3))}.<br>
+<b>Blandad form</b> – ett heltal och ett bråk: ${M('2'+frac(1,3))}.</p>
 <div class="vis" style="display:flex;gap:8px;align-items:center;margin:8px 0">${fracCircleSVG(3,3,C1)}${fracCircleSVG(3,3,C1)}${fracCircleSVG(3,1,C1)}<span>= ${M(frac(7,3))} = ${M('2'+frac(1,3))}</span></div>
-<h3>Oäkta → blandat</h3>
+<h3>Bråkform → blandad form</h3>
 <div class="ex">${M(frac(11,4))}: 11 ÷ 4 = 2 rest 3 → ${M('2'+frac(3,4))}</div>
-<h3>Blandat → oäkta</h3>
+<h3>Blandad form → bråkform</h3>
 <div class="ex">${M('3'+frac(2,5))}: 3 × 5 + 2 = 17 → ${M(frac(17,5))}</div>`},
 
  {id:'dec',
