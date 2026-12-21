@@ -39,24 +39,25 @@ function hundredSquareSVG(pct){
 /* ---------- 1. Grunderna i bråk ---------- */
 function grundLasCircle(){
   const dens=[2,3,4,5,6,8],d=pick(dens),n=R(1,d-1);
+  const circLabels=`<div class="vis" style="display:flex;gap:16px;align-items:center;margin:8px 0">${fracCircleSVG(d,n)}<div><div>Nämnare = <b>${d}</b> (totalt antal delar)</div><div style="margin-top:6px">Täljare = <b>${n}</b> (färgade delar)</div></div></div>`;
   return{q:`Vad är bråket som är färgat? Skriv t.ex. 2/5.<div class="vis" style="margin:12px 0">${fracCircleSVG(d,n)}</div>`,
     type:'expr',ans:`${n}/${d}`,show:M(frac(n,d)),
-    steps:[`Cirkeln är delad i ${d} lika delar. Det är <b>nämnaren</b>: ${d}.`,
-      `${n} delar är färgade. Det är <b>täljaren</b>: ${n}.`,
+    steps:[`Cirkeln är delad i ${d} lika delar. Det är <b>nämnaren</b>: ${d}. ${n} delar är färgade – det är <b>täljaren</b>: ${n}.${circLabels}`,
       `Bråket: ${M(frac(n,d))}.`],
     final:`Svar: ${M(frac(n,d))}`};}
 
 function grundTaljarenNamnaren(){
   const dens=[2,3,4,5,6],d=pick(dens),n=R(1,d);
   const ask=pick(['taljare','namnare']);
+  const circ=`<div class="vis" style="margin:8px 0">${fracCircleSVG(d,n)}</div><div class="vis-cap">Cirkeln är delad i ${d} delar – ${n} är färgade.</div>`;
   if(ask==='taljare'){
     return{q:`Cirkeln är delad i ${d} delar. Hur många delar är färgade?<div class="vis" style="margin:10px 0">${fracCircleSVG(d,n)}</div>`,
       type:'num',ans:n,
-      steps:[`Räkna de färgade delarna: ${n} stycken. Det är täljaren.`],
+      steps:[`Räkna de färgade delarna: ${n} stycken. Det är täljaren.${circ}`],
       final:`Svar: ${n}`};}
   return{q:`${M(frac(n,d))} av en cirkel är färgad. Cirkeln är delad i lika delar. Hur många delar är det totalt?`,
     type:'num',ans:d,
-    steps:[`Nämnaren i ${M(frac(n,d))} är ${d}. Det anger antalet delar totalt.`],
+    steps:[`Nämnaren i ${M(frac(n,d))} är ${d}. Det anger antalet delar totalt.${circ}`],
     final:`Svar: ${d}`};}
 
 function grundDelAvAntalEnkel(){
@@ -64,9 +65,10 @@ function grundDelAvAntalEnkel(){
   const [n,d]=pick(fracs);const mult=pick([2,3,4,5,6,8,10]);const total=d*mult;const ans=n*mult;
   const names=['Sara','Omar','Lea','Elias','Nora','Liam','Maja'];const nm=pick(names);
   const items=pick(['äpplen','karameller','stjärnor','kulor','böcker']);
+  const circ=`<div class="vis" style="display:flex;gap:16px;align-items:center;margin:8px 0">${fracCircleSVG(d,n)}<div><div>${M(frac(n,d))}: ta ${n} av ${d} lika delar.</div></div></div>`;
   return{q:`${nm} har ${total} ${items}. ${nm} ger bort ${M(frac(n,d))} av dem. Hur många ${items} är det?`,
     type:'num',ans,
-    steps:[`${M(frac(n,d))} av ${total}: dela i ${d} lika delar, sedan ta ${n} av dem.`,
+    steps:[`${M(frac(n,d))} av ${total}: dela i ${d} lika delar, sedan ta ${n} av dem.${circ}`,
       `${total} ÷ ${d} = ${mult} (en del).`,
       `${n} delar: ${n} × ${mult} = ${ans}.`],
     final:`Svar: ${ans} ${items}`};}
@@ -76,9 +78,10 @@ function compareSamNamnare(){
   const dens=[3,4,5,6,8,10],d=pick(dens);
   let a,b;do{a=R(1,d);b=R(1,d);}while(a===b);
   const sym=a>b?'>':'<';
+  const circVis=`<div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(d,a,'#45765c')}<span style="font-size:1.5em;font-weight:bold">${sym}</span>${fracCircleSVG(d,b,'#9a4f3d')}</div><div class="vis-cap">${a} färgade delar ${sym} ${b} färgade delar – nämnaren (${d}) är samma.</div>`;
   return{q:`Vilket tecken passar? Skriv <b>&gt;</b>, <b>&lt;</b> eller <b>=</b>.<div style="font-size:1.3em;margin:12px 0">${M(frac(a,d)+' ? '+frac(b,d))}</div><div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(d,a,'#45765c')}<span style="font-size:1.2em">?</span>${fracCircleSVG(d,b,'#9a4f3d')}</div>`,
     type:'text',ans:[sym],show:sym,
-    steps:[`Nämnarna är lika (${d}), jämför täljarna: ${a} ${sym} ${b}.`,
+    steps:[`Nämnarna är lika (${d}), jämför bara täljarna: ${a} ${sym} ${b}.${circVis}`,
       `Alltså ${M(frac(a,d)+' '+sym+' '+frac(b,d))}.`],
     final:`Svar: ${sym}`};}
 
@@ -87,10 +90,11 @@ function compareOlikaNamnare(){
   const [a,b,c,d]=pick(pairs);
   const sym=(a/b)>(c/d)?'>':(a/b)<(c/d)?'<':'=';
   const mg=lcm(b,d),f1=mg/b,f2=mg/d,a2=a*f1,c2=c*f2;
+  const extCirc=mg<=12?`<div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(mg,a2,'#45765c')}<span>${M(frac(a2,mg))}</span><span style="font-size:1.5em;font-weight:bold">${sym}</span>${fracCircleSVG(mg,c2,'#9a4f3d')}<span>${M(frac(c2,mg))}</span></div><div class="vis-cap">Nu är nämnarna lika – jämför bara de färgade delarna.</div>`:'';
   return{q:`Vilket tecken passar? Skriv <b>&gt;</b>, <b>&lt;</b> eller <b>=</b>.<div style="font-size:1.3em;margin:12px 0">${M(frac(a,b)+' ? '+frac(c,d))}</div><div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(b,a,'#45765c')}<span style="font-size:1.2em">?</span>${fracCircleSVG(d,c,'#9a4f3d')}</div>`,
     type:'text',ans:[sym],show:sym,
     steps:[`Olika nämnare (${b} och ${d}) – vi behöver gemensam nämnare. MGN = ${mg}.`,
-      `Förläng: ${M(frac(a,b)+' = '+frac(a2,mg))} och ${M(frac(c,d)+' = '+frac(c2,mg))}.`,
+      `Förläng: ${M(frac(a,b)+' = '+frac(a2,mg))} och ${M(frac(c,d)+' = '+frac(c2,mg))}.${extCirc}`,
       `Jämför täljarna: ${a2} ${sym} ${c2}. Alltså ${M(frac(a,b)+' '+sym+' '+frac(c,d))}.`],
     final:`Svar: ${sym}`};}
 
@@ -163,21 +167,24 @@ function oaktaTillBlandat(){
   const whole=Math.floor(n/d),rem=n%d;
   const disp=rem===0?M(`${whole}`):M(`${whole}${frac(rem,d)}`);
   const ansExpr=rem===0?String(whole):`${whole}+${rem}/${d}`;
-  return{q:`Skriv ${M(frac(n,d))} som blandat tal. Skriv t.ex. 2+1/3.${fracCircleRow(d,n,'#45765c')}`,
+  const circRow=fracCircleRow(d,n,'#45765c');
+  const splitCap=rem===0?`<div class="vis-cap">${whole} hela cirklar = ${whole}.</div>`:`<div class="vis-cap">${whole} hela cirklar + ${rem} delar av ${d} = ${M(`${whole}${frac(rem,d)}`)}.</div>`;
+  return{q:`Skriv ${M(frac(n,d))} som blandat tal. Skriv t.ex. 2+1/3.${circRow}`,
     type:'expr',ans:ansExpr,show:disp,
     steps:[`Dela täljaren med nämnaren: ${n} ÷ ${d} = ${whole} rest ${rem}.`,
-      rem===0?`Jämnt delbart – svaret är ${whole}.`:`Heltalet är ${whole}. Resten ${rem} är ny täljare med nämnaren ${d}.`,
+      rem===0?`Jämnt delbart – svaret är ${whole}.`:`Heltalet är ${whole} (hela cirklar). Resten ${rem} är ny täljare med nämnaren ${d}.${circRow}${splitCap}`,
       rem===0?'':`Blandat tal: ${M(`${whole}${frac(rem,d)}`)}.`].filter(s=>s),
     final:`Svar: ${disp}`};}
 
 function blandat(){
   const dens=[3,4,5,6,8];const d=pick(dens),whole=R(1,4),rem=R(1,d-1);
   const n=whole*d+rem;
-  return{q:`Skriv ${M(`${whole}${frac(rem,d)}`)} som bråkform. Skriv t.ex. 7/4.`,
+  const circRow=fracCircleRow(d,n,'#45765c');
+  return{q:`Skriv ${M(`${whole}${frac(rem,d)}`)} som bråkform. Skriv t.ex. 7/4.${circRow}`,
     type:'expr',ans:`${n}/${d}`,show:M(frac(n,d)),
-    steps:[`Multiplicera heltalet med nämnaren: ${whole} × ${d} = ${whole*d}.`,
-      `Lägg till täljaren: ${whole*d} + ${rem} = ${n}.`,
-      `Nämnaren är kvar: ${M(frac(n,d))}.`],
+    steps:[`Multiplicera heltalet med nämnaren: ${whole} × ${d} = ${whole*d}.<div class="vis-cap">${whole} hela cirklar × ${d} delar per cirkel = ${whole*d} delar.</div>`,
+      `Lägg till de kvarvarande delarna: ${whole*d} + ${rem} = ${n}.`,
+      `Nämnaren är kvar: ${M(frac(n,d))}.${circRow}<div class="vis-cap">Totalt ${n} delar av storlek ${M(frac(1,d))} = ${M(frac(n,d))}.</div>`],
     final:`Svar: ${M(frac(n,d))}`};}
 
 /* ---------- 7. Bråkform och decimalform ---------- */
