@@ -239,10 +239,18 @@ function welcome(){markActive(null);setColors({c:CH.c||'#45765c',cl:'#e6eee6'});
 
 function openTopic(id){const T=TOPIC[id];S.topic=id;S.lvl=1;S.lvlRight=0;S.lastGen=null;S.count=0;S.streak=0;S.right=0;S.tried=0;markActive(id);setColors(T);
   main.innerHTML=`
+  <div class="topic-head"><div class="th-txt"><div class="kicker">Område ${TOPICS.indexOf(T)+1} av ${TOPICS.length}</div><h1>${T.name}</h1></div></div>
+  <section class="panel explain" id="explainPanel"><h2>Förklaring</h2><div id="explain">${T.theory}</div>
+  <div class="p-actions"><button class="btn primary" id="startBtn">Starta övningar →</button></div></section>`;
+  document.getElementById('startBtn').onclick=startPractice;
+  window.scrollTo(0,0);}
+
+function startPractice(){const T=TOPIC[S.topic];
+  main.innerHTML=`
   <div class="topic-head"><div class="th-txt"><div class="kicker">Område ${TOPICS.indexOf(T)+1} av ${TOPICS.length}</div><h1>${T.name}</h1></div>
   <div class="modes seg" role="tablist" aria-label="Läge">
     <button class="mode active on" id="mPractice" role="tab" aria-selected="true">Övning</button>
-    <button class="mode" id="mQuiz" role="tab" aria-selected="false" title="20 uppgifter utan hjälp">Förhör</button>
+    <button class="mode" id="mQuiz" role="tab" aria-selected="false">Förhör</button>
     <button class="mode" id="mTheory" role="tab" aria-selected="false">Förklaring</button>
   </div></div>
   <section class="panel" id="practice">
@@ -258,7 +266,7 @@ function openTopic(id){const T=TOPIC[id];S.topic=id;S.lvl=1;S.lvlRight=0;S.lastG
   document.getElementById('nextBtn').onclick=newTask;
   document.getElementById('helpBtn').onclick=()=>{showSteps();};
   document.getElementById('ans').addEventListener('keydown',e=>{if(e.key==='Enter'){S.solved?newTask():doCheck();}});
-  document.getElementById('mQuiz').onclick=()=>openQuiz([id],TOPIC[id].name,'Förhör');
+  document.getElementById('mQuiz').onclick=()=>openQuiz([S.topic],T.name,'Förhör');
   document.getElementById('mPractice').onclick=()=>{document.getElementById('practice').scrollIntoView({behavior:'smooth'});document.getElementById('ans').focus();};
   document.getElementById('mTheory').onclick=()=>{showTheory();document.getElementById('explainPanel').scrollIntoView({behavior:'smooth'});};
   newTask();window.scrollTo(0,0);
