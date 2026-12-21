@@ -132,17 +132,19 @@ function addSubSam(){
   if(isAdd){
     const s=a+b,g2=gcd(s,d),rn=s/g2,rd=d/g2;
     const step3=rn!==s?`Förkorta om möjligt: ${M(frac(s,d)+' = '+frac(rn,rd))}.`:`Svaret är redan i enklaste form.`;
+    const circVis=d<=6&&s<=d?`<div class="vis" style="display:flex;gap:10px;align-items:center;margin:8px 0">${fracCircleSVG(d,a,'#45765c')}<span style="font-size:1.2em">+</span>${fracCircleSVG(d,b,'#9a4f3d')}<span style="font-size:1.2em">=</span>${fracCircleSVG(d,s,'#6b4f41')}</div><div class="vis-cap">${a} + ${b} = ${s} delar av ${d}.</div>`:'';
     return{q:`Beräkna: ${M(frac(a,d)+' + '+frac(b,d)+' =')} Skriv t.ex. 1/3.`,
       type:'expr',ans:`${rn}/${rd}`,show:M(frac(rn,rd)),
-      steps:[`Samma nämnare – addera täljarna: ${a} + ${b} = ${s}.`,step3],
+      steps:[`Samma nämnare – addera täljarna: ${a} + ${b} = ${s}.${circVis}`,step3],
       final:`Svar: ${M(frac(rn,rd))}`};}
   const big=Math.max(a,b),small=Math.min(a,b),diff=big-small;
   if(diff===0){return addSubSam();}
   const g2=gcd(diff,d),rn=diff/g2,rd=d/g2;
   const step3=rn!==diff?`Förkorta: ${M(frac(diff,d)+' = '+frac(rn,rd))}.`:`Svaret är redan i enklaste form.`;
+  const circVis=d<=6?`<div class="vis" style="display:flex;gap:10px;align-items:center;margin:8px 0">${fracCircleSVG(d,big,'#45765c')}<span style="font-size:1.2em">−</span>${fracCircleSVG(d,small,'#9a4f3d')}<span style="font-size:1.2em">=</span>${fracCircleSVG(d,diff,'#6b4f41')}</div><div class="vis-cap">${big} − ${small} = ${diff} delar av ${d}.</div>`:'';
   return{q:`Beräkna: ${M(frac(big,d)+' − '+frac(small,d)+' =')} Skriv t.ex. 1/4.`,
     type:'expr',ans:`${rn}/${rd}`,show:M(frac(rn,rd)),
-    steps:[`Samma nämnare – subtrahera täljarna: ${big} − ${small} = ${diff}.`,step3],
+    steps:[`Samma nämnare – subtrahera täljarna: ${big} − ${small} = ${diff}.${circVis}`,step3],
     final:`Svar: ${M(frac(rn,rd))}`};}
 
 function addSubOlika(){
@@ -155,11 +157,13 @@ function addSubOlika(){
   const [bigN,bigD,smN,smD]=n1*f1>=n2*f2?[n1,d1,n2,d2]:[n2,d2,n1,d1];
   const op=isAdd?'+':'−';const fq=isAdd?`${frac(n1,d1)} + ${frac(n2,d2)}`:`${frac(bigN,bigD)} − ${frac(smN,smD)}`;
   const e1=isAdd?n1*f1:n1*f1>=n2*f2?n1*f1:n2*f2,e2=isAdd?n2*f2:Math.min(n1*f1,n2*f2);
+  const extCirc=mg<=10?`<div class="vis" style="display:flex;gap:10px;align-items:center;margin:8px 0">${fracCircleSVG(mg,n1*f1,'#45765c')}<span style="font-size:1.2em">${op}</span>${fracCircleSVG(mg,n2*f2,'#9a4f3d')}</div><div class="vis-cap">Nu har båda ${mg} delar – täljarna kan ${isAdd?'adderas':'subtraheras'}.</div>`:'';
+  const resCirc=mg<=10&&sumNum<=mg?`<div class="vis" style="display:flex;gap:10px;align-items:center;margin:8px 0">${fracCircleSVG(mg,e1,'#45765c')}<span style="font-size:1.2em">${op}</span>${fracCircleSVG(mg,e2,'#9a4f3d')}<span style="font-size:1.2em">=</span>${fracCircleSVG(mg,sumNum,'#6b4f41')}</div>`:'';
   return{q:`Beräkna: ${M(fq+' =')} Skriv t.ex. 1/3.`,
     type:'expr',ans:`${rn}/${rd}`,show:M(frac(rn,rd)),
     steps:[`Olika nämnare (${d1} och ${d2}). MGN = ${mg}.`,
-      `Förläng: ${M(frac(n1,d1)+'='+frac(n1*f1,mg))} och ${M(frac(n2,d2)+'='+frac(n2*f2,mg))}.`,
-      `${isAdd?'Addera':'Subtrahera'}: ${M(frac(e1,mg)+' '+op+' '+frac(e2,mg)+' = '+frac(sumNum,mg))}.`,
+      `Förläng: ${M(frac(n1,d1)+'='+frac(n1*f1,mg))} och ${M(frac(n2,d2)+'='+frac(n2*f2,mg))}.${extCirc}`,
+      `${isAdd?'Addera':'Subtrahera'}: ${M(frac(e1,mg)+' '+op+' '+frac(e2,mg)+' = '+frac(sumNum,mg))}.${resCirc}`,
       rn!==sumNum?`Förkorta: ${M(frac(sumNum,mg)+' = '+frac(rn,rd))}.`:``
     ].filter(s=>s),final:`Svar: ${M(frac(rn,rd))}`};}
 
