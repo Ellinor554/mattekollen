@@ -239,12 +239,12 @@ function welcome(){markActive(null);setColors({c:CH.c||'#45765c',cl:'#e6eee6'});
 
 function openTopic(id){const T=TOPIC[id];S.topic=id;S.lvl=1;S.lvlRight=0;S.lastGen=null;S.count=0;S.streak=0;S.right=0;S.tried=0;markActive(id);setColors(T);
   main.innerHTML=`
-  <div class="topic-head"><div class="th-txt"><div class="kicker">Område ${TOPICS.indexOf(T)+1} av ${TOPICS.length}</div><h1>${T.name}</h1></div><div class="th-art" style="background:${T.cl};color:${T.c}" aria-hidden="true">${T.art||T.icon}</div></div>
+  <div class="topic-head"><div class="th-txt"><div class="kicker">Område ${TOPICS.indexOf(T)+1} av ${TOPICS.length}</div><h1>${T.name}</h1></div>
   <div class="modes seg" role="tablist" aria-label="Läge">
     <button class="mode active on" id="mPractice" role="tab" aria-selected="true">Övning</button>
     <button class="mode" id="mQuiz" role="tab" aria-selected="false" title="20 uppgifter utan hjälp">Förhör</button>
     <button class="mode" id="mTheory" role="tab" aria-selected="false">Förklaring</button>
-  </div>
+  </div></div>
   <section class="panel" id="practice">
     <div class="p-top"><span class="badge" id="qnum"></span><span class="stats" id="stats"></span></div>
     <div class="question" id="q"></div>
