@@ -32,6 +32,14 @@ function hundredSquareSVG(pct){
     g+=`<rect x="${pad+c*s}" y="${pad+r*s}" width="${s-1}" height="${s-1}" fill="${n<pct?'#45765c':'#f5f0e8'}" stroke="#aaa" stroke-width="0.5"/>`;
   }}return g+'</svg>';}
 
+function barSegSVG(nSeg,mFilled,color){
+  const W=120,H=30,pad=2,gap=2;
+  const segW=(W-2*pad-(nSeg-1)*gap)/nSeg;
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${mFilled} av ${nSeg} delar färgade">`;
+  for(let i=0;i<nSeg;i++){const x=pad+i*(segW+gap);const rx=Math.min(3,segW/3);
+    g+=`<rect x="${x.toFixed(1)}" y="${pad}" width="${segW.toFixed(1)}" height="${H-2*pad}" rx="${rx.toFixed(1)}" fill="${i<mFilled?color:'none'}" stroke="${color}" stroke-width="1.2"/>`;}
+  return g+'</svg>';}
+
 /* =====================================================================
    Uppgiftsgeneratorer
    ===================================================================== */
@@ -217,6 +225,25 @@ function procentFranRutnat(){
   return{q:`Hur många procent är färgade? (100 rutor totalt)<div class="vis" style="margin:12px 0">${hundredSquareSVG(pct)}</div>`,
     type:'num',ans:pct,
     steps:[`Rutnätet har 100 rutor. Procent = "per hundra".`,`Räkna de färgade rutorna: ${pct} stycken.`,`Det är ${pct}%.`],
+    final:`Svar: ${pct}%`};}
+
+function procentFranCirkel(){
+  const combos=[[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[3,5,60],[4,5,80],[1,10,10],[3,10,30],[7,10,70]];
+  const [n,d,pct]=pick(combos);
+  return{q:`Hur många procent är färgat?<div class="vis" style="margin:12px 0">${fracCircleSVG(d,n,C1)}</div>`,
+    type:'num',ans:pct,
+    steps:[`Cirkeln är delad i ${d} lika delar och ${n} av dem är färgade – det är ${M(frac(n,d))}.`,
+      `${M(frac(n,d))} × 100 = ${pct}%.`],
+    final:`Svar: ${pct}%`};}
+
+function procentFranStapel(){
+  const combos=[[2,1,50],[4,1,25],[4,3,75],[5,1,20],[5,2,40],[5,3,60],[5,4,80],[10,1,10],[10,3,30],[10,7,70]];
+  const [d,n,pct]=pick(combos);
+  const bar=barSegSVG(d,n,C1);
+  return{q:`Hur många procent är färgat?<div class="vis" style="margin:12px 0">${bar}</div>`,
+    type:'num',ans:pct,
+    steps:[`Stapeln är delad i ${d} lika delar och ${n} av dem är färgade – det är ${M(frac(n,d))}.`,
+      `${M(frac(n,d))} × 100 = ${pct}%.`],
     final:`Svar: ${pct}%`};}
 
 function procentOmvandla(){
@@ -407,8 +434,8 @@ ${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
  {id:'procent',
   art:`<svg viewBox="0 0 26 26" aria-hidden="true"><text x="13" y="17" text-anchor="middle" font-size="13" fill="currentColor" font-weight="bold">%</text></svg>`,
   name:'Procent',icon:'%',c:'#45765c',cl:'#dfe8d6',
-  lv:[[procentFranRutnat],[procentFranRutnat,procentOmvandla],[procentOmvandla]],
-  levels:{n:5,names:['100-rutenät','Procent och bråk','Procent och decimal']},
+  lv:[[procentFranRutnat,procentFranCirkel,procentFranStapel],[procentFranCirkel,procentFranStapel,procentOmvandla],[procentOmvandla]],
+  levels:{n:5,names:['Avläs från bild','Procent och bråk','Omvandla']},
   theory:`<h3>Vad är procent?</h3>
 <p><b>Procent</b> (%) betyder "per hundra". 1% = en hundradel.</p>
 <div class="vis" style="margin:8px 0">${hundredSquareSVG(25)}<br><small>25 av 100 rutor = 25%</small></div>
