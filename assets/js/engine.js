@@ -231,7 +231,7 @@ function markActive(id){sb.querySelectorAll('.topic-btn').forEach(b=>b.classList
 function welcome(){markActive(null);setColors({c:CH.c||'#45765c',cl:'#e6eee6'});main.innerHTML=`
   <section class="ch-intro"><div><div class="kicker">${esc(G.name)}</div><h1>${esc(CH.name)}</h1><p>Välj ett område. Där kan du öva med nya uppgifter, läsa förklaringar med bilder och förhöra dig själv.</p></div>
   <div class="ch-intro-art${CH.dark?' dark':''}" style="background:${CH.bg}">${artOf(CH)}</div></section>
-  <div class="area-grid">${TOPICS.map((T,i)=>`<button class="area-tile" data-open="${T.id}"><span class="at-ico" style="background:${T.cl};color:${T.c}">${T.art||T.icon}</span><span class="at-txt"><span class="kick">Område ${i+1}</span><b>${T.name}</b><span class="d">${T.desc}</span></span></button>`).join('')}</div>
+  <div class="area-grid">${TOPICS.map((T,i)=>`<button class="area-tile" data-open="${T.id}"><span class="at-ico" style="background:${T.cl};color:${T.c}">${T.art||T.icon}</span><span class="at-txt"><span class="kick">Område ${i+1}</span><b>${T.name}</b></span></button>`).join('')}</div>
   <div class="howto"><div><b>Övning</b>Nya uppgifter varje gång. Fastnar du kan du visa en förklaring steg för steg.</div>
   <div><b>Förhör</b>20 uppgifter utan hjälp. Du får ditt resultat i slutet.</div>
   <div><b>Provläge</b>20 blandade uppgifter från alla områden – som ett riktigt prov.</div></div>`;
@@ -239,7 +239,7 @@ function welcome(){markActive(null);setColors({c:CH.c||'#45765c',cl:'#e6eee6'});
 
 function openTopic(id){const T=TOPIC[id];S.topic=id;S.lvl=1;S.lvlRight=0;S.lastGen=null;S.count=0;S.streak=0;S.right=0;S.tried=0;markActive(id);setColors(T);
   main.innerHTML=`
-  <div class="topic-head"><div class="th-txt"><div class="kicker">Område ${TOPICS.indexOf(T)+1} av ${TOPICS.length}</div><h1>${T.name}</h1><p>${T.desc}</p></div><div class="th-art" style="background:${T.cl};color:${T.c}" aria-hidden="true">${T.art||T.icon}</div></div>
+  <div class="topic-head"><div class="th-txt"><div class="kicker">Område ${TOPICS.indexOf(T)+1} av ${TOPICS.length}</div><h1>${T.name}</h1></div><div class="th-art" style="background:${T.cl};color:${T.c}" aria-hidden="true">${T.art||T.icon}</div></div>
   <div class="modes seg" role="tablist" aria-label="Läge">
     <button class="mode active on" id="mPractice" role="tab" aria-selected="true">Övning</button>
     <button class="mode" id="mQuiz" role="tab" aria-selected="false" title="20 uppgifter utan hjälp">Förhör</button>
