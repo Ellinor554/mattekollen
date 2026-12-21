@@ -261,7 +261,7 @@ function startPractice(){const T=TOPIC[S.topic];
     <div class="feedback" id="fb"></div>
     <div class="p-actions"><button class="btn ghost" id="helpBtn">${ICON.bulb} Visa förklaring</button><button class="btn" id="nextBtn">Ny uppgift →</button></div>
   </section>
-  <section class="panel explain" id="explainPanel"><h2>Förklaring</h2><div id="explain"></div></section>`;
+  <section class="panel explain" id="explainPanel" hidden><h2>Förklaring</h2><div id="explain"></div></section>`;
   document.getElementById('checkBtn').onclick=doCheck;
   document.getElementById('nextBtn').onclick=newTask;
   document.getElementById('helpBtn').onclick=()=>{showSteps();};
@@ -282,7 +282,8 @@ function newTask(){const T=TOPIC[S.topic],lvl=T.levels?S.lvl:1,G=gensFor(T,lvl);
   document.getElementById('hint').textContent=HINT[S.task.type]||'';
   const fb=document.getElementById('fb');fb.className='feedback';fb.textContent='';
   document.getElementById('checkBtn').disabled=false;
-  updateStats();showTheory();a.focus({preventScroll:true});}
+  const ep=document.getElementById('explainPanel');if(ep)ep.hidden=true;
+  updateStats();a.focus({preventScroll:true});}
 function doCheck(){if(S.solved)return;const a=document.getElementById('ans'),fb=document.getElementById('fb');const r=check(S.task,a.value);
   if(r.ok===null){fb.className='feedback info';fb.textContent=r.msg;return;}
   if(!S.attempted){S.attempted=true;S.tried++;}
@@ -293,8 +294,8 @@ function doCheck(){if(S.solved)return;const a=document.getElementById('ans'),fb=
     const T=TOPIC[S.topic];if(T.levels&&S.lvl<nLevels(T)&&!S.usedHelp){S.lvlRight++;updateLevels();if(S.lvlRight>=T.levels.n){const done=S.lvl;S.lvl++;logLevel(S.topic,S.lvl);S.lvlRight=0;S.lastGen=null;fb.innerHTML=pick(['Rätt!','Snyggt!','Helt rätt!','Bra jobbat!'])+' Tryck Enter för nästa uppgift.';updateLevels();}}}
   else{S.streak=0;a.className='ans bad';fb.className='feedback bad';fb.innerHTML=(r.msg||'Inte riktigt.')+' Försök igen – eller tryck på <b>Visa förklaring</b>.';}
   updateStats();}
-function showTheory(){document.getElementById('explain').innerHTML=TOPIC[S.topic].theory;}
-function showSteps(){S.usedHelp=true;if(S.shown===0)S.shown=1;renderSteps();document.getElementById('explainPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+function showTheory(){const ep=document.getElementById('explainPanel');if(ep)ep.hidden=false;document.getElementById('explain').innerHTML=TOPIC[S.topic].theory;}
+function showSteps(){S.usedHelp=true;if(S.shown===0)S.shown=1;const ep=document.getElementById('explainPanel');if(ep)ep.hidden=false;renderSteps();ep.scrollIntoView({behavior:'smooth',block:'start'});}
 function renderSteps(){const t=S.task,all=[...t.steps,t.final],n=Math.min(S.shown,all.length);
   const hasVis=all.some(x=>x.includes('class="vis'));
   document.getElementById('explain').innerHTML=`<div class="steps-head"><h3>Så här kan du lösa uppgiften</h3>${hasVis?`<label class="switch"><input type="checkbox" id="visT"${VIS?' checked':''}><span class="sw" aria-hidden="true"></span>Visuellt stöd</label>`:''}</div><div class="recap">${t.q}</div>
