@@ -405,7 +405,7 @@ ${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
 <tr><th>Decimal</th><td>0,5</td><td>0,25</td><td>0,1</td><td>0,75</td><td>0,2</td></tr></table>`},
 
  {id:'samband',
-  art:`<svg viewBox="0 0 28 22" aria-hidden="true"><text x="1" y="10" font-size="7" fill="currentColor">3/4</text><text x="8" y="17" font-size="8" fill="currentColor">=</text><text x="14" y="21" font-size="7" fill="currentColor">0,75</text><text x="8" y="9" font-size="8" fill="currentColor">=</text><text x="14" y="12" font-size="7" fill="currentColor">75%</text></svg>`,
+  art:`<svg viewBox="0 0 28 22" aria-hidden="true"><circle cx="14" cy="3" r="2.5" fill="currentColor"/><circle cx="3" cy="19" r="2.5" fill="currentColor"/><circle cx="25" cy="19" r="2.5" fill="currentColor"/><line x1="14" y1="5.5" x2="4.5" y2="17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="5.5" x2="23.5" y2="17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="5.5" y1="19" x2="22.5" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
   name:'Samband bråk, decimal och procent',icon:'↔',c:'#6b4f41',cl:'#f0e8e2',
   lv:[[sambandTask],[sambandTask],[sambandTask]],
   levels:{n:5,names:['Enkla samband','Fler former','Blandat']},
