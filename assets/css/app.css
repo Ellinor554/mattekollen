@@ -52,9 +52,9 @@
   .p-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .badge{background:var(--cl);color:var(--c);font-weight:700;padding:4px 12px;border-radius:99px;font-size:.85rem}
   .stats{color:var(--muted);font-size:.88rem}
-  .question{font-size:1.3rem;margin:6px 0 18px}
+  .question{font-size:1.5rem;line-height:1.7;margin:6px 0 18px;padding:16px 0;min-height:90px}
   .big{font-size:1.65rem;display:block;margin-top:8px}
-  .m{font-family:var(--math);font-size:1.12em;white-space:nowrap}
+  .m{font-family:var(--math);font-size:1.2em;white-space:nowrap}
   .m i{font-style:italic}
   .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.05}
   .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
