@@ -246,7 +246,7 @@ function openTopic(id){const T=TOPIC[id];S.topic=id;S.lvl=1;S.lvlRight=0;S.lastG
     <button class="mode" id="mTheory" role="tab" aria-selected="false">Förklaring</button>
   </div>
   <section class="panel" id="practice">
-    <div class="p-top"><span class="badge" id="qnum"></span><span class="stats" id="stats"></span></div>${T.levels?`<div class="levels" id="levels">${T.levels.names.map((nm,i)=>`<button class="lvl" data-l="${i+1}"><span>Nivå ${i+1}</span>${nm}</button>`).join('')}<div class="lvl-prog" id="lvlProg"></div></div>`:''}
+    <div class="p-top"><span class="badge" id="qnum"></span><span class="stats" id="stats"></span></div>
     <div class="question" id="q"></div>
     <div class="answer-row"><input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ditt svar"><button class="btn primary" id="checkBtn">Kontrollera</button></div>
     <div class="fmt-hint" id="hint"></div>
@@ -254,7 +254,6 @@ function openTopic(id){const T=TOPIC[id];S.topic=id;S.lvl=1;S.lvlRight=0;S.lastG
     <div class="p-actions"><button class="btn ghost" id="helpBtn">${ICON.bulb} Visa förklaring</button><button class="btn" id="nextBtn">Ny uppgift →</button></div>
   </section>
   <section class="panel explain" id="explainPanel"><h2>Förklaring</h2><div id="explain"></div></section>`;
-  if(T.levels)document.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>{S.lvl=+b.dataset.l;S.lvlRight=0;S.lastGen=null;newTask();});
   document.getElementById('checkBtn').onclick=doCheck;
   document.getElementById('nextBtn').onclick=newTask;
   document.getElementById('helpBtn').onclick=()=>{showSteps();};
@@ -264,8 +263,7 @@ function openTopic(id){const T=TOPIC[id];S.topic=id;S.lvl=1;S.lvlRight=0;S.lastG
   document.getElementById('mTheory').onclick=()=>{showTheory();document.getElementById('explainPanel').scrollIntoView({behavior:'smooth'});};
   newTask();window.scrollTo(0,0);
 }
-function updateLevels(){const T=TOPIC[S.topic];if(!T.levels)return;document.querySelectorAll('.lvl').forEach(b=>b.classList.toggle('on',+b.dataset.l===S.lvl));
-  const pr=document.getElementById('lvlProg');pr.innerHTML=S.lvl<nLevels(T)?`${[...Array(T.levels.n)].map((_,i)=>`<i class="${i<S.lvlRight?'f':''}"></i>`).join('')}<span>${S.lvlRight} av ${T.levels.n} rätt för att gå vidare till nivå ${S.lvl+1}</span>`:`<span>${T.levels.top||'Högsta nivån'}</span>`;}
+function updateLevels(){}
 function updateStats(){document.getElementById('stats').innerHTML=`Rätt i rad: <b>${S.streak}</b> &nbsp;·&nbsp; Rätt: <b>${S.right}</b> av ${S.tried}`;}
 function newTask(){const T=TOPIC[S.topic],lvl=T.levels?S.lvl:1,G=gensFor(T,lvl);let g;do{g=pick(G);}while(G.length>1&&g===S.lastGen);S.lastGen=g;
   S.task=g(lvl);updateLevels();S.count++;S.attempted=false;S.usedHelp=false;S.solved=false;S.shown=0;
@@ -284,7 +282,7 @@ function doCheck(){if(S.solved)return;const a=document.getElementById('ans'),fb=
     if(!S.usedHelp&&S.streak>=0){S.streak++;}S.right++;if(!S.usedHelp)logPractice(S.topic,S.lvl);
     fb.className='feedback ok';fb.innerHTML=pick(['Rätt!','Snyggt!','Helt rätt!','Bra jobbat!'])+(S.usedHelp?' Nu kan du prova en ny uppgift på egen hand.':' Tryck Enter för nästa uppgift.');
     document.getElementById('checkBtn').disabled=true;
-    const T=TOPIC[S.topic];if(T.levels&&S.lvl<nLevels(T)&&!S.usedHelp){S.lvlRight++;updateLevels();if(S.lvlRight>=T.levels.n){const done=S.lvl;S.lvl++;logLevel(S.topic,S.lvl);S.lvlRight=0;S.lastGen=null;fb.innerHTML=T.levels.up||`Rätt! Du klarar nivå ${done}. Nästa uppgift är på <b>nivå ${S.lvl}: ${T.levels.names[S.lvl-1]}</b>.`;updateLevels();}}}
+    const T=TOPIC[S.topic];if(T.levels&&S.lvl<nLevels(T)&&!S.usedHelp){S.lvlRight++;updateLevels();if(S.lvlRight>=T.levels.n){const done=S.lvl;S.lvl++;logLevel(S.topic,S.lvl);S.lvlRight=0;S.lastGen=null;fb.innerHTML=pick(['Rätt!','Snyggt!','Helt rätt!','Bra jobbat!'])+' Tryck Enter för nästa uppgift.';updateLevels();}}}
   else{S.streak=0;a.className='ans bad';fb.className='feedback bad';fb.innerHTML=(r.msg||'Inte riktigt.')+' Försök igen – eller tryck på <b>Visa förklaring</b>.';}
   updateStats();}
 function showTheory(){document.getElementById('explain').innerHTML=TOPIC[S.topic].theory;}
