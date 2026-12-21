@@ -300,9 +300,9 @@ function renderSteps(){const t=S.task,all=[...t.steps,t.final],n=Math.min(S.show
   const hasVis=all.some(x=>x.includes('class="vis'));
   document.getElementById('explain').innerHTML=`<div class="steps-head"><h3>Så här kan du lösa uppgiften</h3>${hasVis?`<label class="switch"><input type="checkbox" id="visT"${VIS?' checked':''}><span class="sw" aria-hidden="true"></span>Visuellt stöd</label>`:''}</div><div class="recap">${t.q}</div>
    <ol class="steps">${all.slice(0,n).map((s,i)=>`<li class="${i===all.length-1?'final':''}">${s}</li>`).join('')}</ol>
-   <div class="p-actions">${n<all.length?`<button class="btn primary" id="stepNext">Visa nästa steg</button><button class="btn" id="stepAll">Visa alla steg</button>`:''}
+   <div class="p-actions">${n<all.length?`<button class="btn primary" id="stepNext">Visa nästa steg</button>`:''}
    <button class="btn" id="backTheory">Visa teori för området</button></div>`;
-  const sn=document.getElementById('stepNext');if(sn){sn.onclick=()=>{S.shown++;renderSteps();};document.getElementById('stepAll').onclick=()=>{S.shown=all.length;renderSteps();};}
+  const sn=document.getElementById('stepNext');if(sn){sn.onclick=()=>{S.shown++;renderSteps();};}
   document.getElementById('backTheory').onclick=showTheory;
   const vt=document.getElementById('visT');if(vt)vt.onchange=()=>{VIS=vt.checked;document.body.classList.toggle('novis',!VIS);try{localStorage.setItem('matte-vis',VIS?'1':'0');}catch(e){}};}
 
