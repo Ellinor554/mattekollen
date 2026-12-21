@@ -96,7 +96,7 @@ function check(task,input){
     if(eq&&task.terms&&countTerms(tokenize(stripUnits(s)))>task.terms)return{ok:false,msg:'Värdet stämmer, men uttrycket går att förenkla mer.'};
     return{ok:eq};}
 }
-const HINT={num:'Svara med ett tal.',expr:'Skriv ett uttryck, t.ex. 3x + 2 (du behöver inte skriva enhet).',point:'Skriv som (x, y), t.ex. (2, 7).',text:''};
+const HINT={num:'',expr:'',point:'',text:''};
 
 /* ---------- Ritfunktioner ---------- */
 function gridSVG(pts,k,opt){opt=opt||{};const mn=opt.min??0,mx=opt.max??8,full=mn<0,s=full?21:30,pad=full?24:32,n=mx-mn,W=pad*2+n*s,H=W;
