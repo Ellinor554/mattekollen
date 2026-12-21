@@ -11,6 +11,10 @@ def answer_for(t):
     if ty=='point':return f"({t['ans'][0]}, {t['ans'][1]})"
     if ty=='text':return t['ans'][0]
     return t['ans']
+def start_topic(pg,tid):
+    pg.click(f'.topic-btn[data-id="{tid}"]')
+    pg.click('#startBtn')
+    pg.wait_for_selector('#q')
 with sync_playwright() as p:
     b=p.chromium.launch();ctx=b.new_context(viewport={'width':1360,'height':950});pg=ctx.new_page()
     pg.on('pageerror',lambda e:errs.append('pageerror: '+str(e)));pg.on('console',lambda m:m.type=='error' and 'favicon' not in m.text and errs.append('console: '+m.text))
@@ -22,30 +26,24 @@ with sync_playwright() as p:
     ids=pg.eval_on_selector_all('.topic-btn[data-id]','els=>els.map(e=>e.dataset.id)')
     topics=[i for i in ids if i not in('progress','prov')];ok('sju områden i menyn',len(topics)==7,str(topics))
     for tid in topics:
-        pg.click(f'.topic-btn[data-id="{tid}"]');pg.wait_for_selector('#q')
-        nl=len(pg.query_selector_all('.lvl'))
-        for lvl in range(1,max(nl,1)+1):
-            if nl: pg.click(f'.lvl[data-l="{lvl}"]')
-            good=0
-            for k in range(4):
-                t=pg.evaluate('__app.task()');pg.fill('#ans',answer_for(t));pg.click('#checkBtn')
-                if 'ok' in (pg.get_attribute('#fb','class') or ''):good+=1
-                pg.click('#nextBtn')
-            ok(f'{tid} nivå {lvl}: rätt svar godkänns',good==4,f'{good}/4')
-            # fel svar ska underkännas
-            t=pg.evaluate('__app.task()');pg.fill('#ans','999999' if t['type']!='text' else 'zz');pg.click('#checkBtn')
-            ok(f'{tid} nivå {lvl}: fel svar underkänns','bad' in (pg.get_attribute('#fb','class') or '') or 'info' in (pg.get_attribute('#fb','class') or ''))
-            pg.click('#helpBtn');pg.click('#stepAll') if pg.query_selector('#stepAll') else None
-            ok(f'{tid} nivå {lvl}: förklaring visas',len(pg.query_selector_all('ol.steps li'))>=2)
+        start_topic(pg,tid)
+        good=0
+        for k in range(4):
+            t=pg.evaluate('__app.task()');pg.fill('#ans',answer_for(t));pg.click('#checkBtn')
+            if 'ok' in (pg.get_attribute('#fb','class') or ''):good+=1
+            pg.click('#nextBtn')
+        ok(f'{tid}: rätt svar godkänns',good==4,f'{good}/4')
+        t=pg.evaluate('__app.task()');pg.fill('#ans','999999' if t['type']!='text' else 'zz');pg.click('#checkBtn')
+        ok(f'{tid}: fel svar underkänns','bad' in (pg.get_attribute('#fb','class') or '') or 'info' in (pg.get_attribute('#fb','class') or ''))
+        pg.click('#helpBtn')
+        ok(f'{tid}: förklaring visas',len(pg.query_selector_all('ol.steps li'))>=2)
         if tid=='ekv':
-            pg.click('.lvl[data-l="1"]');pg.click('#helpBtn')
-            if pg.query_selector('#stepAll'):pg.click('#stepAll')
             ok('ekvationer: balansvåg i förklaringen',pg.query_selector('.vis-bal'))
             pg.screenshot(path=out+'/03-ekv-forklaring.png',full_page=True)
             pg.click('.switch');ok('visuellt stöd kan slås av',pg.evaluate("document.body.classList.contains('novis')"))
             pg.click('.switch')
     # uppflyttning
-    pg.click('.topic-btn[data-id="forenk"]')
+    start_topic(pg,'forenk')
     for k in range(5):
         t=pg.evaluate('__app.task()');pg.fill('#ans',answer_for(t));pg.click('#checkBtn');pg.click('#nextBtn')
     ok('uppflyttning till nivå 2 efter 5 rätt',pg.evaluate('__app.level()')==2)

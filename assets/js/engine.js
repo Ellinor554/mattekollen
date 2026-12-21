@@ -295,7 +295,7 @@ function doCheck(){if(S.solved)return;const a=document.getElementById('ans'),fb=
   else{S.streak=0;a.className='ans bad';fb.className='feedback bad';fb.innerHTML=(r.msg||'Inte riktigt.')+' Försök igen – eller tryck på <b>Visa förklaring</b>.';}
   updateStats();}
 function showTheory(){const ep=document.getElementById('explainPanel');if(ep)ep.hidden=false;document.getElementById('explain').innerHTML=TOPIC[S.topic].theory;}
-function showSteps(){S.usedHelp=true;if(S.shown===0)S.shown=1;const ep=document.getElementById('explainPanel');if(ep)ep.hidden=false;renderSteps();ep.scrollIntoView({behavior:'smooth',block:'start'});}
+function showSteps(){S.usedHelp=true;if(S.shown===0)S.shown=1;const ep=document.getElementById('explainPanel');if(!ep)return;ep.hidden=false;renderSteps();ep.scrollIntoView({behavior:'smooth',block:'start'});}
 function renderSteps(){const t=S.task,all=[...t.steps,t.final],n=Math.min(S.shown,all.length);
   const hasVis=all.some(x=>x.includes('class="vis'));
   document.getElementById('explain').innerHTML=`<div class="steps-head"><h3>Så här kan du lösa uppgiften</h3>${hasVis?`<label class="switch"><input type="checkbox" id="visT"${VIS?' checked':''}><span class="sw" aria-hidden="true"></span>Visuellt stöd</label>`:''}</div><div class="recap">${t.q}</div>
