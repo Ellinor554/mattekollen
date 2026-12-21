@@ -277,7 +277,7 @@ function newTask(){const T=TOPIC[S.topic],lvl=T.levels?S.lvl:1,G=gensFor(T,lvl);
   S.task=g(lvl);updateLevels();S.count++;S.attempted=false;S.usedHelp=false;S.solved=false;S.shown=0;
   document.getElementById('qnum').textContent='Uppgift '+S.count;
   document.getElementById('q').innerHTML=S.task.q;
-  const a=document.getElementById('ans');a.value='';a.className='ans';a.disabled=false;
+  const a=document.getElementById('ans');a.value='';a.className='ans';a.disabled=false;a.readOnly=false;
   a.placeholder=S.task.type==='point'?'(x, y)':'Ditt svar';
   document.getElementById('hint').textContent=HINT[S.task.type]||'';
   const fb=document.getElementById('fb');fb.className='feedback';fb.textContent='';
@@ -287,11 +287,10 @@ function newTask(){const T=TOPIC[S.topic],lvl=T.levels?S.lvl:1,G=gensFor(T,lvl);
 function doCheck(){if(S.solved)return;const a=document.getElementById('ans'),fb=document.getElementById('fb');const r=check(S.task,a.value);
   if(r.ok===null){fb.className='feedback info';fb.textContent=r.msg;return;}
   if(!S.attempted){S.attempted=true;S.tried++;}
-  if(r.ok){S.solved=true;a.className='ans ok';a.disabled=true;
+  if(r.ok){S.solved=true;a.className='ans ok';a.readOnly=true;
     if(!S.usedHelp&&S.streak>=0){S.streak++;}S.right++;if(!S.usedHelp)logPractice(S.topic,S.lvl);
     fb.className='feedback ok';fb.innerHTML=pick(['Rätt!','Snyggt!','Helt rätt!','Bra jobbat!'])+(S.usedHelp?' Nu kan du prova en ny uppgift på egen hand.':' Tryck Enter för nästa uppgift.');
     document.getElementById('checkBtn').disabled=true;
-    document.getElementById('nextBtn').focus({preventScroll:true});
     const T=TOPIC[S.topic];if(T.levels&&S.lvl<nLevels(T)&&!S.usedHelp){S.lvlRight++;updateLevels();if(S.lvlRight>=T.levels.n){const done=S.lvl;S.lvl++;logLevel(S.topic,S.lvl);S.lvlRight=0;S.lastGen=null;fb.innerHTML=pick(['Rätt!','Snyggt!','Helt rätt!','Bra jobbat!'])+' Tryck Enter för nästa uppgift.';updateLevels();}}}
   else{S.streak=0;a.className='ans bad';fb.className='feedback bad';fb.innerHTML=(r.msg||'Inte riktigt.')+' Försök igen – eller tryck på <b>Visa förklaring</b>.';}
   updateStats();}
