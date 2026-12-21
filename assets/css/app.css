@@ -389,7 +389,7 @@ a.tile:hover{border-color:#45765c}a.tile:focus-visible{outline:2px solid #45765c
 /* Kapitelsida */
 .ch-wrap{display:flex;max-width:1360px;margin:0 auto;gap:36px;padding:28px 40px 48px;align-items:flex-start}
 body.chapter .sidebar{position:sticky;top:16px;height:auto;max-height:calc(100vh - 32px);width:280px;flex-shrink:0;background:transparent;border:none;padding:0 2px;overflow-y:auto}
-body.chapter main#main{flex:1;min-width:0;padding:0;max-width:none;margin:0}
+body.chapter main#main{flex:0 1 740px;min-width:0;padding:0;max-width:740px;margin:0 auto}
 body.chapter .sb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 body.chapter .sb-back{margin:0;font-size:.86rem;color:var(--muted);text-decoration:none;font-weight:500}
 body.chapter .sb-back:hover{color:var(--ink)}
