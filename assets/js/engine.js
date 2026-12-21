@@ -231,7 +231,7 @@ function markActive(id){sb.querySelectorAll('.topic-btn').forEach(b=>b.classList
 function welcome(){markActive(null);setColors({c:CH.c||'#45765c',cl:'#e6eee6'});main.innerHTML=`
   <section class="ch-intro"><div><div class="kicker">${esc(G.name)}</div><h1>${esc(CH.name)}</h1><p>Välj ett område. Där kan du öva med nya uppgifter, läsa förklaringar med bilder och förhöra dig själv.</p></div>
   <div class="ch-intro-art${CH.dark?' dark':''}" style="background:${CH.bg}">${artOf(CH)}</div></section>
-  <div class="area-grid">${TOPICS.map((T,i)=>`<button class="area-tile" data-open="${T.id}"><span class="at-ico" style="background:${T.cl};color:${T.c}">${T.art||T.icon}</span><span class="at-txt"><span class="kick">Område ${i+1}</span><b>${T.name}</b></span></button>`).join('')}</div>
+  <div class="area-grid">${(()=>{const n=TOPICS.length,rows=Math.ceil(n/2);return[...Array(rows*2)].map((_,p)=>{const row=Math.floor(p/2),col=p%2,i=col*rows+row;if(i>=n)return'';const T=TOPICS[i];return`<button class="area-tile" data-open="${T.id}"><span class="at-ico" style="background:${T.cl};color:${T.c}">${T.art||T.icon}</span><span class="at-txt"><span class="kick">Område ${i+1}</span><b>${T.name}</b></span></button>`;}).join('');})()}</div>
   <div class="howto"><div><b>Övning</b>Nya uppgifter varje gång. Fastnar du kan du visa en förklaring steg för steg.</div>
   <div><b>Förhör</b>20 uppgifter utan hjälp. Du får ditt resultat i slutet.</div>
   <div><b>Provläge</b>20 blandade uppgifter från alla områden – som ett riktigt prov.</div></div>`;
