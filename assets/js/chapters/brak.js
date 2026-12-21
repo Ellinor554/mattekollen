@@ -313,9 +313,9 @@ function sannolEnkel(){
     ()=>{const d=pick([4,5,6,8,10]),win=R(1,d-1);return{q:`En snurra är delad i ${d} lika delar. ${win} av delarna är gröna. Vad är sannolikheten att snurran stannar på grönt? Skriv t.ex. 1/4.`,fav:win,tot:d};}];
   const {q,fav,tot}=pick(scenarios)();const g2=gcd(fav,tot),rn=fav/g2,rd=tot/g2;
   return{q,type:'expr',ans:`${rn}/${rd}`,show:M(frac(rn,rd)),
-    steps:[`Sannolikhet = ${M(frac('gynnsamma','möjliga'))}.`,
-      `Gynnsamma utfall: ${fav}. Möjliga utfall: ${tot}.`,
-      `P = ${M(frac(fav,tot)+(rn!==fav?' = '+frac(rn,rd):''))}.`],
+    steps:[`Räkna hur många sätt det kan hända: <b>${fav}</b>.`,
+      `Räkna hur många möjliga utfall det finns totalt: <b>${tot}</b>.`,
+      `Sannolikhet = ${fav} av ${tot} = ${M(frac(fav,tot)+(rn!==fav?' = '+frac(rn,rd):''))}.`],
     final:`Svar: ${M(frac(rn,rd))}`};}
 
 function sannolKomplement(){
@@ -324,9 +324,9 @@ function sannolKomplement(){
   const gw=gcd(win,d),wn=win/gw,wd=d/gw;
   return{q:`En snurra har ${d} lika delar. ${win} delar är röda. Vad är sannolikheten att <b>inte</b> landa på rött? Skriv t.ex. 2/3.`,
     type:'expr',ans:`${rn}/${rd}`,show:M(frac(rn,rd)),
-    steps:[`P(inte rött) = 1 − P(rött).`,
-      `P(rött) = ${M(frac(win,d)+(wn!==win?' = '+frac(wn,wd):''))}.`,
-      `P(inte rött) = ${M('1 − '+frac(win,d)+' = '+frac(d,d)+' − '+frac(win,d)+' = '+frac(lose,d)+(rn!==lose?' = '+frac(rn,rd):''))}.`],
+    steps:[`Räkna de röda delarna: <b>${win}</b> av <b>${d}</b> delar är röda.`,
+      `De delar som <b>inte</b> är röda: ${d} − ${win} = <b>${lose}</b> delar.`,
+      `Sannolikhet att inte landa på rött = ${lose} av ${d} = ${M(frac(lose,d)+(rn!==lose?' = '+frac(rn,rd):''))}.`],
     final:`Svar: ${M(frac(rn,rd))}`};}
 
 /* =====================================================================
@@ -481,14 +481,16 @@ ${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
   lv:[[sannolEnkel],[sannolEnkel],[sannolEnkel,sannolKomplement]],
   levels:{n:5,names:['Enkla utfall','Fler scenarier','Komplement']},
   theory:`<h3>Vad är sannolikhet?</h3>
-<p>Sannolikhet visar hur troligt det är att något händer.</p>
-<div class="ex">${M('P = '+frac('gynnsamma utfall','möjliga utfall'))}</div>
-<div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(6,2,C1)}<span>Tärning, tal &lt; 3: P = ${M(frac(2,6)+' = '+frac(1,3))}</span></div>
-<h3>Komplement</h3>
-<p>P(inte händer) = 1 − P(händer)</p>
-<div class="ex">P(inte 6 på tärning) = 1 − ${M(frac(1,6))} = ${M(frac(5,6))}</div>
-<h3>Skala 0 till 1</h3>
-<ul class="rules"><li>Omöjligt: P = 0</li><li>Säkert: P = 1</li><li>Lika troligt: P = ${M(frac(1,2))}</li></ul>`}
+<p>Sannolikhet visar hur troligt det är att något händer – till exempel att slå en 6:a eller dra en röd kula.</p>
+<p>Du skriver det som ett bråk:</p>
+<div class="ex"><b>Täljare</b> = antal sätt det kan hända<br><b>Nämnare</b> = totalt antal möjliga utfall</div>
+<h3>Exempel – tärning</h3>
+<div class="vis" style="display:flex;gap:16px;align-items:center;margin:8px 0">${fracCircleSVG(6,1,C1)}<div>Du vill ha en 3:a.<br>1 sida visar 3:a – 6 sidor totalt.<br>Sannolikhet = ${M(frac(1,6))}</div></div>
+<h3>Troligt eller osannolikt?</h3>
+<ul class="rules"><li>Kan aldrig hända → 0 (t.ex. slå en 7:a med vanlig tärning)</li><li>Lika troligt som inte → ${M(frac(1,2))} (t.ex. krona eller klave)</li><li>Händer alltid → 1</li></ul>
+<h3>Chansen att det INTE händer</h3>
+<p>Räkna ut hur många delar som <b>inte</b> är det du letar efter.</p>
+<div class="ex">En snurra med 6 delar – 2 är gröna.<br>Gröna delar: 2.&nbsp;&nbsp;Inte gröna delar: 6 − 2 = 4.<br>Chansen att <b>inte</b> landa på grönt = ${M(frac(4,6))} = ${M(frac(2,3))}</div>`}
 ];
 
 registerChapter({id:'brak',topics:TOPICS});
