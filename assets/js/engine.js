@@ -187,8 +187,8 @@ function savedGrade(){let g=null;try{g=localStorage.getItem('matte-ak');}catch(e
 function saveGrade(g){try{localStorage.setItem('matte-ak',g);}catch(e){}}
 function gradeTabs(sel,id){return `<div class="seg" role="tablist" aria-label="Välj årskurs" id="${id}">${SITE.grades.map(g=>`<button role="tab" data-g="${g.id}" aria-selected="${g.id===sel}"${g.ready?'':' aria-disabled="true" title="Kommer snart"'} class="${g.id===sel?'on':''}">${esc(g.short)}</button>`).join('')}</div>`;}
 function bindGradeTabs(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{const g=SITE.grades.find(x=>x.id===b.dataset.g);if(!g||!g.ready)return;saveGrade(g.id);cb(g.id);});}
-function chapterTile(c){const big=c.ready,tag=c.ready?'a':'div',href=c.ready?` href="kapitel.html?k=${encodeURIComponent(c.id)}"`:'';
-  return `<${tag} class="tile${big?' big':''}${c.ready?'':' soon'}"${href}><div class="tile-art${c.dark?' dark':''}" style="background:${c.bg}">${artOf(c)}</div>
+function chapterTile(c){const tag=c.ready?'a':'div',href=c.ready?` href="kapitel.html?k=${encodeURIComponent(c.id)}"`:'';
+  return `<${tag} class="tile${c.ready?'':' soon'}"${href}><div class="tile-art${c.dark?' dark':''}" style="background:${c.bg}">${artOf(c)}</div>
   <div class="tile-txt"><span class="kick${c.ready?' open':''}">${esc(c.nr||'')} · ${c.ready?'Öppet nu':'Kommer snart'}</span><b>${esc(c.name)}</b><span class="d">${esc(c.desc||'')}</span>${c.ready?'<span class="go">Börja öva →</span>':''}</div></${tag}>`;}
 /* Laddar kapitelfiler i ordning, sedan körs done() */
 function loadChapters(ids,done){const left=ids.filter(id=>!CHAPTERS[id]);if(!left.length)return done();
