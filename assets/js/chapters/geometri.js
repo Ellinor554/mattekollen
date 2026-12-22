@@ -187,6 +187,129 @@ function skalaBlandad(){
 }
 
 /* =====================================================================
+   Vinklar
+   ===================================================================== */
+
+function vinkelSVG(deg){
+  const vx=35,vy=58,r1=62;
+  const r2=deg>110?32:deg>80?40:48;
+  const θ=deg*Math.PI/180;
+  const r2x=(vx+r2*Math.cos(θ)).toFixed(1);
+  const r2y=(vy-r2*Math.sin(θ)).toFixed(1);
+  const ar=20;
+  const ax=(vx+ar*Math.cos(θ)).toFixed(1);
+  const ay=(vy-ar*Math.sin(θ)).toFixed(1);
+  const tx=(vx+(ar+9)*Math.cos(θ/2)).toFixed(1);
+  const ty=(vy-(ar+9)*Math.sin(θ/2)).toFixed(1);
+  const col='#7a4a5c';
+  if(deg===90){
+    return `<div class="vis"><svg viewBox="0 0 110 70" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+      <line x1="${vx}" y1="${vy}" x2="${vx+r1}" y2="${vy}" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="${vx}" y1="${vy}" x2="${vx}" y2="${vy-48}" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <polyline points="${vx+11},${vy} ${vx+11},${vy-11} ${vx},${vy-11}" fill="none" stroke="${col}" stroke-width="1.4"/>
+      <text x="${vx+22}" y="${vy-18}" font-size="10" fill="${col}" dominant-baseline="middle">90°</text>
+    </svg></div>`;
+  }
+  return `<div class="vis"><svg viewBox="0 0 110 70" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <line x1="${vx}" y1="${vy}" x2="${vx+r1}" y2="${vy}" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="${vx}" y1="${vy}" x2="${r2x}" y2="${r2y}" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M${vx+ar},${vy} A${ar},${ar} 0 0,0 ${ax},${ay}" fill="none" stroke="${col}" stroke-width="1.5"/>
+    <text x="${tx}" y="${ty}" font-size="10" fill="${col}" text-anchor="middle" dominant-baseline="middle">${deg}°</text>
+  </svg></div>`;
+}
+
+function triangelSVG(v1,v2,v3,visaMissing){
+  const col='#7a4a5c';
+  const t3=visaMissing?'?°':`${v3}°`;
+  return `<div class="vis"><svg viewBox="0 0 110 72" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <polygon points="10,64 100,64 55,10" fill="rgba(122,74,92,0.09)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="12" y="72" font-size="9" fill="${col}">${v1}°</text>
+    <text x="88" y="72" font-size="9" fill="${col}" text-anchor="end">${v2}°</text>
+    <text x="55" y="8" font-size="9" fill="${col}" text-anchor="middle">${t3}</text>
+  </svg></div>`;
+}
+
+/* Nivå 1 – Känna igen vinklar */
+function vinklarEnkel(){
+  const spetsiga=[20,25,30,35,40,45,50,55,60,65,70,75,80];
+  const trubbiga=[100,105,110,115,120,125,130,135,140,145,150,155,160];
+  const tasks=[
+    ()=>{const d=pick(spetsiga);
+      return{q:`Vinkeln nedan är ${d}°. Vad kallas den typen av vinkel?`,show:vinkelSVG(d),
+        type:'text',ans:'spetsig',
+        s:['Spetsig vinkel: mindre än 90°.','Rät vinkel: exakt 90°.','Trubbig vinkel: större än 90° (men mindre än 180°).',`${d}° < 90° → spetsig vinkel.`],f:'Svar: spetsig'};},
+    ()=>{
+      return{q:`Vinkeln nedan är 90°. Vad kallas den typen av vinkel?`,show:vinkelSVG(90),
+        type:'text',ans:'rät',
+        s:['En rät vinkel är exakt 90°.','Det är den vinkel du ser i ett hörn, t.ex. ett A4-papper eller ett väggfönster.'],f:'Svar: rät'};},
+    ()=>{const d=pick(trubbiga);
+      return{q:`Vinkeln nedan är ${d}°. Vad kallas den typen av vinkel?`,show:vinkelSVG(d),
+        type:'text',ans:'trubbig',
+        s:['Spetsig vinkel: mindre än 90°.','Rät vinkel: exakt 90°.','Trubbig vinkel: större än 90° (men mindre än 180°).',`${d}° > 90° → trubbig vinkel.`],f:'Svar: trubbig'};},
+    ()=>{const d=pick(spetsiga);
+      return{q:`En vinkel mäter ${d}°. Är den spetsig, rät eller trubbig?`,show:vinkelSVG(d),
+        type:'text',ans:'spetsig',
+        s:[`${d}° är mindre än 90°.`,'En vinkel under 90° kallas spetsig.'],f:'Svar: spetsig'};},
+    ()=>{const d=pick(trubbiga);
+      return{q:`En vinkel mäter ${d}°. Är den spetsig, rät eller trubbig?`,show:vinkelSVG(d),
+        type:'text',ans:'trubbig',
+        s:[`${d}° är större än 90°.`,'En vinkel över 90° kallas trubbig.'],f:'Svar: trubbig'};},
+  ];
+  return pick(tasks)();
+}
+
+/* Nivå 2 – Vinkelsumman i triangeln */
+function vinklarTriangel(){
+  const bas=[30,35,40,45,50,55,60,65,70];
+  const tasks=[
+    ()=>{const v1=pick(bas);const v2=pick(bas.filter(x=>x+v1<155));const v3=180-v1-v2;
+      return{q:`En triangel har vinklarna ${v1}° och ${v2}°. Hur stor är den tredje vinkeln?`,
+        show:triangelSVG(v1,v2,v3,true),type:'num',ans:v3,
+        s:['Vinkelsumman i en triangel är alltid 180°.',`${v1}° + ${v2}° = ${v1+v2}°.`,`180° − ${v1+v2}° = ${v3}°.`],f:`Svar: ${v3}°`};},
+    ()=>{const v2=pick([30,35,40,45,50,55,60]);const v3=180-90-v2;
+      return{q:`En rätvinklig triangel har en rät vinkel (90°) och en vinkel på ${v2}°. Hur stor är den tredje vinkeln?`,
+        show:triangelSVG(90,v2,v3,true),type:'num',ans:v3,
+        s:['Vinkelsumman i en triangel är alltid 180°.',`90° + ${v2}° = ${90+v2}°.`,`180° − ${90+v2}° = ${v3}°.`],f:`Svar: ${v3}°`};},
+    ()=>{const v1=pick(bas);const v2=pick(bas.filter(x=>x+v1<155));const v3=180-v1-v2;
+      return{q:`En triangel har vinklarna ${v1}° och ${v3}°. Hur stor är den tredje vinkeln?`,
+        show:triangelSVG(v1,v3,v2,true),type:'num',ans:v2,
+        s:['Vinkelsumman i en triangel är alltid 180°.',`${v1}° + ${v3}° = ${v1+v3}°.`,`180° − ${v1+v3}° = ${v2}°.`],f:`Svar: ${v2}°`};},
+    ()=>{
+      return{q:`En liksidig triangel har tre lika stora vinklar. Vinkelsumman är 180°. Hur stor är varje vinkel?`,
+        show:triangelSVG(60,60,60,false),type:'num',ans:60,
+        s:['Vinkelsumman i en triangel är alltid 180°.','Tre lika stora vinklar: 180° ÷ 3 = 60°.'],f:`Svar: 60°`};},
+  ];
+  return pick(tasks)();
+}
+
+/* Nivå 3 – Blandade vinkeluppgifter */
+function vinklarBlandad(){
+  const tasks=[
+    ()=>{const v1=pick([40,50,60,80]);const v2=v1/2;const v3=180-v1-v2;
+      return{q:`En triangel har en vinkel på ${v1}° och en annan vinkel som är hälften så stor. Hur stor är den tredje vinkeln?`,
+        type:'num',ans:v3,
+        s:[`Hälften av ${v1}° är ${v2}°.`,`${v1}° + ${v2}° = ${v1+v2}°.`,`180° − ${v1+v2}° = ${v3}°.`],f:`Svar: ${v3}°`};},
+    ()=>{const v1=pick([80,90,100]);const v2=pick([80,90,100]);const v3=pick([80,90,100]);const v4=360-v1-v2-v3;
+      return{q:`En fyrhörning har tre vinklar: ${v1}°, ${v2}° och ${v3}°. Hur stor är den fjärde vinkeln?`,
+        type:'num',ans:v4,
+        s:['Vinkelsumman i en fyrhörning är alltid 360°.',`${v1}° + ${v2}° + ${v3}° = ${v1+v2+v3}°.`,`360° − ${v1+v2+v3}° = ${v4}°.`],f:`Svar: ${v4}°`};},
+    ()=>{
+      return{q:`En rektangel har fyra hörn. Hur stora är hörn-vinklarna?`,
+        type:'num',ans:90,
+        s:['En rektangel har fyra räta hörn.','Varje vinkel är 90°.','Kontroll: 90° + 90° + 90° + 90° = 360° ✓'],f:`Svar: 90°`};},
+    ()=>{const v=pick([40,50,60,70,80,110,120,130]);const a=180-v;
+      return{q:`Två vinklar bildar tillsammans en rät linje (180°). Den ena är ${v}°. Hur stor är den andra?`,
+        type:'num',ans:a,
+        s:['En rät linje är 180°.',`180° − ${v}° = ${a}°.`],f:`Svar: ${a}°`};},
+    ()=>{const v1=pick([35,40,45,50,55]);const v2=pick([35,40,45,50,55]);const v3=180-v1-v2;
+      return{q:`En triangel har vinklarna ${v1}°, ${v2}° och ${v3}°. Stämmer det att det är en triangel?`,
+        type:'text',ans:'ja',
+        s:['Kontrollera med vinkelsumman: en triangel ska ha 180° totalt.',`${v1}° + ${v2}° + ${v3}° = ${v1+v2+v3}°.`,'180° ✓ → Ja, det stämmer!'],f:`Svar: ja`};},
+  ];
+  return pick(tasks)();
+}
+
+/* =====================================================================
    Teori
    ===================================================================== */
 const TOPICS=[
@@ -296,9 +419,22 @@ const TOPICS=[
     <path d="M11,19 Q11,15 8,12.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
   </svg>`,
   name:'Vinklar',icon:'∠',c:'#7a4a5c',cl:'#ead7e0',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['Känna igen','Mäta och beräkna','Blandade']},
-  theory:`<h3>Vinklar</h3><p>Teori tillkommer.</p>`},
+  lv:[[vinklarEnkel],[vinklarTriangel],[vinklarBlandad]],
+  levels:{n:5,names:['Känna igen','Triangelns vinklar','Blandade']},
+  theory:`<h3>Typer av vinklar</h3>
+<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.95rem">
+  <tr style="background:rgba(0,0,0,0.07)"><th style="padding:5px 10px;text-align:left">Namn</th><th style="padding:5px 10px;text-align:left">Storlek</th><th style="padding:5px 10px;text-align:left">Exempel</th></tr>
+  <tr><td style="padding:4px 10px"><b>Spetsig</b></td><td style="padding:4px 10px">Mindre än 90°</td><td style="padding:4px 10px">30°, 45°, 75°</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>Rät</b></td><td style="padding:4px 10px">Exakt 90°</td><td style="padding:4px 10px">Hörnet på ett papper</td></tr>
+  <tr><td style="padding:4px 10px"><b>Trubbig</b></td><td style="padding:4px 10px">Större än 90°</td><td style="padding:4px 10px">100°, 120°, 150°</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>Rak</b></td><td style="padding:4px 10px">Exakt 180°</td><td style="padding:4px 10px">En rak linje</td></tr>
+</table>
+<h3>Vinkelsumman i en triangel</h3>
+<p>Vinklarna i en triangel är alltid <b>180°</b> tillsammans.</p>
+<div class="ex">Två vinklar är 60° och 70°.<br>60° + 70° = 130°.<br>Tredje vinkeln: 180° − 130° = <b>50°</b></div>
+<h3>Vinkelsumman i en fyrhörning</h3>
+<p>Vinklarna i en fyrhörning (t.ex. en rektangel) är alltid <b>360°</b> tillsammans.</p>
+<div class="ex">En rektangel har fyra räta vinklar: 90° + 90° + 90° + 90° = 360° ✓</div>`},
 ];
 
 registerChapter({id:'geometri',topics:TOPICS});
