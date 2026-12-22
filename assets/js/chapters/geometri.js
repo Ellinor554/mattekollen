@@ -142,19 +142,14 @@ const TOPICS=[
   levels:{n:5,names:['Angränsande enheter','Längre hopp','Blandade']},
   theory:`<h3>Längdenheter</h3>
 <p>Vi mäter längd i olika enheter beroende på hur lång sträckan är.</p>
-<div class="vis" style="text-align:center;margin:10px 0;line-height:2.4">
-  <b>mil</b><br>
-  <span style="font-size:0.8rem;color:#888">× 10 &nbsp;↕&nbsp; ÷ 10</span><br>
-  <b>km</b><br>
-  <span style="font-size:0.8rem;color:#888">× 1 000 &nbsp;↕&nbsp; ÷ 1 000</span><br>
-  <b>m</b><br>
-  <span style="font-size:0.8rem;color:#888">× 10 &nbsp;↕&nbsp; ÷ 10</span><br>
-  <b>dm</b><br>
-  <span style="font-size:0.8rem;color:#888">× 10 &nbsp;↕&nbsp; ÷ 10</span><br>
-  <b>cm</b><br>
-  <span style="font-size:0.8rem;color:#888">× 10 &nbsp;↕&nbsp; ÷ 10</span><br>
-  <b>mm</b>
-</div>
+<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:0.95rem">
+  <tr style="background:rgba(0,0,0,0.07)"><th style="padding:5px 10px;text-align:left">Enhet</th><th style="padding:5px 10px;text-align:left">Är lika med</th></tr>
+  <tr><td style="padding:4px 10px"><b>1 mil</b></td><td style="padding:4px 10px">10 km</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1 km</b></td><td style="padding:4px 10px">1 000 m</td></tr>
+  <tr><td style="padding:4px 10px"><b>1 m</b></td><td style="padding:4px 10px">10 dm</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1 dm</b></td><td style="padding:4px 10px">10 cm</td></tr>
+  <tr><td style="padding:4px 10px"><b>1 cm</b></td><td style="padding:4px 10px">10 mm</td></tr>
+</table>
 <h3>Kom ihåg</h3>
 <ul class="rules"><li>Mot <b>större enhet</b> → dela</li><li>Mot <b>mindre enhet</b> → multiplicera</li></ul>
 <div class="ex">30 cm → dm: 30 ÷ 10 = 3 dm<br>4 m → dm: 4 × 10 = 40 dm</div>`},
