@@ -146,8 +146,8 @@ const TOPICS=[
   <tr style="background:rgba(0,0,0,0.07)"><th style="padding:5px 10px;text-align:left">Enhet</th><th style="padding:5px 10px;text-align:left">Är lika med</th></tr>
   <tr><td style="padding:4px 10px"><b>1 mil</b></td><td style="padding:4px 10px">10 km</td></tr>
   <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1 km</b></td><td style="padding:4px 10px">1 000 m</td></tr>
-  <tr><td style="padding:4px 10px"><b>1 m</b></td><td style="padding:4px 10px">10 dm</td></tr>
-  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1 dm</b></td><td style="padding:4px 10px">10 cm</td></tr>
+  <tr><td style="padding:4px 10px"><b>1 m</b></td><td style="padding:4px 10px">10 dm = 100 cm = 1 000 mm</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1 dm</b></td><td style="padding:4px 10px">10 cm = 100 mm</td></tr>
   <tr><td style="padding:4px 10px"><b>1 cm</b></td><td style="padding:4px 10px">10 mm</td></tr>
 </table>
 <h3>Kom ihåg</h3>
