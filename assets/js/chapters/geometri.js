@@ -235,19 +235,25 @@ const TOPICS=[
   lv:[[skalaEnkel],[skalaBerakna],[skalaBlandad]],
   levels:{n:5,names:['1:10 och 1:100','Fler skalor','Kartor och kontext']},
   theory:`<h3>Vad är skala?</h3>
-<p>Skala visar förhållandet mellan ett mått på en ritning eller karta och det verkliga måttet. På en karta är allt <b>förminsktat</b> – i verkligheten är allt mycket större.</p>
-<div class="ex"><b>Skala 1:100</b> betyder att 1 cm på ritningen = 100 cm i verkligheten.<br>Ritningen är 100 gånger mindre än verkligheten.</div>
+<p>Skala visar förhållandet mellan ett mått på en ritning eller karta och det verkliga måttet. Talet till vänster om kolon gäller ritningen, talet till höger gäller verkligheten.</p>
+<h3>Förminskning – 1:X (första talet är mindre)</h3>
+<p>När första talet är <b>mindre</b> är ritningen <b>mindre</b> än verkligheten. Det används för kartor och ritningar.</p>
+<div class="ex"><b>Skala 1:2</b> → 1 cm på ritningen = 2 cm i verkligheten. Ritningen är 2 gånger mindre.<br><b>Skala 1:100</b> → 1 cm på ritningen = 100 cm i verkligheten. Ritningen är 100 gånger mindre.</div>
+<h3>Förstoring – X:1 (första talet är större)</h3>
+<p>När första talet är <b>större</b> är ritningen <b>större</b> än verkligheten. Det används när man ritar detaljer, t.ex. ett mynt eller ett insekt.</p>
+<div class="ex"><b>Skala 2:1</b> → 2 cm på ritningen = 1 cm i verkligheten. Ritningen är 2 gånger större.</div>
 <h3>Från ritning till verklighet → multiplicera</h3>
 <div class="ex">Mått på ritningen × skalfaktorn = Verkligt mått<br>4 cm × 100 = 400 cm = 4 m</div>
 <h3>Från verklighet till ritning → dividera</h3>
 <div class="ex">Verkligt mått ÷ skalfaktorn = Mått på ritningen<br>6 m = 600 cm. &nbsp;600 ÷ 100 = 6 cm</div>
 <h3>Vanliga skalor</h3>
 <table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.95rem">
-  <tr style="background:rgba(0,0,0,0.07)"><th style="padding:5px 10px;text-align:left">Skala</th><th style="padding:5px 10px;text-align:left">Används till</th></tr>
-  <tr><td style="padding:4px 10px"><b>1:10</b></td><td style="padding:4px 10px">Modeller och föremål</td></tr>
-  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1:100</b></td><td style="padding:4px 10px">Planritningar och husritningar</td></tr>
-  <tr><td style="padding:4px 10px"><b>1:1 000</b></td><td style="padding:4px 10px">Stadskartor</td></tr>
-  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1:50 000</b></td><td style="padding:4px 10px">Turistkartor och vandringskarter</td></tr>
+  <tr style="background:rgba(0,0,0,0.07)"><th style="padding:5px 10px;text-align:left">Skala</th><th style="padding:5px 10px;text-align:left">Typ</th><th style="padding:5px 10px;text-align:left">Används till</th></tr>
+  <tr><td style="padding:4px 10px"><b>2:1</b></td><td style="padding:4px 10px">Förstoring</td><td style="padding:4px 10px">Detaljteckningar</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1:10</b></td><td style="padding:4px 10px">Förminskning</td><td style="padding:4px 10px">Modeller och föremål</td></tr>
+  <tr><td style="padding:4px 10px"><b>1:100</b></td><td style="padding:4px 10px">Förminskning</td><td style="padding:4px 10px">Planritningar och husritningar</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1:1 000</b></td><td style="padding:4px 10px">Förminskning</td><td style="padding:4px 10px">Stadskartor</td></tr>
+  <tr><td style="padding:4px 10px"><b>1:50 000</b></td><td style="padding:4px 10px">Förminskning</td><td style="padding:4px 10px">Turistkartor och vandringskarter</td></tr>
 </table>`},
 
  {id:'omkrets',
