@@ -150,14 +150,14 @@ function figTask(){const kind=pick(['sticks','dots','cross','sticksInv','crossIn
     if(kind==='sticks'){const N=R(4,12);return{q:`Hur många tändstickor behövs till figur ${N}?${figRow(sticksSVG)}`,type:'num',ans:f(N),
       steps:[`Räkna stickorna: figur 1 har 4, figur 2 har 7, figur 3 har 10.${hopSVG([4,7,10],['+3','+3'],-1,false,['Figur 1','Figur 2','Figur 3'])}`,`Varje ny ruta kräver 3 nya stickor. Det börjar med 1 extra sticka till vänster, så figur ${M(V('n'))} har ${M('3'+V('n')+' + 1')} stickor.`,`Figur ${N}: ${M('3 · '+N+' + 1 = '+f(N))}`],final:`Svar: ${f(N)} stickor`};}
     const N=R(6,30);return{q:`Mönstret fortsätter på samma sätt. Vilket nummer har den figur som består av ${f(N)} tändstickor?${figRow(sticksSVG)}`,type:'num',ans:N,
-      steps:[`Figurerna har 4, 7, 10 … stickor – det ökar med 3. Figur ${M(V('n'))} har ${M('3'+V('n')+' + 1')} stickor.${hopSVG([4,7,10],['+3','+3'],-1,false,['Figur 1','Figur 2','Figur 3'])}`,`Lös ${M('3'+V('n')+' + 1 = '+f(N))}: ta bort 1 → ${M('3'+V('n')+' = '+(f(N)-1))}`,`Dela med 3: ${M(V('n')+' = '+N)}`],final:`Svar: figur ${N}`};}
+      steps:[`Figurerna har 4, 7, 10 … stickor – det ökar med 3. Figur ${M(V('n'))} har ${M('3'+V('n')+' + 1')} stickor.${hopSVG([4,7,10],['+3','+3'],-1,false,['Figur 1','Figur 2','Figur 3'])}`,`Lös ${M('3'+V('n')+' + 1 = '+f(N))}: ta bort 1 → ${M('3'+V('n')+' = '+(f(N)-1))}`,`Dividera med 3: ${M(V('n')+' = '+N)}`],final:`Svar: figur ${N}`};}
   if(kind==='dots'){const N=R(4,10);return{q:`Hur många prickar är det i figur ${N}?${figRow(dotsSVG)}`,type:'num',ans:N*N,
     steps:[`Figur 1 har 1 prick, figur 2 har 4, figur 3 har 9.${hopSVG([1,4,9],['+3','+5'],-1,false,['1·1','2·2','3·3'])}`,`Figur ${M(V('n'))} är en kvadrat med ${M(V('n'))} rader och ${M(V('n'))} prickar i varje rad: ${M(V('n')+' · '+V('n'))}.`,`Figur ${N}: ${M(N+' · '+N+' = '+N*N)}`],final:`Svar: ${N*N} prickar`};}
   const f=n=>4*n+1;
   if(kind==='cross'){const N=R(4,12);return{q:`Hur många rutor är det i figur ${N}?${figRow(crossSVG)}`,type:'num',ans:f(N),
     steps:[`Figur 1 har 5 rutor, figur 2 har 9, figur 3 har 13 – det ökar med 4.${hopSVG([5,9,13],['+4','+4'],-1,false,['Figur 1','Figur 2','Figur 3'])}`,`Det finns en ruta i mitten och fyra armar. I figur ${M(V('n'))} är varje arm ${M(V('n'))} rutor lång: ${M('4'+V('n')+' + 1')}.`,`Figur ${N}: ${M('4 · '+N+' + 1 = '+f(N))}`],final:`Svar: ${f(N)} rutor`};}
   const N=R(6,40);return{q:`Mönstret fortsätter på samma sätt. Vilket nummer har den figur som har ${f(N)} rutor?${figRow(crossSVG)}`,type:'num',ans:N,
-    steps:[`Figurerna har 5, 9, 13 … rutor. Figur ${M(V('n'))} har ${M('4'+V('n')+' + 1')} rutor (mittrutan + fyra armar).${hopSVG([5,9,13],['+4','+4'],-1,false,['Figur 1','Figur 2','Figur 3'])}`,`Lös ${M('4'+V('n')+' + 1 = '+f(N))}: ta bort 1 → ${M('4'+V('n')+' = '+(f(N)-1))}`,`Dela med 4: ${M(V('n')+' = '+N)}`],final:`Svar: figur ${N}`};}
+    steps:[`Figurerna har 5, 9, 13 … rutor. Figur ${M(V('n'))} har ${M('4'+V('n')+' + 1')} rutor (mittrutan + fyra armar).${hopSVG([5,9,13],['+4','+4'],-1,false,['Figur 1','Figur 2','Figur 3'])}`,`Lös ${M('4'+V('n')+' + 1 = '+f(N))}: ta bort 1 → ${M('4'+V('n')+' = '+(f(N)-1))}`,`Dividera med 4: ${M(V('n')+' = '+N)}`],final:`Svar: figur ${N}`};}
 
 /* ---------- Ekvationer ---------- */
 /* Visuellt stöd: balansvåg. Ett föremål är {t:'x'|'n', v, g} där g = tas bort (streckad). */
@@ -186,7 +186,7 @@ function eqTask(kind){if(kind===undefined)kind=R(0,3);const v=pick(['x','y','z']
   if(kind===1){const c=a*x-b;if(c<1)return eqTask(kind);return{q:`Lös ekvationen: <span class="big">${M(`${a}${V(v)} − ${b} = ${c}`)}</span>`,type:'num',ans:x,
     steps:[`Målet är att få ${M(V(v))} ensam. Gör samma sak på båda sidor.`,
       `Ta bort ${M('− '+b)} genom att addera ${b} på båda sidor:<div class="calc">${M(`${a}${V(v)} − ${b} + ${b} = ${c} + ${b}`)}</div><div class="calc">${M(`${a}${V(v)} = ${c+b}`)}</div>`,
-      `Dela båda sidor med ${a}:<div class="calc">${M(frac(a+V(v),a)+' = '+frac(c+b,a))}</div><div class="calc">${M(V(v)+' = '+x)}</div>`,chk(M(`${a} · ${x} − ${b} = ${c}`))],final:`Svar: ${M(V(v)+' = '+x)}`};}
+      `Dividera båda sidor med ${a}:<div class="calc">${M(frac(a+V(v),a)+' = '+frac(c+b,a))}</div><div class="calc">${M(V(v)+' = '+x)}</div>`,chk(M(`${a} · ${x} − ${b} = ${c}`))],final:`Svar: ${M(V(v)+' = '+x)}`};}
   const d=R(2,6),q=R(2,9),X=d*q,bb=R(1,12);
   if(kind===2){const c=q+bb;return{q:`Lös ekvationen: <span class="big">${M(frac(V(v),d)+` + ${bb} = ${c}`)}</span>`,type:'num',ans:X,
     steps:[`${M(frac(V(v),d))} betyder ${M(V(v)+' / '+d)}. Vi vill få ${M(V(v))} ensam.`,
@@ -204,12 +204,12 @@ function boxTask(variant){
   if(variant===undefined?Math.random()<.7:variant===1){const k=R(2,4),x=R(2,8),m=R(1,9),tot=k*x+m;
     return{q:`Det är lika många tändstickor i varje ask. Hur många tändstickor är det i en ask?<div class="balance"><div class="side">${boxes(k)}<span class="op">+</span>${sticks(m)}<span class="cnt">${k} askar och ${m} stickor</span></div><span class="op">=</span><div class="side">${sticks(tot)}<span class="cnt">${tot} stickor</span></div></div>`,type:'num',ans:x,
       steps:[`Kalla antalet stickor i en ask för ${M(V('x'))}. Då kan bilden skrivas som en ekvation:<div class="calc">${M(`${k}${V('x')} + ${m} = ${tot}`)}</div>`,
-        `Ta bort ${m} stickor från båda sidor:<div class="calc">${M(`${k}${V('x')} = ${tot-m}`)}</div>`,`Dela de ${tot-m} stickorna lika på ${k} askar:<div class="calc">${M(`${V('x')} = ${tot-m} / ${k} = ${x}`)}</div>`,
+        `Ta bort ${m} stickor från båda sidor:<div class="calc">${M(`${k}${V('x')} = ${tot-m}`)}</div>`,`Dividera ${tot-m} med ${k} (en ask för varje grupp):<div class="calc">${M(`${V('x')} = ${tot-m} / ${k} = ${x}`)}</div>`,
         `Kontroll: ${M(`${k} · ${x} + ${m} = ${tot}`)} ✓`],final:`Svar: ${x} stickor i varje ask`};}
   const x=R(2,7),m=R(1,8),tot=3*x+m;
   return{q:`I ask B är det dubbelt så många tändstickor som i ask A. Hur många tändstickor är det i ask A?<div class="balance"><div class="side">${boxes(1,'A')}<span class="op">+</span>${boxes(1,'B')}<span class="op">+</span>${sticks(m)}</div><span class="op">=</span><div class="side">${sticks(tot)}<span class="cnt">${tot} stickor</span></div></div>`,type:'num',ans:x,
     steps:[`Kalla antalet i ask A för ${M(V('x'))}. Ask B har dubbelt så många, alltså ${M('2'+V('x'))}.`,`Ekvation:<div class="calc">${M(`${V('x')} + 2${V('x')} + ${m} = ${tot}`)}</div><div class="calc">${M(`3${V('x')} + ${m} = ${tot}`)}</div>`,
-      `Subtrahera ${m}: ${M(`3${V('x')} = ${tot-m}`)}. Dela med 3: ${M(V('x')+' = '+x)}.`,`Ask A har ${x} och ask B har ${2*x}. Kontroll: ${M(`${x} + ${2*x} + ${m} = ${tot}`)} ✓`],final:`Svar: ${x} stickor i ask A`};}
+      `Subtrahera ${m}: ${M(`3${V('x')} = ${tot-m}`)}. Dividera med 3: ${M(V('x')+' = '+x)}.`,`Ask A har ${x} och ask B har ${2*x}. Kontroll: ${M(`${x} + ${2*x} + ${m} = ${tot}`)} ✓`],final:`Svar: ${x} stickor i ask A`};}
 
 function eqBoth(){const v=pick(['x','y','z']);let x,a,b,c,d;
   do{x=R(1,10);c=R(1,5);a=c+R(1,4);b=R(1,15);d=(a-c)*x+b;}while(d===b);
@@ -218,13 +218,13 @@ function eqBoth(){const v=pick(['x','y','z']);let x,a,b,c,d;
     steps:[`Det finns ${M(V(v))} på båda sidor. Samla först alla ${M(V(v))} på samma sida.${balanceSVG([...BX(a),BN(b)],[...BX(c),BN(d)],v)}${balLegend(v)}`,
       `Subtrahera ${M(coefV(c,v))} på båda sidor:<div class="calc">${M(`${a}${V(v)} − ${coefV(c,v)} + ${b} = ${d}`)}</div><div class="calc">${M(`${coefV(k,v)} + ${b} = ${d}`)}</div>${balanceSVG([...BX(k),BN(b),...BX(c,1)],[BN(d),...BX(c,1)],v)}`,
       `Subtrahera ${b} på båda sidor:<div class="calc">${M(`${coefV(k,v)} = ${d-b}`)}</div>${balanceSVG([...BX(k),BN(b,1)],[BN(d-b),BN(b,1)],v)}`,
-      (k===1?`Nu står ${M(V(v))} ensam: ${M(V(v)+' = '+x)}`:`Dela båda sidor med ${k}:<div class="calc">${M(V(v)+' = '+(d-b)+' / '+k+' = '+x)}</div>`)+balanceSVG(BX(k),[...Array(k)].map(()=>BN(x)),v),
+      (k===1?`Nu står ${M(V(v))} ensam: ${M(V(v)+' = '+x)}`:`Dividera båda sidor med ${k}:<div class="calc">${M(V(v)+' = '+(d-b)+' / '+k+' = '+x)}</div>`)+balanceSVG(BX(k),[...Array(k)].map(()=>BN(x)),v),
       `Kontrollera: vänster led ${M(`${a} · ${x} + ${b} = ${a*x+b}`)}, höger led ${M(`${c} · ${x} + ${d} = ${c*x+d}`)} ✓`],final:`Svar: ${M(V(v)+' = '+x)}`};}
 function eqParen(){const v=pick(['x','y','z']),a=R(2,6),minus=Math.random()<.4;let x,b;do{x=R(1,12);b=R(1,9);}while(minus&&x<=b);
   const inner=minus?x-b:x+b,c=a*inner,op=minus?'−':'+';
   return{q:`Lös ekvationen: <span class="big">${M(`${a}(${V(v)} ${op} ${b}) = ${c}`)}</span>`,type:'num',ans:x,
     steps:[`${M(`${a}(${V(v)} ${op} ${b})`)} betyder ${M(`${a} · (${V(v)} ${op} ${b})`)}: ${a} gånger hela parentesen.`,
-      `Dela båda sidor med ${a}, så försvinner gångertecknet framför parentesen:<div class="calc">${M(`${V(v)} ${op} ${b} = ${c} / ${a}`)}</div><div class="calc">${M(`${V(v)} ${op} ${b} = ${inner}`)}</div>`,
+      `Dividera båda sidor med ${a}, så försvinner gångertecknet framför parentesen:<div class="calc">${M(`${V(v)} ${op} ${b} = ${c} / ${a}`)}</div><div class="calc">${M(`${V(v)} ${op} ${b} = ${inner}`)}</div>`,
       `${minus?'Addera':'Subtrahera'} ${b} på båda sidor:<div class="calc">${M(`${V(v)} = ${inner} ${minus?'+':'−'} ${b} = ${x}`)}</div>`,
       `Kontrollera: ${M(`${a}(${x} ${op} ${b}) = ${a} · ${inner} = ${c}`)} ✓`],final:`Svar: ${M(V(v)+' = '+x)}`};}
 const GEN_NUM3=()=>numTask([()=>['(',R(2,9),'+',R(2,9),')','·',R(2,5),'−',R(2,12)],()=>{const c=R(2,6);return[R(2,6),'·','(',c+R(1,6),'−',c,')','+',R(2,15)];},
@@ -239,7 +239,7 @@ function propPrice(){const C=[
    {t:(n,c,m)=>`Till ${n} portioner gröt behövs ${c} dl mjölk. Hur många dl mjölk behövs till ${m} portioner?`,one:'1 portion',qu:'portioner',u:'dl',p:[2,4]}];
   const ctx=pick(C),p=R(...ctx.p)*(ctx.mul||1),n=R(2,6);let m;do{m=R(2,10);}while(m===n);
   return{q:ctx.t(n,p*n,m),type:'num',ans:p*m,
-    steps:[`Det är proportionalitet: dubbelt så mycket av det ena ger dubbelt så mycket av det andra.`,`Räkna först ut hur mycket det blir för ${ctx.one}:<div class="calc">${M(`${p*n} / ${n} = ${p}`)} ${ctx.u}</div>${dnlSVG(n,m,p,ctx.qu,ctx.u,1)}<div class="vis vis-cap">Övre linjen och undre linjen hör ihop. Delar du med ${n} upptill måste du dela med ${n} nertill också.</div>`,`Multiplicera med ${m}:<div class="calc">${M(`${m} · ${p} = ${p*m}`)} ${ctx.u}</div>${dnlSVG(n,m,p,ctx.qu,ctx.u,2)}`],final:`Svar: ${p*m} ${ctx.u}`};}
+    steps:[`Det är proportionalitet: dubbelt så mycket av det ena ger dubbelt så mycket av det andra.`,`Räkna först ut hur mycket det blir för ${ctx.one}:<div class="calc">${M(`${p*n} / ${n} = ${p}`)} ${ctx.u}</div>${dnlSVG(n,m,p,ctx.qu,ctx.u,1)}<div class="vis vis-cap">Övre linjen och undre linjen hör ihop. Dividerar du med ${n} upptill måste du dividera med ${n} nertill också.</div>`,`Multiplicera med ${m}:<div class="calc">${M(`${m} · ${p} = ${p*m}`)} ${ctx.u}</div>${dnlSVG(n,m,p,ctx.qu,ctx.u,2)}`],final:`Svar: ${p*m} ${ctx.u}`};}
 function propTable(){const k=R(2,9),xs=shuffle([1,2,3,4,5,6,8,10]).slice(0,4).sort((a,b)=>a-b),ys=xs.map(x=>k*x),mi=R(0,3),row=Math.random()<.3?'x':'y';
   const j=mi===0?1:0;const ans=row==='y'?ys[mi]:xs[mi];
   return{q:`${M(V('x'))} och ${M(V('y'))} är proportionella. Vilket tal ska stå i den gula rutan?${tableHTML(xs,ys,{row,i:mi})}`,type:'num',ans,
@@ -344,7 +344,7 @@ const TOPICS=[
    <p><b>Kontrollera alltid:</b> ${M('3 · 5 + 5 = 20')} ✓</p>
    <h3>${M(V('x'))} på båda sidor</h3><p>Samla först alla ${M(V('x'))} på samma sida genom att subtrahera den minsta ${M(V('x'))}-termen från båda sidor.</p>
    <div class="ex">${M('5'+V('x')+' + 2 = 3'+V('x')+' + 10')}<br>${M('2'+V('x')+' + 2 = 10')} &nbsp;<small>(−3${V('x')} på båda sidor)</small><br>${M('2'+V('x')+' = 8')} &nbsp;<small>(−2)</small><br>${M(V('x')+' = 4')} &nbsp;<small>(/2)</small></div>
-   <h3>Ekvationer med parentes</h3><p>${M('4('+V('x')+' + 3)')} betyder 4 gånger hela parentesen. Dela båda sidor med talet framför parentesen först.</p>
+   <h3>Ekvationer med parentes</h3><p>${M('4('+V('x')+' + 3)')} betyder 4 gånger hela parentesen. Dividera båda sidor med talet framför parentesen först.</p>
    <div class="ex">${M('4('+V('x')+' + 3) = 28')}<br>${M(V('x')+' + 3 = 7')} &nbsp;<small>(/4 på båda sidor)</small><br>${M(V('x')+' = 4')} &nbsp;<small>(−3)</small></div>`}
 ];
 

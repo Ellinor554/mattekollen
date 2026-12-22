@@ -135,7 +135,7 @@ function forkorta(lvl){
   const circVis=bigD<=12?`<div class="vis" style="display:flex;gap:12px;align-items:center;margin:8px 0">${fracCircleSVG(bigD,bigN,'#45765c')}<span style="font-size:1.3em">=</span>${fracCircleSVG(d,n,'#45765c')}</div><div class="vis-cap">${M(frac(bigN,bigD))} och ${M(frac(n,d))} – samma andel är färgad, bråken är lika värda.</div>`:'';
   return{q:`Förkorta bråket: &nbsp;${M(frac(bigN,bigD))} &nbsp;Skriv svaret t.ex. 1/3.`,
     type:'expr',ans:`${n}/${d}`,show:M(frac(n,d)),
-    steps:[`Att förkorta: dela täljare <b>och</b> nämnare med samma tal.`,
+    steps:[`Att förkorta: dividera täljare <b>och</b> nämnare med samma tal.`,
       `${bigN} och ${bigD} är båda delbara med ${factor}.`,
       `${bigN} ÷ ${factor} = ${n}, &nbsp;${bigD} ÷ ${factor} = ${d}.`,
       `Förkortningen ger ${M(frac(n,d))}.${circVis}`],
@@ -193,7 +193,7 @@ function oaktaTillBlandat(){
   const splitCap=rem===0?`<div class="vis-cap">${whole} hela cirklar = ${whole}.</div>`:`<div class="vis-cap">${whole} hela cirklar + ${rem} delar av ${d} = ${M(`${whole}${frac(rem,d)}`)}.</div>`;
   return{q:`Skriv ${M(frac(n,d))} som blandad form. Skriv t.ex. 2+1/3.${circRow}`,
     type:'expr',ans:ansExpr,show:disp,
-    steps:[`Dela täljaren med nämnaren: ${n} ÷ ${d} = ${whole} rest ${rem}.`,
+    steps:[`Dividera täljaren med nämnaren: ${n} ÷ ${d} = ${whole} rest ${rem}.`,
       rem===0?`Jämnt delbart – svaret är ${whole}.`:`Heltalet är ${whole} (hela cirklar). Resten ${rem} är ny täljare med nämnaren ${d}.${circRow}${splitCap}`,
       rem===0?'':`Blandad form: ${M(`${whole}${frac(rem,d)}`)}.`].filter(s=>s),
     final:`Svar: ${disp}`};}
@@ -376,11 +376,11 @@ ${M(frac(1,3)+' = '+frac('1·4','3·4')+' = '+frac(4,12))} (förlängd med 4)</d
   lv:[[(lvl)=>forkorta(1)],[(lvl)=>forkorta(2)],[(lvl)=>forkorta(3)]],
   levels:{n:5,names:['Dividera med 2–3','Dividera med 3–5','Enklaste form']},
   theory:`<h3>Förkorta – varför och hur</h3>
-<p>Dela täljare <b>och</b> nämnare med samma tal. Värdet ändras inte.</p>
+<p>Dividera täljare <b>och</b> nämnare med samma tal. Värdet ändras inte.</p>
 <div class="ex">${M(frac(6,8)+' = '+frac('6÷2','8÷2')+' = '+frac(3,4))} (förkortat med 2)</div>
 <div class="vis" style="display:flex;gap:16px;align-items:center;margin:8px 0">${fracCircleSVG(8,6,C1)}<span>=</span>${fracCircleSVG(4,3,C1)}</div>
 <p>Ett bråk är i <b>enklaste form</b> när täljaren och nämnaren bara har 1 som gemensam faktor.</p>
-<div class="ex">${M(frac(12,16))} → dela med 4 → ${M(frac(3,4))} (enklaste form, GGD = 4)</div>`},
+<div class="ex">${M(frac(12,16))} → dividera med 4 → ${M(frac(3,4))} (enklaste form, GGD = 4)</div>`},
 
  {id:'jamfora',
   art:`<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="8" cy="13" r="6" fill="#dfe8d6" stroke="currentColor" stroke-width="1.5"/><path d="M8 7A6 6 0 0 1 14 13H8Z" fill="#45765c"/><circle cx="19" cy="13" r="6" fill="#ede6dd" stroke="currentColor" stroke-width="1.5"/><path d="M19 7A6 6 0 0 1 25 13H19Z" fill="#9a4f3d"/><path d="M19 7A6 6 0 0 0 13 13H19Z" fill="#9a4f3d"/></svg>`,
@@ -431,7 +431,7 @@ ${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
   lv:[[brakTillDec,decTillBrak],[brakTillDec,decTillBrak],[brakTillDec,decTillBrak]],
   levels:{n:5,names:['Enkla bråk','Tiondelar','Blandat']},
   theory:`<h3>Bråk → decimal</h3>
-<p>Dela täljaren med nämnaren:</p>
+<p>Dividera täljaren med nämnaren:</p>
 <div class="ex">${M(frac(3,4))}: 3 ÷ 4 = 0,75 &nbsp; &nbsp; ${M(frac(1,5))}: 1 ÷ 5 = 0,2</div>
 <h3>Vanliga samband</h3>
 <table class="vt"><tr><th>Bråk</th><td>${M(frac(1,2))}</td><td>${M(frac(1,4))}</td><td>${M(frac(3,4))}</td><td>${M(frac(1,5))}</td><td>${M(frac(1,10))}</td></tr>
@@ -466,7 +466,7 @@ ${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
 <tr><td>${M(frac(1,5))}</td><td>0,2</td><td>20%</td></tr>
 <tr><td>${M(frac(1,10))}</td><td>0,1</td><td>10%</td></tr></table>
 <h3>Omvandla</h3>
-<ul class="rules"><li>Bråk → decimal: dela täljaren med nämnaren</li>
+<ul class="rules"><li>Bråk → decimal: dividera täljaren med nämnaren</li>
 <li>Decimal → procent: multiplicera med 100</li>
 <li>Procent → bråk: skriv ${M(frac('x',100))} och förkorta</li></ul>`},
 

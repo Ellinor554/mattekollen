@@ -151,7 +151,7 @@ const TOPICS=[
   <tr><td style="padding:4px 10px"><b>1 cm</b></td><td style="padding:4px 10px">10 mm</td></tr>
 </table>
 <h3>Kom ihåg</h3>
-<ul class="rules"><li>Mot <b>större enhet</b> → dela</li><li>Mot <b>mindre enhet</b> → multiplicera</li></ul>
+<ul class="rules"><li>Mot <b>större enhet</b> → dividera</li><li>Mot <b>mindre enhet</b> → multiplicera</li></ul>
 <div class="ex">30 cm → dm: 30 ÷ 10 = 3 dm<br>4 m → dm: 4 × 10 = 40 dm</div>`},
 
  {id:'skala',
