@@ -472,13 +472,43 @@ const TOPICS=[
   lv:[[vinklarEnkel],[vinklarTriangel],[vinklarBlandad]],
   levels:{n:5,names:['Känna igen','Triangelns vinklar','Blandade']},
   theory:`<h3>Typer av vinklar</h3>
-<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.95rem">
-  <tr style="background:rgba(0,0,0,0.07)"><th style="padding:5px 10px;text-align:left">Namn</th><th style="padding:5px 10px;text-align:left">Storlek</th><th style="padding:5px 10px;text-align:left">Exempel</th></tr>
-  <tr><td style="padding:4px 10px"><b>Spetsig</b></td><td style="padding:4px 10px">Mindre än 90°</td><td style="padding:4px 10px">30°, 45°, 75°</td></tr>
-  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>Rät</b></td><td style="padding:4px 10px">Exakt 90°</td><td style="padding:4px 10px">Hörnet på ett papper</td></tr>
-  <tr><td style="padding:4px 10px"><b>Trubbig</b></td><td style="padding:4px 10px">Större än 90°</td><td style="padding:4px 10px">100°, 120°, 150°</td></tr>
-  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>Rak</b></td><td style="padding:4px 10px">Exakt 180°</td><td style="padding:4px 10px">En rak linje</td></tr>
-</table>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;justify-content:center">
+  <div style="flex:1;min-width:110px;text-align:center;background:rgba(122,74,92,0.06);border-radius:8px;padding:6px 4px">
+    <svg viewBox="0 0 110 70" style="width:100%;max-width:130px" aria-hidden="true">
+      <line x1="35" y1="58" x2="97" y2="58" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="35" y1="58" x2="69" y2="24" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M55,58 A20,20 0 0,0 49.1,43.9" fill="none" stroke="#7a4a5c" stroke-width="1.5"/>
+      <text x="62" y="47" font-size="10" fill="#7a4a5c" text-anchor="middle" dominant-baseline="middle">45°</text>
+    </svg>
+    <div style="font-size:0.88rem;margin-top:2px"><b>Spetsig</b><br><span style="font-size:0.8rem">under 90°</span></div>
+  </div>
+  <div style="flex:1;min-width:110px;text-align:center;background:rgba(122,74,92,0.06);border-radius:8px;padding:6px 4px">
+    <svg viewBox="0 0 110 70" style="width:100%;max-width:130px" aria-hidden="true">
+      <line x1="35" y1="58" x2="97" y2="58" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="35" y1="58" x2="35" y2="12" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <polyline points="46,58 46,47 35,47" fill="none" stroke="#7a4a5c" stroke-width="1.4"/>
+      <text x="58" y="38" font-size="10" fill="#7a4a5c" dominant-baseline="middle">90°</text>
+    </svg>
+    <div style="font-size:0.88rem;margin-top:2px"><b>Rät</b><br><span style="font-size:0.8rem">exakt 90°</span></div>
+  </div>
+  <div style="flex:1;min-width:110px;text-align:center;background:rgba(122,74,92,0.06);border-radius:8px;padding:6px 4px">
+    <svg viewBox="0 0 110 70" style="width:100%;max-width:130px" aria-hidden="true">
+      <line x1="35" y1="58" x2="97" y2="58" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="35" y1="58" x2="19" y2="30" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M55,58 A20,20 0 0,0 25,40.7" fill="none" stroke="#7a4a5c" stroke-width="1.5"/>
+      <text x="49" y="33" font-size="10" fill="#7a4a5c" text-anchor="middle" dominant-baseline="middle">120°</text>
+    </svg>
+    <div style="font-size:0.88rem;margin-top:2px"><b>Trubbig</b><br><span style="font-size:0.8rem">över 90°</span></div>
+  </div>
+  <div style="flex:1;min-width:110px;text-align:center;background:rgba(122,74,92,0.06);border-radius:8px;padding:6px 4px">
+    <svg viewBox="0 0 110 70" style="width:100%;max-width:130px" aria-hidden="true">
+      <line x1="8" y1="45" x2="102" y2="45" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="55" cy="45" r="3.5" fill="#7a4a5c"/>
+      <text x="55" y="30" font-size="10" fill="#7a4a5c" text-anchor="middle" dominant-baseline="middle">180°</text>
+    </svg>
+    <div style="font-size:0.88rem;margin-top:2px"><b>Rak</b><br><span style="font-size:0.8rem">exakt 180°</span></div>
+  </div>
+</div>
 <h3>Vinkelsumman i en triangel</h3>
 <p>Vinklarna i en triangel är alltid <b>180°</b> tillsammans.</p>
 <div class="ex">Två vinklar är 60° och 70°.<br>60° + 70° = 130°.<br>Tredje vinkeln: 180° − 130° = <b>50°</b></div>
