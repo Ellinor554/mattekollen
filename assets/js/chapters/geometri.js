@@ -235,12 +235,12 @@ const TOPICS=[
   lv:[[skalaEnkel],[skalaBerakna],[skalaBlandad]],
   levels:{n:5,names:['1:10 och 1:100','Fler skalor','Kartor och kontext']},
   theory:`<h3>Vad är skala?</h3>
-<p>Skala visar förhållandet mellan ett mått på en ritning eller karta och det verkliga måttet.</p>
-<div class="ex"><b>Skala 1:100</b> betyder att 1 cm på ritningen = 100 cm i verkligheten.</div>
-<h3>Räkna ut verkligt mått</h3>
-<div class="ex">Ritningens mått × skalfaktorn = Verkligt mått<br>4 cm × 100 = 400 cm = 4 m</div>
-<h3>Räkna ut ritningens mått</h3>
-<div class="ex">Verkligt mått ÷ skalfaktorn = Ritningens mått<br>6 m = 600 cm. &nbsp;600 ÷ 100 = 6 cm</div>
+<p>Skala visar förhållandet mellan ett mått på en ritning eller karta och det verkliga måttet. På en karta är allt <b>förminsktat</b> – i verkligheten är allt mycket större.</p>
+<div class="ex"><b>Skala 1:100</b> betyder att 1 cm på ritningen = 100 cm i verkligheten.<br>Ritningen är 100 gånger mindre än verkligheten.</div>
+<h3>Från ritning till verklighet → multiplicera</h3>
+<div class="ex">Mått på ritningen × skalfaktorn = Verkligt mått<br>4 cm × 100 = 400 cm = 4 m</div>
+<h3>Från verklighet till ritning → dividera</h3>
+<div class="ex">Verkligt mått ÷ skalfaktorn = Mått på ritningen<br>6 m = 600 cm. &nbsp;600 ÷ 100 = 6 cm</div>
 <h3>Vanliga skalor</h3>
 <table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.95rem">
   <tr style="background:rgba(0,0,0,0.07)"><th style="padding:5px 10px;text-align:left">Skala</th><th style="padding:5px 10px;text-align:left">Används till</th></tr>
