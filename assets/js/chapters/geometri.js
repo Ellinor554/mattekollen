@@ -595,6 +595,98 @@ function areaBlandad(){
 }
 
 /* =====================================================================
+   Volym
+   ===================================================================== */
+
+function ratblockSVG(l,b,h){
+  const col='#664a7a';
+  /* Front: (16,28)-(74,28)-(74,64)-(16,64)  Depth: dx=18,dy=14
+     Top:   (16,28)-(34,14)-(92,14)-(74,28)
+     Right: (74,28)-(92,14)-(92,50)-(74,64)  */
+  return `<div class="vis"><svg viewBox="0 0 108 78" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <polygon points="16,28 74,28 74,64 16,64" fill="rgba(102,74,122,0.08)" stroke="#888" stroke-width="1.5"/>
+    <polygon points="16,28 34,14 92,14 74,28" fill="rgba(102,74,122,0.14)" stroke="#888" stroke-width="1.5"/>
+    <polygon points="74,28 92,14 92,50 74,64" fill="rgba(102,74,122,0.11)" stroke="#888" stroke-width="1.5"/>
+    <text x="45" y="74" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="63" y="11" font-size="9" fill="${col}" text-anchor="middle">${b}</text>
+    <text x="9"  y="46" font-size="9" fill="${col}" dominant-baseline="middle" text-anchor="middle">${h}</text>
+  </svg></div>`;
+}
+
+function kubSVG(s){
+  const col='#664a7a';
+  /* Front: (20,22)-(64,22)-(64,66)-(20,66)  44×44 square face  Depth: dx=16,dy=14
+     Top:   (20,22)-(36,8)-(80,8)-(64,22)
+     Right: (64,22)-(80,8)-(80,52)-(64,66)  */
+  return `<div class="vis"><svg viewBox="0 0 100 78" style="max-width:180px;display:block;margin:8px auto" aria-hidden="true">
+    <polygon points="20,22 64,22 64,66 20,66" fill="rgba(102,74,122,0.08)" stroke="#888" stroke-width="1.5"/>
+    <polygon points="20,22 36,8 80,8 64,22"   fill="rgba(102,74,122,0.14)" stroke="#888" stroke-width="1.5"/>
+    <polygon points="64,22 80,8 80,52 64,66"  fill="rgba(102,74,122,0.11)" stroke="#888" stroke-width="1.5"/>
+    <text x="42" y="75" font-size="9" fill="${col}" text-anchor="middle">${s}</text>
+  </svg></div>`;
+}
+
+/* Nivå 1 – Rätblock och kub med givna mått */
+function volymEnkel(){
+  const tasks=[
+    ()=>{const l=R(2,8),b=R(2,6),h=R(2,5);const v=l*b*h;
+      return{q:`En rätblock är ${l} cm lång, ${b} cm bred och ${h} cm hög. Räkna ut volymen (i cm³).${ratblockSVG(l,b,h)}`,
+        a:v,s:[`V = l × b × h`,`V = ${l} × ${b} × ${h} = ${v} cm³.`],f:`Svar: ${v} cm³`};},
+    ()=>{const sz=R(2,5);const v=sz*sz*sz;
+      return{q:`En kub har sidan ${sz} cm. Räkna ut volymen (i cm³).${kubSVG(sz)}`,
+        a:v,s:[`En kub: V = s × s × s`,`V = ${sz} × ${sz} × ${sz} = ${v} cm³.`],f:`Svar: ${v} cm³`};},
+    ()=>{const l=R(2,6),b=R(2,5),h=R(2,4);const v=l*b*h;
+      return{q:`En ask är ${l} dm lång, ${b} dm bred och ${h} dm hög. Hur stor är volymen (i dm³)?${ratblockSVG(l,b,h)}`,
+        a:v,s:[`V = l × b × h`,`V = ${l} × ${b} × ${h} = ${v} dm³.`],f:`Svar: ${v} dm³`};},
+    ()=>{const l=R(3,8),b=R(2,5),h=R(2,4);const v=l*b*h;
+      return{q:`En rätblock är ${l} m lång, ${b} m bred och ${h} m hög. Räkna ut volymen (i m³).${ratblockSVG(l,b,h)}`,
+        a:v,s:[`V = l × b × h`,`V = ${l} × ${b} × ${h} = ${v} m³.`],f:`Svar: ${v} m³`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 2 – Blandade figurer, hitta saknad sida */
+function volymFigurer(){
+  const tasks=[
+    ()=>{const l=R(3,10),b=R(2,8),h=R(2,6);const v=l*b*h;
+      return{q:`En rätblock har volymen ${v} cm³. Längden är ${l} cm och bredden ${b} cm. Hur hög är rätblocket?`,
+        a:h,s:[`V = l × b × h`,`${v} = ${l} × ${b} × h`,`${l*b} × h = ${v}`,`h = ${v} ÷ ${l*b} = ${h} cm.`],f:`Svar: ${h} cm`};},
+    ()=>{const sz=pick([2,3,4,5]);const v=sz*sz*sz;
+      return{q:`En kub har volymen ${v} cm³. Hur lång är varje sida?${kubSVG('?')}`,
+        a:sz,s:[`V = s × s × s`,`${v} = s³`,`s = ${sz} cm (eftersom ${sz} × ${sz} × ${sz} = ${v}).`],f:`Svar: ${sz} cm`};},
+    ()=>{const l=R(4,12),b=R(3,8),h=R(2,6);const v=l*b*h;
+      return{q:`En rätblock är ${l} cm lång, ${b} cm bred och ${h} cm hög. Räkna ut volymen (i cm³).${ratblockSVG(l,b,h)}`,
+        a:v,s:[`V = l × b × h`,`V = ${l} × ${b} × ${h} = ${l*b} × ${h} = ${v} cm³.`],f:`Svar: ${v} cm³`};},
+    ()=>{const l=R(3,8),b=R(2,6),h=R(2,5);const v=l*b*h;
+      return{q:`En rätblock har volymen ${v} dm³. Längden är ${l} dm och höjden ${h} dm. Hur bred är rätblocket?`,
+        a:b,s:[`V = l × b × h`,`${v} = ${l} × b × ${h}`,`${l*h} × b = ${v}`,`b = ${v} ÷ ${l*h} = ${b} dm.`],f:`Svar: ${b} dm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 3 – Problemlösning */
+function volymBlandad(){
+  const tasks=[
+    ()=>{const l=R(2,6),b=R(2,5),h=R(2,4);const v=l*b*h;
+      return{q:`En akvarium är ${l} dm lång, ${b} dm bred och ${h} dm hög. Akvariet fylls helt med vatten. Hur många liter ryms det? (1 dm³ = 1 liter)`,
+        a:v,s:[`V = l × b × h`,`V = ${l} × ${b} × ${h} = ${v} dm³.`,`${v} dm³ = ${v} liter.`],f:`Svar: ${v} liter`};},
+    ()=>{const sz=pick([2,3]);const f1=R(2,5),f2=R(2,4),f3=R(2,4);const bl=sz*f1,bb=sz*f2,bh=sz*f3;const n=f1*f2*f3;
+      return{q:`En stor låda är ${bl} cm lång, ${bb} cm bred och ${bh} cm hög. Hur många kuber med sidan ${sz} cm får plats i lådan?`,
+        a:n,s:[`Längs längden: ${bl} ÷ ${sz} = ${f1}`,`Längs bredden: ${bb} ÷ ${sz} = ${f2}`,`Längs höjden: ${bh} ÷ ${sz} = ${f3}`,`Totalt: ${f1} × ${f2} × ${f3} = ${n} kuber.`],f:`Svar: ${n} kuber`};},
+    ()=>{const l=R(2,8),b=R(2,6),h=R(2,5);const v=l*b*h;const pris=pick([50,80,100,120,150]);
+      return{q:`En swimmingpool är ${l} m lång, ${b} m bred och ${h} m djup. Poolens vatten behandlas med klor som kostar ${pris} kr per m³ vatten. Vad kostar klorbehandlingen?`,
+        a:v*pris,s:[`V = l × b × h = ${l} × ${b} × ${h} = ${v} m³.`,`Kostnad = ${v} × ${pris} = ${v*pris} kr.`],f:`Svar: ${v*pris} kr`};},
+    ()=>{const l1=R(3,8),b1=R(2,6),h1=R(2,5);const l2=R(2,6),b2=R(2,5),h2=R(2,4);const v1=l1*b1*h1,v2=l2*b2*h2;const diff=Math.abs(v1-v2);
+      return{q:`Låda A är ${l1}×${b1}×${h1} cm. Låda B är ${l2}×${b2}×${h2} cm. Hur många cm³ större är den större lådan?`,
+        a:diff,s:[`Låda A: ${l1}×${b1}×${h1} = ${v1} cm³.`,`Låda B: ${l2}×${b2}×${h2} = ${v2} cm³.`,`Skillnad: ${Math.max(v1,v2)} − ${Math.min(v1,v2)} = ${diff} cm³.`],f:`Svar: ${diff} cm³`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* =====================================================================
    Teori
    ===================================================================== */
 const TOPICS=[
@@ -771,9 +863,43 @@ O = 4 × 5 = <strong>20 cm</strong></p>`},
     <polygon points="15,10 21,5 21,15 15,20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
   </svg>`,
   name:'Volym',icon:'V=',c:'#664a7a',cl:'#e3d7ea',
-  lv:[[platshallare],[platshallare],[platshallare]],
+  lv:[[volymEnkel],[volymFigurer],[volymBlandad]],
   levels:{n:5,names:['Räkna ut','Blandade figurer','Problem']},
-  theory:`<h3>Volym</h3><p>Teori tillkommer.</p>`},
+  theory:`<h3>Vad är volym?</h3>
+<p>Volymen anger hur mycket utrymme ett föremål tar upp – hur mycket som ryms inuti det. Volym mäts i kubikenheter: mm³, cm³, dm³ och m³.</p>
+
+<h3>Formler</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0">
+  <div style="background:#fff;border:1.5px solid #b09ac4;border-radius:8px;padding:10px 14px;min-width:160px">
+    <div style="font-size:11px;color:#664a7a;font-weight:600;margin-bottom:4px">Rätblock</div>
+    <svg viewBox="0 0 108 78" style="width:108px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <polygon points="16,28 74,28 74,64 16,64" fill="rgba(102,74,122,0.08)" stroke="#664a7a" stroke-width="1.5"/>
+      <polygon points="16,28 34,14 92,14 74,28" fill="rgba(102,74,122,0.14)" stroke="#664a7a" stroke-width="1.5"/>
+      <polygon points="74,28 92,14 92,50 74,64" fill="rgba(102,74,122,0.11)" stroke="#664a7a" stroke-width="1.5"/>
+      <text x="45" y="74" font-size="9" fill="#664a7a" text-anchor="middle">l</text>
+      <text x="63" y="11" font-size="9" fill="#664a7a" text-anchor="middle">b</text>
+      <text x="9"  y="46" font-size="9" fill="#664a7a" dominant-baseline="middle" text-anchor="middle">h</text>
+    </svg>
+    <div style="font-size:13px;font-weight:600;color:#664a7a">V = l × b × h</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #b09ac4;border-radius:8px;padding:10px 14px;min-width:140px">
+    <div style="font-size:11px;color:#664a7a;font-weight:600;margin-bottom:4px">Kub</div>
+    <svg viewBox="0 0 100 78" style="width:100px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <polygon points="20,22 64,22 64,66 20,66" fill="rgba(102,74,122,0.08)" stroke="#664a7a" stroke-width="1.5"/>
+      <polygon points="20,22 36,8 80,8 64,22"   fill="rgba(102,74,122,0.14)" stroke="#664a7a" stroke-width="1.5"/>
+      <polygon points="64,22 80,8 80,52 64,66"  fill="rgba(102,74,122,0.11)" stroke="#664a7a" stroke-width="1.5"/>
+      <text x="42" y="75" font-size="9" fill="#664a7a" text-anchor="middle">s</text>
+    </svg>
+    <div style="font-size:13px;font-weight:600;color:#664a7a">V = s × s × s</div>
+  </div>
+</div>
+
+<h3>Volym och liter</h3>
+<p>1 dm³ = 1 liter. Det betyder att en låda som är 1 dm × 1 dm × 1 dm rymmer exakt 1 liter.</p>
+
+<h3>Exempel</h3>
+<p>Rätblock: l = 5 cm, b = 3 cm, h = 2 cm → V = 5 × 3 × 2 = <strong>30 cm³</strong></p>
+<p>Kub: s = 4 dm → V = 4 × 4 × 4 = <strong>64 dm³</strong></p>`},
 
  {id:'vinklar',
   art:`<svg viewBox="0 0 26 22" aria-hidden="true">
