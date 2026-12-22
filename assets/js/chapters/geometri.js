@@ -220,23 +220,44 @@ function vinkelSVG(deg){
 
 function triangelSVG(v1,v2,v3,visaMissing){
   const col='#7a4a5c';
+  // Beräkna hörn utifrån faktiska vinklar (v1=nedre-vänster, v2=nedre-höger, v3=toppen)
+  const a1=v1*Math.PI/180, a2=v2*Math.PI/180;
+  const sinSum=Math.sin(a1+a2);
+  // Normaliserade koordinater med bas=1 (matematisk y uppåt)
+  const nTx=Math.sin(a2)*Math.cos(a1)/sinSum;
+  const nTy=Math.sin(a2)*Math.sin(a1)/sinSum;
+  // SVG-layout
+  const W=110,H=80,padX=16,padYbot=18,padYtop=14;
+  const scale=Math.min(W-2*padX, (H-padYbot-padYtop)/nTy);
+  const baseY=H-padYbot, baseX=(W-scale)/2;
+  const p1x=baseX,     p1y=baseY;
+  const p2x=baseX+scale, p2y=baseY;
+  const p3x=baseX+nTx*scale, p3y=baseY-nTy*scale;
+  // Rätvinkelmärke om någon vinkel är 90°
+  let rm=''; const sq=7;
+  if(v1===90)rm=`<polyline points="${(p1x+sq).toFixed(1)},${p1y} ${(p1x+sq).toFixed(1)},${(p1y-sq).toFixed(1)} ${p1x.toFixed(1)},${(p1y-sq).toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.2"/>`;
+  else if(v2===90)rm=`<polyline points="${(p2x-sq).toFixed(1)},${p2y} ${(p2x-sq).toFixed(1)},${(p2y-sq).toFixed(1)} ${p2x.toFixed(1)},${(p2y-sq).toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.2"/>`;
   const t3=visaMissing?'?°':`${v3}°`;
-  return `<div class="vis"><svg viewBox="0 0 110 72" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
-    <polygon points="10,64 100,64 55,10" fill="rgba(122,74,92,0.09)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
-    <text x="12" y="72" font-size="9" fill="${col}">${v1}°</text>
-    <text x="88" y="72" font-size="9" fill="${col}" text-anchor="end">${v2}°</text>
-    <text x="55" y="8" font-size="9" fill="${col}" text-anchor="middle">${t3}</text>
+  return `<div class="vis"><svg viewBox="0 0 ${W} ${H}" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <polygon points="${p1x.toFixed(1)},${p1y} ${p2x.toFixed(1)},${p2y} ${p3x.toFixed(1)},${p3y.toFixed(1)}" fill="rgba(122,74,92,0.09)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
+    ${rm}
+    <text x="${(p1x-2).toFixed(1)}" y="${(p1y+10).toFixed(1)}" font-size="9" fill="${col}" text-anchor="end">${v1}°</text>
+    <text x="${(p2x+2).toFixed(1)}" y="${(p2y+10).toFixed(1)}" font-size="9" fill="${col}" text-anchor="start">${v2}°</text>
+    <text x="${p3x.toFixed(1)}" y="${Math.max(9,p3y-4).toFixed(1)}" font-size="9" fill="${col}" text-anchor="middle">${t3}</text>
   </svg></div>`;
 }
 
 function fyrhorningSVG(v1,v2,v3,v4,visaMissing){
   const col='#7a4a5c';
-  const pts=[[12,62],[96,68],[88,14],[22,12]];
+  // Hörn med tillräcklig marginal för etiketter
+  const pts=[[35,72],[93,76],[85,22],[37,18]];
   const pts_s=pts.map(p=>p.join(',')).join(' ');
   const labels=[`${v1}°`,`${v2}°`,`${v3}°`,visaMissing?'?°':`${v4}°`];
-  const offsets=[[-14,9],[12,9],[12,-7],[-14,-7]];
-  const texts=pts.map((p,i)=>`<text x="${p[0]+offsets[i][0]}" y="${p[1]+offsets[i][1]}" font-size="8.5" fill="${col}" text-anchor="middle" dominant-baseline="middle">${labels[i]}</text>`).join('');
-  return `<div class="vis"><svg viewBox="0 0 110 82" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+  // Etiketter utanför formen, text-anchor pekar bort från mitten
+  const lpos=[[27,83],[103,86],[103,13],[27,10]];
+  const anchors=['end','start','start','end'];
+  const texts=lpos.map((lp,i)=>`<text x="${lp[0]}" y="${lp[1]}" font-size="9" fill="${col}" text-anchor="${anchors[i]}">${labels[i]}</text>`).join('');
+  return `<div class="vis"><svg viewBox="0 0 130 95" style="max-width:220px;display:block;margin:8px auto" aria-hidden="true">
     <polygon points="${pts_s}" fill="rgba(122,74,92,0.09)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
     ${texts}
   </svg></div>`;
