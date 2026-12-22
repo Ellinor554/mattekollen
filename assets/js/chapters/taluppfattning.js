@@ -298,6 +298,182 @@ function grundtalTallinje(){
   return pick(tasks)();
 }
 
+/* =====================================================================
+   Negativa tal
+   ===================================================================== */
+
+function tallinjeNegSVG(min,max,marks=[]){
+  const w=260,h=50,pl=22,pr=16;
+  const rw=w-pl-pr;
+  const xv=v=>pl+rw*(v-min)/(max-min);
+  const rangeSize=max-min;
+  const step=rangeSize<=10?1:rangeSize<=20?2:rangeSize<=40?5:10;
+  let svg=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block;margin:6px auto;overflow:visible">`;
+  svg+=`<line x1="${pl}" y1="26" x2="${w-pr}" y2="26" stroke="#555" stroke-width="1.5"/>`;
+  svg+=`<polygon points="${w-pr},26 ${w-pr-6},22 ${w-pr-6},30" fill="#555"/>`;
+  for(let v=Math.ceil(min/step)*step;v<=max;v+=step){
+    const lx=Math.round(xv(v));
+    svg+=`<line x1="${lx}" y1="22" x2="${lx}" y2="30" stroke="#777" stroke-width="1"/>`;
+    svg+=`<text x="${lx}" y="43" font-size="9" text-anchor="middle" fill="#555">${v}</text>`;
+  }
+  if(min<=0&&0<=max){
+    const zx=Math.round(xv(0));
+    svg+=`<line x1="${zx}" y1="17" x2="${zx}" y2="35" stroke="#333" stroke-width="2"/>`;
+  }
+  for(const v of marks){
+    const mx=Math.round(xv(v));
+    svg+=`<circle cx="${mx}" cy="26" r="5" fill="#c0392b" stroke="white" stroke-width="1.5"/>`;
+    svg+=`<text x="${mx}" y="15" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">${v}</text>`;
+  }
+  svg+=`</svg>`;
+  return svg;
+}
+
+/* Nivå 1 – Jämföra negativa tal */
+function negativaJamfora(){
+  const tasks=[
+    ()=>{
+      const type=pick(['nn','np','pn']);
+      let a,b;
+      if(type==='nn'){ a=R(-12,-3); b=R(-12,-1); while(b===a)b=R(-12,-1); }
+      else if(type==='np'){ a=R(-10,-1); b=R(1,10); }
+      else { a=R(1,10); b=R(-10,-1); }
+      const ans=a<b?'<':'>';
+      const mn=Math.min(a,b),mx=Math.max(a,b);
+      const fkl=(a<0&&b<0)
+        ?`Båda är negativa. ${mn} ligger längre till vänster på tallinjen än ${mx}, så ${mn} &lt; ${mx}.`
+        :`${a<0?a:b} är negativt (vänster om 0) och ${a>0?a:b} är positivt (höger om 0). Negativt &lt; positivt.`;
+      return{q:`Skriv &lt; eller &gt;: &nbsp; <b>${a} ___ ${b}</b>`,
+        type:'text',ans,
+        steps:[tallinjeNegSVG(mn-3,mx+3,[a,b]),fkl,`Svar: ${a} <b>${ans}</b> ${b}`],
+        final:`Svar: ${ans}`};
+    },
+    ()=>{
+      const a=R(-12,-3);
+      let b=R(-4,3); while(b===a)b=R(-4,3);
+      let c=R(2,12); while(c===a||c===b)c=R(2,12);
+      const opts=shuffle([a,b,c]);
+      const minst=Math.min(a,b,c);
+      const ansL=['a','b','c'][opts.indexOf(minst)];
+      return{q:`Vilket är det minsta talet?<br>a) <b>${opts[0]}</b> &nbsp;&nbsp; b) <b>${opts[1]}</b> &nbsp;&nbsp; c) <b>${opts[2]}</b>`,
+        type:'text',ans:ansL,
+        steps:[tallinjeNegSVG(Math.min(a,b,c)-3,Math.max(a,b,c)+3,[a,b,c]),
+               `Ordning på tallinjen: ${[a,b,c].sort((x,y)=>x-y).join(' &lt; ')}`,
+               `Minst är <b>${minst}</b> (alternativ ${ansL})`],
+        final:`Svar: ${ansL}`};
+    },
+    ()=>{
+      const a=R(-12,-3);
+      let b=R(-3,4); while(b===a)b=R(-3,4);
+      let c=R(3,12); while(c===a||c===b)c=R(3,12);
+      const opts=shuffle([a,b,c]);
+      const storst=Math.max(a,b,c);
+      const ansL=['a','b','c'][opts.indexOf(storst)];
+      return{q:`Vilket är det största talet?<br>a) <b>${opts[0]}</b> &nbsp;&nbsp; b) <b>${opts[1]}</b> &nbsp;&nbsp; c) <b>${opts[2]}</b>`,
+        type:'text',ans:ansL,
+        steps:[tallinjeNegSVG(Math.min(a,b,c)-3,Math.max(a,b,c)+3,[a,b,c]),
+               `Ordning på tallinjen: ${[a,b,c].sort((x,y)=>x-y).join(' &lt; ')}`,
+               `Störst är <b>${storst}</b> (alternativ ${ansL})`],
+        final:`Svar: ${ansL}`};
+    },
+  ];
+  return pick(tasks)();
+}
+
+/* Nivå 2 – Räkna med temperatur och talföljder */
+function negativaRakna(){
+  const tasks=[
+    ()=>{
+      const start=R(-18,-2),rise=R(2,14);
+      const result=start+rise;
+      return{q:`Temperaturen är <b>${start}°C</b> och stiger <b>${rise}°C</b>. Vilken temperatur blir det?`,
+        type:'num',ans:result,
+        steps:[tallinjeNegSVG(Math.min(start,result)-2,Math.max(start,result)+2,[start,result]),
+               `${start} + ${rise} = ${result}`,
+               `Svaret är <b>${result}°C</b>`],
+        final:`Svar: ${result}°C`};
+    },
+    ()=>{
+      const start=R(-8,8),fall=R(2,14);
+      const result=start-fall;
+      return{q:`Temperaturen är <b>${start}°C</b> och sjunker <b>${fall}°C</b>. Vilken temperatur blir det?`,
+        type:'num',ans:result,
+        steps:[tallinjeNegSVG(Math.min(start,result)-2,Math.max(start,result)+2,[start,result]),
+               `${start} − ${fall} = ${result}`,
+               `Svaret är <b>${result}°C</b>`],
+        final:`Svar: ${result}°C`};
+    },
+    ()=>{
+      const start=R(-15,8);
+      const step=pick([-4,-3,-2,-1,1,2,3,4]);
+      const terms=[start,start+step,start+2*step,start+3*step];
+      const next=start+4*step;
+      const stepStr=step>0?`+${step}`:` ${step}`;
+      return{q:`Vad är nästa tal i talföljden?<br><b>${terms.join(', ')}, ___</b>`,
+        type:'num',ans:next,
+        steps:[`Steget i talföljden är <b>${stepStr}</b> varje gång.`,
+               `${terms[3]} ${stepStr} = ${next}`,
+               `Nästa tal är <b>${next}</b>`],
+        final:`Svar: ${next}`};
+    },
+    ()=>{
+      const a=R(-15,-2),b=R(a+3,10);
+      const diff=b-a;
+      return{q:`Temperaturen var <b>${a}°C</b> och steg till <b>${b}°C</b>. Hur många grader steg temperaturen?`,
+        type:'num',ans:diff,
+        steps:[tallinjeNegSVG(a-2,b+2,[a,b]),
+               `${b} − (${a}) = ${b} + ${Math.abs(a)} = ${diff}`,
+               `Temperaturen steg <b>${diff} grader</b>`],
+        final:`Svar: ${diff}`};
+    },
+  ];
+  return pick(tasks)();
+}
+
+/* Nivå 3 – Mellantal och saknade tal */
+function negativaProblem(){
+  const tasks=[
+    ()=>{
+      const mid=R(-8,8),diff=R(2,8);
+      const a=mid-diff,b=mid+diff;
+      return{q:`Vilket tal ligger exakt mitt emellan <b>${a}</b> och <b>${b}</b>?`,
+        type:'num',ans:mid,
+        steps:[tallinjeNegSVG(a-2,b+2,[a,mid,b]),
+               `Mitt emellan = (${a} + ${b}) ÷ 2 = ${a+b} ÷ 2 = ${mid}`,
+               `Svaret är <b>${mid}</b>`],
+        final:`Svar: ${mid}`};
+    },
+    ()=>{
+      const start=R(-18,5);
+      const step=pick([-5,-4,-3,-2,2,3,4,5]);
+      const terms=[start,start+step,start+2*step,start+3*step,start+4*step];
+      const hiddenIdx=R(1,3);
+      const hidden=terms[hiddenIdx];
+      const shown=terms.map((t,i)=>i===hiddenIdx?'___':`${t}`);
+      const stepStr=step>0?`+${step}`:` ${step}`;
+      return{q:`Vilket tal saknas i talföljden?<br><b>${shown.join(', ')}</b>`,
+        type:'num',ans:hidden,
+        steps:[`Steget i talföljden är <b>${stepStr}</b> varje gång.`,
+               `${terms[hiddenIdx-1]} ${stepStr} = ${hidden}`,
+               `Det saknade talet är <b>${hidden}</b>`],
+        final:`Svar: ${hidden}`};
+    },
+    ()=>{
+      const a=R(-15,-2),b=R(a+3,12);
+      const diff=b-a;
+      const fall=R(2,Math.abs(b)+3);
+      const result=b-fall;
+      return{q:`Temperaturen var <b>${a}°C</b>, steg till <b>${b}°C</b> och sjönk sedan <b>${fall}°C</b>. Vilken temperatur är det nu?`,
+        type:'num',ans:result,
+        steps:[`Steg 1: ${a} + ${diff} = ${b}`,
+               `Steg 2: ${b} − ${fall} = ${result}`,
+               `Svaret är <b>${result}°C</b>`],
+        final:`Svar: ${result}°C`};
+    },
+  ];
+  return pick(tasks)();
+}
+
 const TOPICS=[
 
  {id:'grundtal',
@@ -374,9 +550,27 @@ const TOPICS=[
     <circle cx="24" cy="7" r="1.8" fill="currentColor" opacity="0.5"/>
   </svg>`,
   name:'Negativa tal',icon:'−n',c:'#4a6b7a',cl:'#d7e3ea',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['Tallinjen','Räkna med','Problem']},
-  theory:`<h3>Negativa tal</h3><p>Teori tillkommer.</p>`},
+  lv:[[negativaJamfora],[negativaRakna],[negativaProblem]],
+  levels:{n:5,names:['Jämföra','Räkna med','Problem']},
+  theory:`<h3>Negativa tal</h3>
+<p>Negativa tal är tal som är <b>mindre än noll</b>. De skrivs med ett minustecken: −1, −5, −12.</p>
+<p>På <b>tallinjen</b> ligger negativa tal till vänster om noll och positiva till höger.</p>
+${tallinjeNegSVG(-10,10,[0])}
+<h3>Jämföra negativa tal</h3>
+<p>Ju längre till <b>vänster</b> på tallinjen, desto <b>mindre</b> är talet.</p>
+<ul>
+  <li>−8 &lt; −2 (trots att 8 &gt; 2)</li>
+  <li>Alla negativa tal är mindre än noll</li>
+  <li>Alla negativa tal är mindre än positiva tal</li>
+</ul>
+<h3>Räkna med negativa tal</h3>
+<p>Temperatur är ett bra sätt att tänka:</p>
+<ul>
+  <li>−5°C + 8°C = 3°C &nbsp;(stiger 8 grader)</li>
+  <li>2°C − 7°C = −5°C &nbsp;(sjunker 7 grader)</li>
+</ul>
+<h3>Talföljder</h3>
+<p>En talföljd kan ha negativt steg: 6, 3, 0, −3, −6, ... (steget är −3)</p>`},
 
  {id:'uppst-add',
   art:`<svg viewBox="0 0 28 22" aria-hidden="true">
