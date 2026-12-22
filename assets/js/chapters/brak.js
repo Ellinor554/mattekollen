@@ -491,7 +491,7 @@ ${M(frac(2,6)+' < '+frac(3,6)+'  →  '+frac(1,3)+' < '+frac(1,2))}
   theory:`<h3>Vad är sannolikhet?</h3>
 <p>Sannolikhet visar hur troligt det är att något händer – till exempel att slå en 6:a eller dra en röd kula.</p>
 <p>Du skriver det som ett bråk:</p>
-<div class="ex"><b>Täljare</b> = antal sätt det kan hända<br><b>Nämnare</b> = totalt antal möjliga utfall</div>
+<div class="ex">${M(frac('gynnsamma utfall','möjliga utfall'))}</div>
 <h3>Exempel – tärning</h3>
 <div class="vis" style="display:flex;gap:16px;align-items:center;margin:8px 0">${fracCircleSVG(6,1,C1)}<div>Du vill ha en 3:a.<br>1 sida visar 3:a – 6 sidor totalt.<br>Sannolikhet = ${M(frac(1,6))}</div></div>
 <h3>Troligt eller osannolikt?</h3>
