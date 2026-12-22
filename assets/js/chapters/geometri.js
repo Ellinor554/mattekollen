@@ -117,6 +117,76 @@ function langdBlandad(){
 }
 
 /* =====================================================================
+   Skala
+   ===================================================================== */
+
+/* Nivå 1 – skalorna 1:10 och 1:100, en riktning i taget */
+function skalaEnkel(){
+  const tasks=[
+    ()=>{const v=R(2,15);const a=v*10;
+      return{q:`På en modell i skala 1:10 mäter ett föremål ${v} cm. Hur stort är det i verkligheten? Svara i cm.`,a,
+        s:[`Skala 1:10 innebär att 1 cm på modellen = 10 cm i verkligheten.`,`${v} × 10 = ${a}.`],f:`Svar: ${a} cm`};},
+    ()=>{const v=R(2,9);const ctx=pick(['ett rum','ett sovrum','ett kök','en hall','ett vardagsrum']);
+      return{q:`På en planritning i skala 1:100 är ${ctx} ${v} cm långt. Hur långt är det i verkligheten? Svara i m.`,a:v,
+        s:[`Skala 1:100 innebär att 1 cm på ritningen = 100 cm = 1 m i verkligheten.`,`${v} cm → ${v} m.`],f:`Svar: ${v} m`};},
+    ()=>{const v=R(2,9);const ctx=pick(['en vägg','ett fönster','en dörröppning','en korridor']);
+      return{q:`${ctx.charAt(0).toUpperCase()+ctx.slice(1)} är ${v} m lång i verkligheten. Hur lång är den på en ritning i skala 1:100? Svara i cm.`,a:v,
+        s:[`Skala 1:100 innebär att 1 m i verkligheten = 1 cm på ritningen.`,`${v} m → ${v} cm.`],f:`Svar: ${v} cm`};},
+    ()=>{const v=pick([10,20,30,40,50,60,70,80,90,100,150,200]);const a=v/10;
+      return{q:`Ett föremål är ${v} cm stort i verkligheten. Hur stort är det på en modell i skala 1:10? Svara i cm.`,a,
+        s:[`Skala 1:10 innebär att 10 cm i verkligheten = 1 cm på modellen.`,`${v} ÷ 10 = ${a}.`],f:`Svar: ${a} cm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 2 – skalorna 1:50, 1:200, 1:1 000, båda riktningar */
+function skalaBerakna(){
+  const tasks=[
+    ()=>{const v=R(1,8)*2;const a=v*50;
+      return{q:`På en ritning i skala 1:50 mäter en vägg ${v} cm. Hur lång är väggen i verkligheten? Svara i cm.`,a,
+        s:[`Skala 1:50 innebär att 1 cm på ritningen = 50 cm i verkligheten.`,`${v} × 50 = ${a}.`],f:`Svar: ${a} cm`};},
+    ()=>{const v=pick([50,100,150,200,250,300,400,500]);const a=v/50;
+      return{q:`En sträcka är ${v} cm i verkligheten. Hur lång är den på en ritning i skala 1:50? Svara i cm.`,a,
+        s:[`Skala 1:50 innebär att 50 cm i verkligheten = 1 cm på ritningen.`,`${v} ÷ 50 = ${a}.`],f:`Svar: ${a} cm`};},
+    ()=>{const v=R(1,8);const a=v*2;
+      return{q:`På en karta i skala 1:200 är ett avstånd ${v} cm. Hur långt är det i verkligheten? Svara i m.`,a,
+        s:[`Skala 1:200 innebär att 1 cm på kartan = 200 cm = 2 m i verkligheten.`,`${v} × 2 = ${a} m.`],f:`Svar: ${a} m`};},
+    ()=>{const v=R(2,9);const a=v*10;
+      return{q:`På en karta i skala 1:1 000 är ett avstånd ${v} cm. Hur långt är det i verkligheten? Svara i m.`,a,
+        s:[`Skala 1:1 000 innebär att 1 cm på kartan = 1 000 cm = 10 m i verkligheten.`,`${v} × 10 = ${a} m.`],f:`Svar: ${a} m`};},
+    ()=>{const v=pick([10,20,30,40,50,60,70,80,90,100]);const a=v/10;
+      return{q:`Ett avstånd är ${v} m i verkligheten. Hur långt är det på en karta i skala 1:1 000? Svara i cm.`,a,
+        s:[`Skala 1:1 000 innebär att 10 m i verkligheten = 1 cm på kartan.`,`${v} ÷ 10 = ${a} cm.`],f:`Svar: ${a} cm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 3 – större skalor och vardagskontext */
+function skalaBlandad(){
+  const tasks=[
+    ()=>{const v=R(2,9);const a=v*100;
+      return{q:`På en stadskarta i skala 1:10 000 är ett kvarter ${v} cm långt. Hur långt är det i verkligheten? Svara i m.`,a,
+        s:[`Skala 1:10 000 innebär att 1 cm på kartan = 10 000 cm = 100 m i verkligheten.`,`${v} × 100 = ${a} m.`],f:`Svar: ${a} m`};},
+    ()=>{const v=R(2,8)*2;const a=v/2;
+      return{q:`På en turistkarta i skala 1:50 000 mäter ett avstånd ${v} cm. Hur långt är det i verkligheten? Svara i km.`,a,
+        s:[`Skala 1:50 000 innebär att 1 cm på kartan = 50 000 cm = 500 m = 0,5 km i verkligheten.`,`${v} × 0,5 = ${sv(a)} km.`],f:`Svar: ${sv(a)} km`};},
+    ()=>{const model=R(2,8);const real=model*20;
+      return{q:`En arkitekturmodell är i skala 1:20. En byggnad är ${real} cm hög i verkligheten. Hur hög är byggnaden på modellen? Svara i cm.`,a:model,
+        s:[`Skala 1:20 innebär att 20 cm i verkligheten = 1 cm på modellen.`,`${real} ÷ 20 = ${model} cm.`],f:`Svar: ${model} cm`};},
+    ()=>{const v=R(2,9);const a=v*50;
+      return{q:`På en karta i skala 1:5 000 är ett avstånd ${v} cm. Hur långt är det i verkligheten? Svara i m.`,a,
+        s:[`Skala 1:5 000 innebär att 1 cm på kartan = 5 000 cm = 50 m i verkligheten.`,`${v} × 50 = ${a} m.`],f:`Svar: ${a} m`};},
+    ()=>{const v=R(2,9);const a=v*5;
+      return{q:`På en karta i skala 1:500 är ett avstånd ${v} cm. Hur långt är det i verkligheten? Svara i m.`,a,
+        s:[`Skala 1:500 innebär att 1 cm på kartan = 500 cm = 5 m i verkligheten.`,`${v} × 5 = ${a} m.`],f:`Svar: ${a} m`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* =====================================================================
    Teori
    ===================================================================== */
 const TOPICS=[
@@ -162,9 +232,23 @@ const TOPICS=[
     <rect x="15" y="4" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
   </svg>`,
   name:'Skala',icon:'1:n',c:'#5c6b4a',cl:'#e3e8d7',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['Läsa skala','Beräkna avstånd','Blandade']},
-  theory:`<h3>Skala</h3><p>Teori tillkommer.</p>`},
+  lv:[[skalaEnkel],[skalaBerakna],[skalaBlandad]],
+  levels:{n:5,names:['1:10 och 1:100','Fler skalor','Kartor och kontext']},
+  theory:`<h3>Vad är skala?</h3>
+<p>Skala visar förhållandet mellan ett mått på en ritning eller karta och det verkliga måttet.</p>
+<div class="ex"><b>Skala 1:100</b> betyder att 1 cm på ritningen = 100 cm i verkligheten.</div>
+<h3>Räkna ut verkligt mått</h3>
+<div class="ex">Ritningens mått × skalfaktorn = Verkligt mått<br>4 cm × 100 = 400 cm = 4 m</div>
+<h3>Räkna ut ritningens mått</h3>
+<div class="ex">Verkligt mått ÷ skalfaktorn = Ritningens mått<br>6 m = 600 cm. &nbsp;600 ÷ 100 = 6 cm</div>
+<h3>Vanliga skalor</h3>
+<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.95rem">
+  <tr style="background:rgba(0,0,0,0.07)"><th style="padding:5px 10px;text-align:left">Skala</th><th style="padding:5px 10px;text-align:left">Används till</th></tr>
+  <tr><td style="padding:4px 10px"><b>1:10</b></td><td style="padding:4px 10px">Modeller och föremål</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1:100</b></td><td style="padding:4px 10px">Planritningar och husritningar</td></tr>
+  <tr><td style="padding:4px 10px"><b>1:1 000</b></td><td style="padding:4px 10px">Stadskartor</td></tr>
+  <tr style="background:rgba(0,0,0,0.04)"><td style="padding:4px 10px"><b>1:50 000</b></td><td style="padding:4px 10px">Turistkartor och vandringskarter</td></tr>
+</table>`},
 
  {id:'omkrets',
   art:`<svg viewBox="0 0 28 20" aria-hidden="true">
