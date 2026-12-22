@@ -687,6 +687,87 @@ function volymBlandad(){
 }
 
 /* =====================================================================
+   Geometriska figurer
+   ===================================================================== */
+
+const GS=[
+  {id:'parallelogram',n:'parallelogram',dim:2,sides:4,horns:4,ratav:0,key:'4 sidor, motstående parallella',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 80 56" style="max-width:160px;display:inline-block;margin:8px auto" aria-hidden="true"><polygon points="12,8 70,8 62,48 4,48" fill="rgba(154,124,88,0.12)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/></svg></div>`},
+  {id:'romb',n:'romb',dim:2,sides:4,horns:4,ratav:0,key:'4 lika långa sidor, diamantform',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 80 56" style="max-width:160px;display:inline-block;margin:8px auto" aria-hidden="true"><polygon points="40,4 74,28 40,52 6,28" fill="rgba(154,124,88,0.12)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/></svg></div>`},
+  {id:'rektangel',n:'rektangel',dim:2,sides:4,horns:4,ratav:4,key:'4 räta vinklar',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 80 56" style="max-width:160px;display:inline-block;margin:8px auto" aria-hidden="true"><rect x="6" y="10" width="68" height="36" fill="rgba(154,124,88,0.12)" stroke="#888" stroke-width="1.5"/></svg></div>`},
+  {id:'kvadrat',n:'kvadrat',dim:2,sides:4,horns:4,ratav:4,key:'4 lika sidor + 4 räta vinklar',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 80 56" style="max-width:160px;display:inline-block;margin:8px auto" aria-hidden="true"><rect x="20" y="8" width="40" height="40" fill="rgba(154,124,88,0.12)" stroke="#888" stroke-width="1.5"/></svg></div>`},
+  {id:'triangel',n:'triangel',dim:2,sides:3,horns:3,key:'3 sidor, 3 hörn',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 80 56" style="max-width:160px;display:inline-block;margin:8px auto" aria-hidden="true"><polygon points="40,4 74,52 6,52" fill="rgba(154,124,88,0.12)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/></svg></div>`},
+  {id:'ratblock',n:'rätblock',dim:3,ytor:6,kanter:12,horns:8,key:'6 rektangelformade ytor',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 108 78" style="max-width:200px;display:inline-block;margin:8px auto" aria-hidden="true"><polygon points="16,28 74,28 74,64 16,64" fill="rgba(154,124,88,0.08)" stroke="#888" stroke-width="1.5"/><polygon points="16,28 34,14 92,14 74,28" fill="rgba(154,124,88,0.14)" stroke="#888" stroke-width="1.5"/><polygon points="74,28 92,14 92,50 74,64" fill="rgba(154,124,88,0.11)" stroke="#888" stroke-width="1.5"/></svg></div>`},
+  {id:'kub',n:'kub',dim:3,ytor:6,kanter:12,horns:8,key:'6 kvadratiska ytor (alla lika)',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 100 78" style="max-width:180px;display:inline-block;margin:8px auto" aria-hidden="true"><polygon points="20,22 64,22 64,66 20,66" fill="rgba(154,124,88,0.08)" stroke="#888" stroke-width="1.5"/><polygon points="20,22 36,8 80,8 64,22" fill="rgba(154,124,88,0.14)" stroke="#888" stroke-width="1.5"/><polygon points="64,22 80,8 80,52 64,66" fill="rgba(154,124,88,0.11)" stroke="#888" stroke-width="1.5"/></svg></div>`},
+  {id:'pyramid',n:'pyramid',dim:3,ytor:5,kanter:8,horns:5,key:'4 triangulära sidor + kvadratisk bas',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 100 72" style="max-width:200px;display:inline-block;margin:8px auto" aria-hidden="true"><polygon points="20,60 70,60 82,46 32,46" fill="rgba(154,124,88,0.14)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/><polygon points="20,60 51,10 32,46" fill="rgba(154,124,88,0.08)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/><polygon points="70,60 51,10 82,46" fill="rgba(154,124,88,0.11)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/><line x1="20" y1="60" x2="70" y2="60" stroke="#888" stroke-width="1.5"/></svg></div>`},
+  {id:'cylinder',n:'cylinder',dim:3,ytor:3,kanter:0,horns:0,key:'2 runda ytor + 1 böjd mantelyta',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 90 72" style="max-width:180px;display:inline-block;margin:8px auto" aria-hidden="true"><path d="M 21 56 A 24 8 0 0 0 69 56" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3,2"/><rect x="21" y="16" width="48" height="40" fill="rgba(154,124,88,0.08)" stroke="none"/><line x1="21" y1="16" x2="21" y2="56" stroke="#888" stroke-width="1.5"/><line x1="69" y1="16" x2="69" y2="56" stroke="#888" stroke-width="1.5"/><path d="M 21 56 A 24 8 0 0 1 69 56" fill="rgba(154,124,88,0.12)" stroke="#888" stroke-width="1.5"/><ellipse cx="45" cy="16" rx="24" ry="8" fill="rgba(154,124,88,0.14)" stroke="#888" stroke-width="1.5"/></svg></div>`},
+  {id:'kon',n:'kon',dim:3,ytor:2,kanter:0,horns:1,key:'1 rund bas + 1 böjd yta med spets',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 90 72" style="max-width:180px;display:inline-block;margin:8px auto" aria-hidden="true"><path d="M 21 58 A 24 8 0 0 0 69 58" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3,2"/><polygon points="45,8 21,58 69,58" fill="rgba(154,124,88,0.08)" stroke="none"/><line x1="45" y1="8" x2="21" y2="58" stroke="#888" stroke-width="1.5"/><line x1="45" y1="8" x2="69" y2="58" stroke="#888" stroke-width="1.5"/><path d="M 21 58 A 24 8 0 0 1 69 58" fill="rgba(154,124,88,0.12)" stroke="#888" stroke-width="1.5"/></svg></div>`},
+  {id:'klot',n:'klot',dim:3,ytor:1,kanter:0,horns:0,key:'helt rund, 1 böjd yta',
+   svg:`<div class="vis" style="text-align:center"><svg viewBox="0 0 80 72" style="max-width:160px;display:inline-block;margin:8px auto" aria-hidden="true"><circle cx="40" cy="36" r="28" fill="rgba(154,124,88,0.12)" stroke="#888" stroke-width="1.5"/><ellipse cx="40" cy="36" rx="28" ry="8" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/></svg></div>`},
+];
+
+/* Nivå 1 – Känna igen */
+function figurerKanna(){
+  const shape=pick(GS);
+  return{q:`Vad heter denna geometriska figur?${shape.svg}`,
+    type:'text',ans:shape.n,
+    steps:[`Figuren heter ${shape.n}.`],
+    final:`Svar: ${shape.n}`};
+}
+
+/* Nivå 2 – Egenskaper */
+function figurerEgenskaper(){
+  const g=id=>GS.find(s=>s.id===id);
+  const tasks=[
+    ()=>({q:`Hur många sidor har en parallelogram?${g('parallelogram').svg}`,type:'num',ans:4,steps:[`En parallelogram har 4 sidor.`],final:`Svar: 4`}),
+    ()=>({q:`Hur många hörn har en triangel?${g('triangel').svg}`,type:'num',ans:3,steps:[`En triangel har 3 hörn.`],final:`Svar: 3`}),
+    ()=>({q:`Hur många sidor har en triangel?${g('triangel').svg}`,type:'num',ans:3,steps:[`En triangel har 3 sidor.`],final:`Svar: 3`}),
+    ()=>({q:`Hur många räta vinklar (90°) har en kvadrat?${g('kvadrat').svg}`,type:'num',ans:4,steps:[`En kvadrat har 4 räta vinklar.`],final:`Svar: 4`}),
+    ()=>({q:`Hur många räta vinklar har en parallelogram?${g('parallelogram').svg}`,type:'num',ans:0,steps:[`En parallelogram har inga räta vinklar – 0 stycken.`],final:`Svar: 0`}),
+    ()=>({q:`Hur många räta vinklar har en romb?${g('romb').svg}`,type:'num',ans:0,steps:[`En romb har inga räta vinklar – 0 stycken.`],final:`Svar: 0`}),
+    ()=>({q:`Hur många sidor har en romb?${g('romb').svg}`,type:'num',ans:4,steps:[`En romb har 4 sidor.`],final:`Svar: 4`}),
+    ()=>({q:`Hur många räta vinklar har en rektangel?${g('rektangel').svg}`,type:'num',ans:4,steps:[`En rektangel har 4 räta vinklar.`],final:`Svar: 4`}),
+    ()=>({q:`Hur många ytor har ett rätblock?${g('ratblock').svg}`,type:'num',ans:6,steps:[`Ett rätblock har 6 ytor (3 par av motstående rektanglar).`],final:`Svar: 6`}),
+    ()=>({q:`Hur många kanter har en kub?${g('kub').svg}`,type:'num',ans:12,steps:[`En kub har 12 kanter.`],final:`Svar: 12`}),
+    ()=>({q:`Hur många hörn har en kub?${g('kub').svg}`,type:'num',ans:8,steps:[`En kub har 8 hörn.`],final:`Svar: 8`}),
+    ()=>({q:`Hur många ytor har en pyramid?${g('pyramid').svg}`,type:'num',ans:5,steps:[`En pyramid har 5 ytor: 1 kvadratisk bas + 4 triangulära sidor.`],final:`Svar: 5`}),
+    ()=>({q:`Hur många hörn har en pyramid?${g('pyramid').svg}`,type:'num',ans:5,steps:[`En pyramid har 5 hörn: 4 i basen och 1 i spetsen.`],final:`Svar: 5`}),
+    ()=>({q:`Hur många kanter har en pyramid?${g('pyramid').svg}`,type:'num',ans:8,steps:[`En pyramid har 8 kanter: 4 i basen och 4 längs sidorna upp till spetsen.`],final:`Svar: 8`}),
+    ()=>({q:`Hur många runda, plana ytor (cirklar) har en cylinder?${g('cylinder').svg}`,type:'num',ans:2,steps:[`En cylinder har 2 runda, plana ytor – en på toppen och en i botten.`],final:`Svar: 2`}),
+    ()=>({q:`Hur många runda, plana ytor (cirklar) har en kon?${g('kon').svg}`,type:'num',ans:1,steps:[`En kon har 1 rund, plan yta – bottenplanet.`],final:`Svar: 1`}),
+    ()=>({q:`Hur många ytor har ett klot?${g('klot').svg}`,type:'num',ans:1,steps:[`Ett klot har 1 yta – den böjda, runda ytan.`],final:`Svar: 1`}),
+  ];
+  return pick(tasks)();
+}
+
+/* Nivå 3 – Klassificera */
+function figurerKlassificera(){
+  const tasks=[
+    ()=>({q:`Vilken figur har tre sidor och tre hörn?`,type:'text',ans:'triangel',steps:[`En triangel har tre sidor och tre hörn.`],final:`Svar: triangel`}),
+    ()=>({q:`Vilken figur har fyra lika långa sidor och fyra räta vinklar?`,type:'text',ans:'kvadrat',steps:[`En kvadrat har fyra lika långa sidor och fyra räta vinklar.`],final:`Svar: kvadrat`}),
+    ()=>({q:`Vilken figur har fyra räta vinklar men sidorna behöver INTE vara lika långa?`,type:'text',ans:'rektangel',steps:[`En rektangel har fyra räta vinklar, men sidorna är inte nödvändigtvis lika långa.`],final:`Svar: rektangel`}),
+    ()=>({q:`Vilken figur har fyra lika långa sidor men INGA räta vinklar?`,type:'text',ans:'romb',steps:[`En romb har fyra lika långa sidor men inga räta vinklar.`],final:`Svar: romb`}),
+    ()=>({q:`Vilken figur har fyra sidor med motstående sidor parallella men inga räta vinklar och sidorna är inte lika långa?`,type:'text',ans:'parallelogram',steps:[`En parallelogram har motstående sidor parallella och lika långa, men inga räta vinklar.`],final:`Svar: parallelogram`}),
+    ()=>({q:`Vilken 3D-figur har ett runt bottenplan och en spets?`,type:'text',ans:'kon',steps:[`Figuren med ett runt bottenplan och en spets kallas kon.`],final:`Svar: kon`}),
+    ()=>({q:`Vilken 3D-figur ser likadan ut från alla håll och har en böjd yta?`,type:'text',ans:'klot',steps:[`Ett klot (boll) är helt runt och ser likadan ut från alla håll.`],final:`Svar: klot`}),
+    ()=>({q:`Vilken 3D-figur har sex kvadratiska ytor och alla sidor lika långa?`,type:'text',ans:'kub',steps:[`En kub har sex kvadratiska ytor, alla lika stora.`],final:`Svar: kub`}),
+    ()=>({q:`Vilken 3D-figur har sex rektangulära ytor, tolv kanter och åtta hörn, men sidorna är inte lika långa?`,type:'text',ans:'rätblock',steps:[`Ett rätblock har sex rektangulära ytor (men inte kvadratiska).`],final:`Svar: rätblock`}),
+    ()=>({q:`Vilken 3D-figur har ett kvadratiskt bottenplan och fyra triangulära sidor som möts i en spets?`,type:'text',ans:'pyramid',steps:[`En pyramid har ett kvadratiskt bottenplan och fyra triangulära sidor.`],final:`Svar: pyramid`}),
+    ()=>({q:`Vilken 3D-figur har två runda, parallella ytor och en böjd mantelyta?`,type:'text',ans:'cylinder',steps:[`En cylinder har två runda, plana ytor (topp och botten) och en böjd mantelyta.`],final:`Svar: cylinder`}),
+  ];
+  return pick(tasks)();
+}
+
+/* =====================================================================
    Teori
    ===================================================================== */
 const TOPICS=[
@@ -696,9 +777,74 @@ const TOPICS=[
     <polygon points="17,16 25,16 21,5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
   </svg>`,
   name:'Geometriska figurer',icon:'▭',c:'#9a7c58',cl:'#f0ead9',
-  lv:[[platshallare],[platshallare],[platshallare]],
+  lv:[[figurerKanna],[figurerEgenskaper],[figurerKlassificera]],
   levels:{n:5,names:['Känna igen','Egenskaper','Klassificera']},
-  theory:`<h3>Geometriska figurer</h3><p>Teori tillkommer.</p>`},
+  theory:`<h3>2D-figurer (plana figurer)</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 60 42" style="width:60px;display:block;margin:0 auto 4px" aria-hidden="true"><polygon points="8,6 52,6 46,36 2,36" fill="rgba(154,124,88,0.12)" stroke="#9a7c58" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">parallelogram</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">4 sidor, motstående parallella</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 56 46" style="width:56px;display:block;margin:0 auto 4px" aria-hidden="true"><polygon points="28,3 52,22 28,41 4,22" fill="rgba(154,124,88,0.12)" stroke="#9a7c58" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">romb</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">4 lika långa sidor</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 60 36" style="width:60px;display:block;margin:0 auto 4px" aria-hidden="true"><rect x="4" y="4" width="52" height="28" fill="rgba(154,124,88,0.12)" stroke="#9a7c58" stroke-width="1.5"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">rektangel</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">4 räta vinklar</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 48 48" style="width:48px;display:block;margin:0 auto 4px" aria-hidden="true"><rect x="4" y="4" width="40" height="40" fill="rgba(154,124,88,0.12)" stroke="#9a7c58" stroke-width="1.5"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">kvadrat</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">4 lika sidor + 4 räta</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 60 48" style="width:60px;display:block;margin:0 auto 4px" aria-hidden="true"><polygon points="30,3 56,44 4,44" fill="rgba(154,124,88,0.12)" stroke="#9a7c58" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">triangel</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">3 sidor, 3 hörn</div>
+  </div>
+</div>
+
+<h3>3D-figurer (rymdformer)</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 108 78" style="width:72px;display:block;margin:0 auto 4px" aria-hidden="true"><polygon points="16,28 74,28 74,64 16,64" fill="rgba(154,124,88,0.08)" stroke="#9a7c58" stroke-width="2"/><polygon points="16,28 34,14 92,14 74,28" fill="rgba(154,124,88,0.14)" stroke="#9a7c58" stroke-width="2"/><polygon points="74,28 92,14 92,50 74,64" fill="rgba(154,124,88,0.11)" stroke="#9a7c58" stroke-width="2"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">rätblock</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">6 ytor, 12 kanter, 8 hörn</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 100 78" style="width:66px;display:block;margin:0 auto 4px" aria-hidden="true"><polygon points="20,22 64,22 64,66 20,66" fill="rgba(154,124,88,0.08)" stroke="#9a7c58" stroke-width="2"/><polygon points="20,22 36,8 80,8 64,22" fill="rgba(154,124,88,0.14)" stroke="#9a7c58" stroke-width="2"/><polygon points="64,22 80,8 80,52 64,66" fill="rgba(154,124,88,0.11)" stroke="#9a7c58" stroke-width="2"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">kub</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">6 kvadr. ytor, 12 kanter, 8 hörn</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 100 72" style="width:66px;display:block;margin:0 auto 4px" aria-hidden="true"><polygon points="20,60 70,60 82,46 32,46" fill="rgba(154,124,88,0.14)" stroke="#9a7c58" stroke-width="2" stroke-linejoin="round"/><polygon points="20,60 51,10 32,46" fill="rgba(154,124,88,0.08)" stroke="#9a7c58" stroke-width="2" stroke-linejoin="round"/><polygon points="70,60 51,10 82,46" fill="rgba(154,124,88,0.11)" stroke="#9a7c58" stroke-width="2" stroke-linejoin="round"/><line x1="20" y1="60" x2="70" y2="60" stroke="#9a7c58" stroke-width="2"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">pyramid</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">5 ytor, 8 kanter, 5 hörn</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 90 72" style="width:66px;display:block;margin:0 auto 4px" aria-hidden="true"><path d="M 21 56 A 24 8 0 0 0 69 56" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3,2"/><rect x="21" y="16" width="48" height="40" fill="rgba(154,124,88,0.08)" stroke="none"/><line x1="21" y1="16" x2="21" y2="56" stroke="#9a7c58" stroke-width="2"/><line x1="69" y1="16" x2="69" y2="56" stroke="#9a7c58" stroke-width="2"/><path d="M 21 56 A 24 8 0 0 1 69 56" fill="rgba(154,124,88,0.12)" stroke="#9a7c58" stroke-width="2"/><ellipse cx="45" cy="16" rx="24" ry="8" fill="rgba(154,124,88,0.14)" stroke="#9a7c58" stroke-width="2"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">cylinder</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">2 runda + 1 böjd yta</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 90 72" style="width:66px;display:block;margin:0 auto 4px" aria-hidden="true"><path d="M 21 58 A 24 8 0 0 0 69 58" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3,2"/><polygon points="45,8 21,58 69,58" fill="rgba(154,124,88,0.08)" stroke="none"/><line x1="45" y1="8" x2="21" y2="58" stroke="#9a7c58" stroke-width="2"/><line x1="45" y1="8" x2="69" y2="58" stroke="#9a7c58" stroke-width="2"/><path d="M 21 58 A 24 8 0 0 1 69 58" fill="rgba(154,124,88,0.12)" stroke="#9a7c58" stroke-width="2"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">kon</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">1 rund bas + spets</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9b898;border-radius:8px;padding:8px;text-align:center;min-width:88px;flex:1">
+    <svg viewBox="0 0 80 72" style="width:60px;display:block;margin:0 auto 4px" aria-hidden="true"><circle cx="40" cy="36" r="28" fill="rgba(154,124,88,0.12)" stroke="#9a7c58" stroke-width="2"/><ellipse cx="40" cy="36" rx="28" ry="8" fill="none" stroke="#9a7c58" stroke-width="1" stroke-dasharray="3,2"/></svg>
+    <div style="font-weight:600;font-size:11px;color:#9a7c58">klot</div>
+    <div style="font-size:9px;color:#666;margin-top:2px">1 böjd yta, helt rund</div>
+  </div>
+</div>
+
+<h3>Nyckelbegrepp</h3>
+<p><b>Sida</b> – en rak linje som begränsar en 2D-figur. <b>Hörn</b> – där sidor möts. <b>Rät vinkel</b> – exakt 90°.</p>
+<p><b>Yta</b> – en plan eller böjd del av en 3D-figur. <b>Kant</b> – där två ytor möts. <b>Hörn</b> – där kanter möts.</p>`},
 
  {id:'langd',
   art:`<svg viewBox="0 0 28 14" aria-hidden="true">
