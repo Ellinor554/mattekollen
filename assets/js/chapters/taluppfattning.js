@@ -95,6 +95,65 @@ function grundtalPositionsvarde(){
     final:`Svar: ${siffra}`};
 }
 
+/* Nivå 1 – Positionsvärde (vilket värde har siffran) */
+function grundtalPositionsVardet(){
+  const posId=pick(['tusental','hundratal','tiotal','ental','tiondel','hundradel','tusendel']);
+
+  const minInt={tusental:4,hundratal:3,tiotal:2,ental:1,tiondel:1,hundradel:1,tusendel:1}[posId];
+  const intLen=R(minInt, Math.min(minInt+2, 4));
+  const minDec={tusental:0,hundratal:0,tiotal:0,ental:0,tiondel:1,hundradel:2,tusendel:3}[posId];
+  const decLen=R(minDec, Math.min(minDec+2, 3));
+
+  const ints=[R(1,9)];
+  for(let i=1;i<intLen;i++) ints.push(R(0,9));
+  const decs=[];
+  for(let i=0;i<decLen;i++) decs.push(R(0,9));
+  if(decLen>0) decs[decLen-1]=R(1,9);
+
+  // Ensure queried digit is non-zero
+  if(posId==='hundratal' && ints[intLen-3]===0) ints[intLen-3]=R(1,9);
+  if(posId==='tiotal'    && ints[intLen-2]===0) ints[intLen-2]=R(1,9);
+  if(posId==='ental'     && ints[intLen-1]===0) ints[intLen-1]=R(1,9);
+  if(posId==='tiondel'   && decs[0]===0)        decs[0]=R(1,9);
+  if(posId==='hundradel' && decs[1]===0)        decs[1]=R(1,9);
+
+  const pi=['–','–','–','–'];
+  ints.forEach((d,i)=>{ pi[4-intLen+i]=d; });
+  const pd=['–','–','–'];
+  decs.forEach((d,i)=>{ pd[i]=d; });
+  const [A,B,C,D]=pi;
+  const [E,F,G]=pd;
+
+  const siffra={tusental:A,hundratal:B,tiotal:C,ental:D,tiondel:E,hundradel:F,tusendel:G}[posId];
+  const intStr=ints.join('');
+  const numStr=intStr+(decLen>0?','+decs.join(''):'');
+
+  const namn={
+    tusental:'tusentalspositionen', hundratal:'hundratalsposition',
+    tiotal:'tiotalsposition',       ental:'entalsposition',
+    tiondel:'tiondelspositionen',   hundradel:'hundradelsposition',
+    tusendel:'tusendelsposition',
+  }[posId];
+
+  const vm={
+    tusental:  {mul:'1 000', ansStr:`${siffra*1000}`,  type:'num', ans:siffra*1000},
+    hundratal: {mul:'100',        ansStr:`${siffra*100}`,    type:'num', ans:siffra*100},
+    tiotal:    {mul:'10',         ansStr:`${siffra*10}`,     type:'num', ans:siffra*10},
+    ental:     {mul:'1',          ansStr:`${siffra}`,        type:'num', ans:siffra},
+    tiondel:   {mul:'0,1',        ansStr:`0,${siffra}`,      type:'text',ans:`0,${siffra}`},
+    hundradel: {mul:'0,01',       ansStr:`0,0${siffra}`,     type:'text',ans:`0,0${siffra}`},
+    tusendel:  {mul:'0,001',      ansStr:`0,00${siffra}`,    type:'text',ans:`0,00${siffra}`},
+  }[posId];
+
+  const fkl=`Siffran på ${namn} är ${siffra}. Platsvärdet är ${vm.mul}, så värdet är ${siffra} × ${vm.mul} = ${vm.ansStr}.`;
+
+  return{q:`Vilket värde har siffran på <b>${namn}</b> i talet <b>${numStr}</b>?`,
+    type:vm.type, ans:vm.ans,
+    steps:[posTabell(A,B,C,D,E,F,G,posId), fkl,
+           `Värdet är <b>${vm.ansStr}</b>.`],
+    final:`Svar: ${vm.ansStr}`};
+}
+
 /* Nivå 2 – Jämföra tal */
 function grundtalJamfora(){
   const tasks=[
@@ -251,7 +310,7 @@ const TOPICS=[
     <line x1="25" y1="6" x2="25" y2="12" stroke="currentColor" stroke-width="1.2"/>
   </svg>`,
   name:'Grundläggande taluppfattning',icon:'4,05',c:'#6b4f41',cl:'#e9dfcc',
-  lv:[[grundtalPositionsvarde],[grundtalJamfora],[grundtalTallinje]],
+  lv:[[grundtalPositionsvarde,grundtalPositionsVardet],[grundtalJamfora],[grundtalTallinje]],
   levels:{n:5,names:['Positionsvärde','Jämföra tal','Tallinjen']},
   theory:`<h3>Positionssystemet</h3>
 <p>Varje siffra i ett tal har ett <b>positionsvärde</b> – ett värde som beror på var i talet siffran befinner sig.</p>
