@@ -229,6 +229,56 @@ function triangelSVG(v1,v2,v3,visaMissing){
   </svg></div>`;
 }
 
+function fyrhorningSVG(v1,v2,v3,v4,visaMissing){
+  const col='#7a4a5c';
+  const pts=[[12,62],[96,68],[88,14],[22,12]];
+  const pts_s=pts.map(p=>p.join(',')).join(' ');
+  const labels=[`${v1}°`,`${v2}°`,`${v3}°`,visaMissing?'?°':`${v4}°`];
+  const offsets=[[-14,9],[12,9],[12,-7],[-14,-7]];
+  const texts=pts.map((p,i)=>`<text x="${p[0]+offsets[i][0]}" y="${p[1]+offsets[i][1]}" font-size="8.5" fill="${col}" text-anchor="middle" dominant-baseline="middle">${labels[i]}</text>`).join('');
+  return `<div class="vis"><svg viewBox="0 0 110 82" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <polygon points="${pts_s}" fill="rgba(122,74,92,0.09)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
+    ${texts}
+  </svg></div>`;
+}
+
+function rektangelSVG(){
+  const col='#7a4a5c';
+  const sq=`<polyline points="INNER" fill="none" stroke="${col}" stroke-width="1.3"/>`;
+  const marks=[
+    sq.replace('INNER','25,14 25,24 15,24'),
+    sq.replace('INNER','85,14 85,24 95,24'),
+    sq.replace('INNER','85,58 85,48 95,48'),
+    sq.replace('INNER','25,58 25,48 15,48'),
+  ].join('');
+  return `<div class="vis"><svg viewBox="0 0 110 72" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="15" y="14" width="80" height="44" fill="rgba(122,74,92,0.09)" stroke="#888" stroke-width="1.5"/>
+    ${marks}
+    <text x="55" y="40" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">rektangel</text>
+  </svg></div>`;
+}
+
+function ratLinjeSVG(v){
+  const col='#7a4a5c';
+  const vx=50,vy=52;
+  const rayθ=(180-v)*Math.PI/180;
+  const rx=(vx+44*Math.cos(rayθ)).toFixed(1);
+  const ry=(vy-44*Math.sin(rayθ)).toFixed(1);
+  const lmθ=(180-v/2)*Math.PI/180;
+  const rmθ=((180-v)/2)*Math.PI/180;
+  const d=28;
+  const lmx=(vx+d*Math.cos(lmθ)).toFixed(1);
+  const lmy=(vy-d*Math.sin(lmθ)).toFixed(1);
+  const rmx=(vx+d*Math.cos(rmθ)).toFixed(1);
+  const rmy=(vy-d*Math.sin(rmθ)).toFixed(1);
+  return `<div class="vis"><svg viewBox="0 0 110 65" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <line x1="5" y1="${vy}" x2="105" y2="${vy}" stroke="#666" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="${vx}" y1="${vy}" x2="${rx}" y2="${ry}" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="${lmx}" y="${lmy}" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${v}°</text>
+    <text x="${rmx}" y="${rmy}" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">?°</text>
+  </svg></div>`;
+}
+
 /* Nivå 1 – Känna igen vinklar */
 function vinklarEnkel(){
   const spetsiga=[20,25,30,35,40,45,50,55,60,65,70,75,80];
@@ -287,23 +337,23 @@ function vinklarBlandad(){
   const tasks=[
     ()=>{const v1=pick([40,50,60,80]);const v2=v1/2;const v3=180-v1-v2;
       return{q:`En triangel har en vinkel på ${v1}° och en annan vinkel som är hälften så stor. Hur stor är den tredje vinkeln?`,
-        type:'num',ans:v3,
+        show:triangelSVG(v1,v2,v3,true),type:'num',ans:v3,
         s:[`Hälften av ${v1}° är ${v2}°.`,`${v1}° + ${v2}° = ${v1+v2}°.`,`180° − ${v1+v2}° = ${v3}°.`],f:`Svar: ${v3}°`};},
     ()=>{const v1=pick([80,90,100]);const v2=pick([80,90,100]);const v3=pick([80,90,100]);const v4=360-v1-v2-v3;
       return{q:`En fyrhörning har tre vinklar: ${v1}°, ${v2}° och ${v3}°. Hur stor är den fjärde vinkeln?`,
-        type:'num',ans:v4,
+        show:fyrhorningSVG(v1,v2,v3,v4,true),type:'num',ans:v4,
         s:['Vinkelsumman i en fyrhörning är alltid 360°.',`${v1}° + ${v2}° + ${v3}° = ${v1+v2+v3}°.`,`360° − ${v1+v2+v3}° = ${v4}°.`],f:`Svar: ${v4}°`};},
     ()=>{
       return{q:`En rektangel har fyra hörn. Hur stora är hörn-vinklarna?`,
-        type:'num',ans:90,
+        show:rektangelSVG(),type:'num',ans:90,
         s:['En rektangel har fyra räta hörn.','Varje vinkel är 90°.','Kontroll: 90° + 90° + 90° + 90° = 360° ✓'],f:`Svar: 90°`};},
     ()=>{const v=pick([40,50,60,70,80,110,120,130]);const a=180-v;
       return{q:`Två vinklar bildar tillsammans en rät linje (180°). Den ena är ${v}°. Hur stor är den andra?`,
-        type:'num',ans:a,
+        show:ratLinjeSVG(v),type:'num',ans:a,
         s:['En rät linje är 180°.',`180° − ${v}° = ${a}°.`],f:`Svar: ${a}°`};},
     ()=>{const v1=pick([35,40,45,50,55]);const v2=pick([35,40,45,50,55]);const v3=180-v1-v2;
       return{q:`En triangel har vinklarna ${v1}°, ${v2}° och ${v3}°. Stämmer det att det är en triangel?`,
-        type:'text',ans:'ja',
+        show:triangelSVG(v1,v2,v3,false),type:'text',ans:'ja',
         s:['Kontrollera med vinkelsumman: en triangel ska ha 180° totalt.',`${v1}° + ${v2}° + ${v3}° = ${v1+v2+v3}°.`,'180° ✓ → Ja, det stämmer!'],f:`Svar: ja`};},
   ];
   return pick(tasks)();
