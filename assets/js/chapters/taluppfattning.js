@@ -12,95 +12,140 @@ function platshallare(){
    Grundläggande taluppfattning
    ===================================================================== */
 
-function posTabell(A,B,C,D,markIdx){
-  // markIdx: 0=tiotal,1=ental,2=tiondel,3=hundradel  (-1=ingen markering)
-  const hd=['Tiotal','Ental','<b style="font-size:14px">,</b>','Tiondel','Hundradel'];
-  const vals=[A,B,'<b style="font-size:14px">,</b>',C,D];
-  const cells=val=>hd.map((_,i)=>i===2
-    ? `<td style="padding:4px 8px;font-size:14px;font-weight:bold">,</td>`
-    : `<td style="padding:4px 8px;border:1px solid #ccc;${val&&i===(markIdx+(markIdx>=2?1:0))?'background:#fffde0;font-weight:bold':''}font-size:${val?'16':'11'}px">${val?vals[i]:hd[i]}</td>`
+function posTabell(A,B,C,D,E,F,G,markId){
+  const cols=[
+    {id:'tusental', lbl:'Tusental', val:A},
+    {id:'hundratal',lbl:'Hundratal',val:B},
+    {id:'tiotal',   lbl:'Tiotal',   val:C},
+    {id:'ental',    lbl:'Ental',    val:D},
+    null,
+    {id:'tiondel',  lbl:'Tiondel',  val:E},
+    {id:'hundradel',lbl:'Hundradel',val:F},
+    {id:'tusendel', lbl:'Tusendel', val:G},
+  ];
+  const hdr=cols.map(c=>c===null
+    ? `<td></td>`
+    : `<td style="padding:3px 5px;border:1px solid #ccc;background:#f5f0e8;font-size:9px;white-space:nowrap">${c.lbl}</td>`
   ).join('');
-  return `<table style="border-collapse:collapse;margin:8px auto;text-align:center"><tr>${cells(false)}</tr><tr>${cells(true)}</tr></table>`;
+  const row=cols.map(c=>c===null
+    ? `<td style="padding:2px 3px;font-size:16px;font-weight:bold">,</td>`
+    : `<td style="padding:3px 6px;border:1px solid #ccc;font-size:16px${c.id===markId?';background:#fffde0;font-weight:bold':''}">${c.val}</td>`
+  ).join('');
+  return `<table style="border-collapse:collapse;margin:8px auto;text-align:center"><tr>${hdr}</tr><tr>${row}</tr></table>`;
 }
 
 /* Nivå 1 – Positionsvärde */
 function grundtalPositionsvarde(){
-  const A=R(1,9),B=R(0,9),C=R(0,9),D=R(0,9);
-  const numStr=`${A}${B},${C}${D}`;
+  const A=R(1,9),B=R(0,9),C=R(0,9),D=R(0,9),E=R(0,9),F=R(0,9),G=R(0,9);
+  const numStr=`${A}${B}${C}${D},${E}${F}${G}`;
   const pos=pick([
-    {namn:'tiotalsplatsen',  siffra:A, idx:0, fkl:`Tiotal är den FÖRSTA siffran i heltalsdelen (längst till vänster om kommat).`},
-    {namn:'entalsplatsen',   siffra:B, idx:1, fkl:`Ental är siffran NÄRMAST till vänster om kommat.`},
-    {namn:'tiondelsplatsen', siffra:C, idx:2, fkl:`Tiondel är den FÖRSTA siffran efter kommat (= en av tio lika delar).`},
-    {namn:'hundradelsplatsen',siffra:D,idx:3, fkl:`Hundradel är den ANDRA siffran efter kommat (= en av hundra lika delar).`},
+    {namn:'tusentalspositionen',  siffra:A, id:'tusental',
+     fkl:`Tusentalssiffran är den FJÄRDE siffran till vänster om kommat (positionsvärde: ${A}&nbsp;000).`},
+    {namn:'hundratalsposition',   siffra:B, id:'hundratal',
+     fkl:`Hundratalsiffran är den TREDJE siffran till vänster om kommat (positionsvärde: ${B}00).`},
+    {namn:'tiotalsposition',      siffra:C, id:'tiotal',
+     fkl:`Tiotalsiffran är den ANDRA siffran till vänster om kommat (positionsvärde: ${C*10}).`},
+    {namn:'entalsposition',       siffra:D, id:'ental',
+     fkl:`Entalssiffran är NÄRMAST till vänster om kommat (positionsvärde: ${D}).`},
+    {namn:'tiondelspositionen',   siffra:E, id:'tiondel',
+     fkl:`Tiondelssiffran är den FÖRSTA siffran efter kommat (positionsvärde: 0,${E}).`},
+    {namn:'hundradelsposition',   siffra:F, id:'hundradel',
+     fkl:`Hundradelsiffran är den ANDRA siffran efter kommat (positionsvärde: 0,0${F}).`},
+    {namn:'tusendelsposition',    siffra:G, id:'tusendel',
+     fkl:`Tusendelssiffran är den TREDJE siffran efter kommat (positionsvärde: 0,00${G}).`},
   ]);
   return{q:`Vilken siffra är på <b>${pos.namn}</b> i talet <b>${numStr}</b>?`,
     type:'num',ans:pos.siffra,
-    steps:[posTabell(A,B,C,D,pos.idx), pos.fkl, `Siffran på ${pos.namn} är <b>${pos.siffra}</b>.`],
+    steps:[posTabell(A,B,C,D,E,F,G,pos.id), pos.fkl,
+           `Siffran på ${pos.namn} i ${numStr} är <b>${pos.siffra}</b>.`],
     final:`Svar: ${pos.siffra}`};
 }
 
 /* Nivå 2 – Jämföra tal */
 function grundtalJamfora(){
   const tasks=[
-    // < eller > mellan två decimaltal
+    // Tiondel vs hundradel: h,t mot h,0t
     ()=>{
       const h=R(1,9),t=R(2,8);
-      // Jämför h,t (tiondels) med h,0t (hundradels) – alltid h,t > h,0t
-      const stor=`${h},${t}`, liten=`${h},0${t}`;
+      const stor=`${h},${t}`,liten=`${h},0${t}`;
       const vänster=pick([true,false]);
       const [l,r]=vänster?[liten,stor]:[stor,liten];
       const ans=vänster?'<':'>';
       return{q:`Skriv &lt; eller &gt;: &nbsp; <b>${l} __ ${r}</b>`,
         type:'text',ans,
-        steps:[`Jämför tiondel: ${l} har ${vänster?0:t} tiondels, ${r} har ${vänster?t:0} tiondels.`,
-               `${vänster?t:0} tiondels > ${vänster?0:t} tiondels`,
+        steps:[`Tiondelpositionen: ${liten} har 0 tiondels, ${stor} har ${t} tiondels.`,
+               `${t} tiondels > 0 tiondels`,
                `Alltså: ${liten} &lt; ${stor}`],
         final:`Svar: ${ans}`};},
-    // Vilket är störst av tre tal (A/B/C)
-    ()=>{
-      const h=R(1,9),x=R(2,7),y=R(1,9);
-      const opts=shuffle([
-        {str:`${h},0${x}`,  val:x},
-        {str:`${h},${x}0`,  val:x*10},
-        {str:`${h},${x}${y}`,val:x*10+y},
-      ]);
-      const maxVal=Math.max(...opts.map(o=>o.val));
-      const ans=['a','b','c'][opts.findIndex(o=>o.val===maxVal)];
-      return{q:`Vilket tal är <b>störst</b>?<br>A)&nbsp;${opts[0].str} &nbsp; B)&nbsp;${opts[1].str} &nbsp; C)&nbsp;${opts[2].str}`,
-        type:'text',ans,
-        steps:[`Jämför tiondel: ${opts[0].str} = ${opts[0].val} hundradels, ${opts[1].str} = ${opts[1].val} hundradels, ${opts[2].str} = ${opts[2].val} hundradels.`,
-               `Störst hundradelstal = störst tal.`,
-               `Svar: ${opts[['a','b','c'].indexOf(ans)].str}`],
-        final:`Svar: ${ans.toUpperCase()}`};},
-    // Vilket är minst (välj A eller B)
-    ()=>{
-      const h=R(1,9),t=R(1,9),hd=R(1,t-1||1);
-      // Säkerställ: h,hd < h,t
-      const opts=shuffle([
-        {str:`${h},${t}`,  val:t*10},
-        {str:`${h},0${hd}`, val:hd},
-      ]);
-      const minVal=Math.min(...opts.map(o=>o.val));
-      const ans=['a','b'][opts.findIndex(o=>o.val===minVal)];
-      return{q:`Vilket tal är <b>minst</b>?<br>A)&nbsp;${opts[0].str} &nbsp; B)&nbsp;${opts[1].str}`,
-        type:'text',ans,
-        steps:[`${opts[0].str}: ${opts[0].val} hundradels.`,
-               `${opts[1].str}: ${opts[1].val} hundradels.`,
-               `${opts[minVal===opts[0].val?0:1].str} är minst.`],
-        final:`Svar: ${ans.toUpperCase()}`};},
-    // Fler < / > uppgifter med hundredths
+    // Två tiondrar jämförs: h,c1 mot h,c2
     ()=>{
       const h=R(1,9),c1=R(1,4),c2=R(5,9);
-      // h,c1 < h,c2 (tiondels)
       const vänster=pick([true,false]);
       const [l,r]=vänster?[`${h},${c1}`,`${h},${c2}`]:[`${h},${c2}`,`${h},${c1}`];
       const ans=vänster?'<':'>';
       return{q:`Skriv &lt; eller &gt;: &nbsp; <b>${l} __ ${r}</b>`,
         type:'text',ans,
-        steps:[`Tiondel: ${vänster?c1:c2} jämfört med ${vänster?c2:c1}.`,
-               `${Math.max(c1,c2)} tiondels > ${Math.min(c1,c2)} tiondels`,
-               `Alltså: ${Math.min(c1,c2)===c1?`${h},${c1} < ${h},${c2}`:`${h},${c2} < ${h},${c1}`}`],
+        steps:[`Jämför tiondelspositionen: ${c1} jämfört med ${c2}.`,
+               `${c2} > ${c1}`,
+               `Alltså: ${h},${c1} &lt; ${h},${c2}`],
         final:`Svar: ${ans}`};},
+    // Tusendel avgör: h,XYa mot h,XYb (a<b)
+    ()=>{
+      const h=R(1,9),x=R(1,9),y=R(0,9),a=R(1,4),b=R(5,9);
+      const liten=`${h},${x}${y}${a}`,stor=`${h},${x}${y}${b}`;
+      const vänster=pick([true,false]);
+      const [l,r]=vänster?[liten,stor]:[stor,liten];
+      const ans=vänster?'<':'>';
+      return{q:`Skriv &lt; eller &gt;: &nbsp; <b>${l} __ ${r}</b>`,
+        type:'text',ans,
+        steps:[`Tiondel och hundradel är lika – jämför tusendelsposition: ${a} jämfört med ${b}.`,
+               `${b} > ${a}`,
+               `Alltså: ${liten} &lt; ${stor}`],
+        final:`Svar: ${ans}`};},
+    // Hundratal avgör: h1 mot h2 (h2>h1)
+    ()=>{
+      const h1=R(1,4),h2=R(h1+1,8),dec=R(0,9);
+      const liten=`${h1}00,${dec}`,stor=`${h2}00,${dec}`;
+      const vänster=pick([true,false]);
+      const [l,r]=vänster?[liten,stor]:[stor,liten];
+      const ans=vänster?'<':'>';
+      return{q:`Skriv &lt; eller &gt;: &nbsp; <b>${l} __ ${r}</b>`,
+        type:'text',ans,
+        steps:[`Jämför hundratalsposition: ${h1} jämfört med ${h2}.`,
+               `${h2} > ${h1}`,
+               `Alltså: ${liten} &lt; ${stor}`],
+        final:`Svar: ${ans}`};},
+    // Störst av tre (A/B/C) – tiondels- och hundradelsposition
+    ()=>{
+      const h=R(1,9),x=R(2,7),y=R(1,9);
+      const opts=shuffle([
+        {str:`${h},0${x}`,   val:x},
+        {str:`${h},${x}0`,   val:x*10},
+        {str:`${h},${x}${y}`,val:x*10+y},
+      ]);
+      const maxVal=Math.max(...opts.map(o=>o.val));
+      const ans=['a','b','c'][opts.findIndex(o=>o.val===maxVal)];
+      const winner=opts[['a','b','c'].indexOf(ans)];
+      return{q:`Vilket tal är <b>störst</b>?<br>A)&nbsp;${opts[0].str} &nbsp; B)&nbsp;${opts[1].str} &nbsp; C)&nbsp;${opts[2].str}`,
+        type:'text',ans,
+        steps:[`Räkna om till tusendels: ${opts[0].str} = ${opts[0].val*10} tusendels, ${opts[1].str} = ${opts[1].val*10} tusendels, ${opts[2].str} = ${opts[2].val*10} tusendels.`,
+               `Störst: ${winner.str}.`],
+        final:`Svar: ${ans.toUpperCase()}`};},
+    // Minst av två (A/B)
+    ()=>{
+      const h=R(1,9),t=R(2,9),hd=R(1,t-1);
+      const opts=shuffle([
+        {str:`${h},${t}`,   val:t*10},
+        {str:`${h},0${hd}`, val:hd},
+      ]);
+      const minVal=Math.min(...opts.map(o=>o.val));
+      const ans=['a','b'][opts.findIndex(o=>o.val===minVal)];
+      const loser=opts[['a','b'].indexOf(ans)];
+      return{q:`Vilket tal är <b>minst</b>?<br>A)&nbsp;${opts[0].str} &nbsp; B)&nbsp;${opts[1].str}`,
+        type:'text',ans,
+        steps:[`${opts[0].str} = ${opts[0].val} hundradels.&nbsp; ${opts[1].str} = ${opts[1].val} hundradels.`,
+               `Minst: ${loser.str}.`],
+        final:`Svar: ${ans.toUpperCase()}`};},
   ];
   return pick(tasks)();
 }
@@ -175,42 +220,53 @@ const TOPICS=[
   lv:[[grundtalPositionsvarde],[grundtalJamfora],[grundtalTallinje]],
   levels:{n:5,names:['Positionsvärde','Jämföra tal','Tallinjen']},
   theory:`<h3>Positionssystemet</h3>
-<p>Varje siffra i ett tal har ett <b>positionsvärde</b> – ett värde som beror på VAR i talet siffran befinner sig.</p>
-<table style="border-collapse:collapse;margin:10px auto;text-align:center;font-size:12px">
+<p>Varje siffra i ett tal har ett <b>positionsvärde</b> – ett värde som beror på var i talet siffran befinner sig.</p>
+<div style="overflow-x:auto;margin:10px 0">
+<table style="border-collapse:collapse;margin:0 auto;text-align:center;font-size:10px;white-space:nowrap">
   <tr>
-    <td style="padding:5px 10px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Tiotal</td>
-    <td style="padding:5px 10px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Ental</td>
-    <td style="padding:5px 10px;font-size:16px;font-weight:bold">,</td>
-    <td style="padding:5px 10px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Tiondel</td>
-    <td style="padding:5px 10px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Hundradel</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Tusental</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Hundratal</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Tiotal</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Ental</td>
+    <td style="padding:4px 4px"></td>
+    <td style="padding:4px 7px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Tiondel</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Hundradel</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;background:#f5f0e8;font-weight:600">Tusendel</td>
   </tr>
   <tr>
-    <td style="padding:5px 10px;border:1px solid #ccc;font-size:20px">3</td>
-    <td style="padding:5px 10px;border:1px solid #ccc;font-size:20px">4</td>
-    <td style="padding:5px 10px;font-size:20px;font-weight:bold">,</td>
-    <td style="padding:5px 10px;border:1px solid #ccc;font-size:20px">2</td>
-    <td style="padding:5px 10px;border:1px solid #ccc;font-size:20px">7</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;font-size:18px">2</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;font-size:18px">3</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;font-size:18px">4</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;font-size:18px">7</td>
+    <td style="padding:4px 2px;font-size:18px;font-weight:bold">,</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;font-size:18px">5</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;font-size:18px">6</td>
+    <td style="padding:4px 7px;border:1px solid #ccc;font-size:18px">8</td>
   </tr>
   <tr>
-    <td style="padding:3px 10px;border:1px solid #ccc;font-size:11px;color:#666">= 30</td>
-    <td style="padding:3px 10px;border:1px solid #ccc;font-size:11px;color:#666">= 4</td>
+    <td style="padding:3px 7px;border:1px solid #ccc;font-size:10px;color:#666">= 2 000</td>
+    <td style="padding:3px 7px;border:1px solid #ccc;font-size:10px;color:#666">= 300</td>
+    <td style="padding:3px 7px;border:1px solid #ccc;font-size:10px;color:#666">= 40</td>
+    <td style="padding:3px 7px;border:1px solid #ccc;font-size:10px;color:#666">= 7</td>
     <td></td>
-    <td style="padding:3px 10px;border:1px solid #ccc;font-size:11px;color:#666">= 0,2</td>
-    <td style="padding:3px 10px;border:1px solid #ccc;font-size:11px;color:#666">= 0,07</td>
+    <td style="padding:3px 7px;border:1px solid #ccc;font-size:10px;color:#666">= 0,5</td>
+    <td style="padding:3px 7px;border:1px solid #ccc;font-size:10px;color:#666">= 0,06</td>
+    <td style="padding:3px 7px;border:1px solid #ccc;font-size:10px;color:#666">= 0,008</td>
   </tr>
 </table>
-<p style="text-align:center;font-size:13px">34,27 = 30 + 4 + 0,2 + 0,07</p>
+</div>
+<p style="text-align:center;font-size:12px;margin:6px 0">2 347,568 = 2 000 + 300 + 40 + 7 + 0,5 + 0,06 + 0,008</p>
 
 <h3>Jämföra decimaltal</h3>
-<p>Jämför siffra för siffra från <b>vänster</b>. Tiondelsplatsen avgör om heltalen är lika.</p>
+<p>Jämför siffra för siffra från <b>vänster</b>. Den första positionen där talen skiljer sig avgör vilket som är störst.</p>
 <p><b>Exempel:</b> Jämför 4,5 och 4,05</p>
 <ul>
-  <li>Ental: 4 = 4 (lika)</li>
-  <li>Tiondel: 5 &gt; 0 → <b>4,5 &gt; 4,05</b></li>
+  <li>Entalsposition: 4 = 4 (lika)</li>
+  <li>Tiondelspositionen: 5 &gt; 0 → <b>4,5 &gt; 4,05</b></li>
 </ul>
 
 <h3>Avrundning</h3>
-<p>Avrunda till närmaste heltal: titta på tiondelen.</p>
+<p>Avrunda till närmaste heltal: titta på tiondelspositionen.</p>
 <ul>
   <li>Tiondel &lt; 5 → runda <b>nedåt</b>: 3,4 ≈ 3</li>
   <li>Tiondel ≥ 5 → runda <b>uppåt</b>: 3,7 ≈ 4</li>
