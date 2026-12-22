@@ -496,6 +496,105 @@ function omkretBlandad(){
 }
 
 /* =====================================================================
+   Area
+   ===================================================================== */
+
+function rektAreaSVG(l,b){
+  const col='#4a6b7a';
+  return `<div class="vis"><svg viewBox="0 0 110 70" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="18" y="14" width="74" height="36" fill="rgba(74,107,122,0.10)" stroke="#888" stroke-width="1.5"/>
+    <text x="55" y="11" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="55" y="62" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="11" y="32" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
+    <text x="99" y="32" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
+  </svg></div>`;
+}
+
+function kvadAreaSVG(s){
+  const col='#4a6b7a';
+  return `<div class="vis"><svg viewBox="0 0 80 68" style="max-width:150px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="12" y="8" width="50" height="50" fill="rgba(74,107,122,0.10)" stroke="#888" stroke-width="1.5"/>
+    <text x="37" y="6" font-size="9" fill="${col}" text-anchor="middle">${s}</text>
+    <text x="67" y="34" font-size="9" fill="${col}" dominant-baseline="middle">${s}</text>
+  </svg></div>`;
+}
+
+function triAreaSVG(b,h){
+  const col='#4a6b7a';
+  return `<div class="vis"><svg viewBox="0 0 110 72" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <polygon points="20,60 90,60 65,15" fill="rgba(74,107,122,0.10)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="65" y1="15" x2="65" y2="60" stroke="${col}" stroke-width="1" stroke-dasharray="3,2"/>
+    <polyline points="61,60 61,56 65,56" fill="none" stroke="${col}" stroke-width="1"/>
+    <text x="52" y="69" font-size="9" fill="${col}" text-anchor="middle">${b}</text>
+    <text x="72" y="39" font-size="9" fill="${col}" dominant-baseline="middle">${h}</text>
+  </svg></div>`;
+}
+
+/* Nivå 1 – Rektangel och kvadrat */
+function areaEnkel(){
+  const tasks=[
+    ()=>{const l=R(3,10),b=R(2,7);const a=l*b;
+      return{q:`En rektangel är ${l} cm lång och ${b} cm bred. Räkna ut arean (i cm²).${rektAreaSVG(l,b)}`,
+        a,s:[`A = l × b`,`A = ${l} × ${b} = ${a} cm².`],f:`Svar: ${a} cm²`};},
+    ()=>{const sz=R(2,10);const a=sz*sz;
+      return{q:`En kvadrat har sidan ${sz} cm. Räkna ut arean (i cm²).${kvadAreaSVG(sz)}`,
+        a,s:[`En kvadrat: A = s × s`,`A = ${sz} × ${sz} = ${a} cm².`],f:`Svar: ${a} cm²`};},
+    ()=>{const l=R(4,12),b=R(2,8);const a=l*b;
+      return{q:`Ett rum är ${l} m långt och ${b} m brett. Hur stor är golvytan (i m²)?${rektAreaSVG(l,b)}`,
+        a,s:[`A = l × b`,`A = ${l} × ${b} = ${a} m².`],f:`Svar: ${a} m²`};},
+    ()=>{const sz=R(2,9);const a=sz*sz;
+      return{q:`En kvadratisk bricka har sidan ${sz} dm. Räkna ut arean (i dm²).${kvadAreaSVG(sz)}`,
+        a,s:[`A = s × s`,`A = ${sz} × ${sz} = ${a} dm².`],f:`Svar: ${a} dm²`};},
+    ()=>{const l=R(5,15),b=R(3,9);const a=l*b;
+      return{q:`En rektangel är ${l} m lång och ${b} m bred. Hur stor är arean (i m²)?${rektAreaSVG(l,b)}`,
+        a,s:[`A = l × b`,`A = ${l} × ${b} = ${a} m².`],f:`Svar: ${a} m²`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 2 – Triangel, saknad sida, blandade */
+function areaFigurer(){
+  const tasks=[
+    ()=>{const b=pick([4,6,8,10,12,14]),h=R(2,8);const a=b*h/2;
+      return{q:`En triangel har basen ${b} cm och höjden ${h} cm. Räkna ut arean (i cm²).${triAreaSVG(b,h)}`,
+        a,s:[`A = (b × h) ÷ 2`,`A = (${b} × ${h}) ÷ 2 = ${b*h} ÷ 2 = ${a} cm².`],f:`Svar: ${a} cm²`};},
+    ()=>{const b=pick([6,8,10,12,14,16]),h=R(3,9);const a=b*h/2;
+      return{q:`En triangel har basen ${b} m och höjden ${h} m. Hur stor är arean (i m²)?${triAreaSVG(b,h)}`,
+        a,s:[`A = (b × h) ÷ 2`,`A = (${b} × ${h}) ÷ 2 = ${b*h} ÷ 2 = ${a} m².`],f:`Svar: ${a} m²`};},
+    ()=>{const l=R(3,12),b=R(2,8);const A=l*b;
+      return{q:`En rektangel har arean ${A} cm² och längden ${l} cm. Hur bred är den?`,
+        a:b,s:[`A = l × b`,`${A} = ${l} × b`,`b = ${A} ÷ ${l} = ${b} cm.`],f:`Svar: ${b} cm`};},
+    ()=>{const sz=pick([3,4,5,6,7,8,9,10]);const A=sz*sz;
+      return{q:`En kvadrat har arean ${A} cm². Hur lång är varje sida?${kvadAreaSVG('?')}`,
+        a:sz,s:[`A = s × s`,`${A} = s × s`,`s = ${sz} cm (eftersom ${sz} × ${sz} = ${A}).`],f:`Svar: ${sz} cm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 3 – Problemlösning */
+function areaBlandad(){
+  const tasks=[
+    ()=>{const l=R(5,15),b=R(3,10);const A=l*b;const pris=pick([200,250,300,350,400]);
+      return{q:`En parkettläggare ska lägga golv i ett rum som är ${l} m × ${b} m. Parketten kostar ${pris} kr per m². Vad kostar golvet?`,
+        a:A*pris,s:[`Arean av rummet: A = ${l} × ${b} = ${A} m².`,`Kostnad = ${A} × ${pris} = ${A*pris} kr.`],f:`Svar: ${A*pris} kr`};},
+    ()=>{const b=pick([6,8,10,12,14]),h=R(3,8);const A=b*h/2;
+      return{q:`En triangelformad skylt har basen ${b} dm och höjden ${h} dm. Hur stor är arean (i dm²)?${triAreaSVG(b,h)}`,
+        a:A,s:[`A = (b × h) ÷ 2`,`A = (${b} × ${h}) ÷ 2 = ${A} dm².`],f:`Svar: ${A} dm²`};},
+    ()=>{const l1=R(4,10),b1=R(3,7),l2=R(2,6),b2=R(2,5);const A1=l1*b1,A2=l2*b2;const diff=A1-A2;
+      const larger=diff>0?'första':'andra';const absDiff=Math.abs(diff);
+      return{q:`Rektangel A är ${l1} m × ${b1} m. Rektangel B är ${l2} m × ${b2} m. Hur många m² större är den större rektangeln?`,
+        a:absDiff,s:[`A: ${l1} × ${b1} = ${A1} m².`,`B: ${l2} × ${b2} = ${A2} m².`,`Skillnad: ${Math.max(A1,A2)} − ${Math.min(A1,A2)} = ${absDiff} m².`],f:`Svar: ${absDiff} m²`};},
+    ()=>{const l=R(4,12),b=R(3,8);const A=l*b;const laps=pick([2,3,4]);const cost=pick([150,200,250,300]);
+      return{q:`En rektangulär tomt är ${l} m lång och ${b} m bred. Tomten ska sås med gräs. Det går åt ${laps} kg gräsfrö per m² och fröet kostar ${cost} kr/kg. Vad kostar gräsfröet?`,
+        a:A*laps*cost,s:[`Arean: ${l} × ${b} = ${A} m².`,`Gräsfrö: ${A} × ${laps} = ${A*laps} kg.`,`Kostnad: ${A*laps} × ${cost} = ${A*laps*cost} kr.`],f:`Svar: ${A*laps*cost} kr`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* =====================================================================
    Teori
    ===================================================================== */
 const TOPICS=[
@@ -621,9 +720,49 @@ O = 4 × 5 = <strong>20 cm</strong></p>`},
     <line x1="3" y1="12.3" x2="25" y2="12.3" stroke="currentColor" stroke-width="0.9" opacity="0.7"/>
   </svg>`,
   name:'Area',icon:'A=',c:'#4a6b7a',cl:'#d7e3ea',
-  lv:[[platshallare],[platshallare],[platshallare]],
+  lv:[[areaEnkel],[areaFigurer],[areaBlandad]],
   levels:{n:5,names:['Räkna ut','Blandade figurer','Problem']},
-  theory:`<h3>Area</h3><p>Teori tillkommer.</p>`},
+  theory:`<h3>Vad är area?</h3>
+<p>Area mäter hur stor ytan inuti en figur är. Area anges i kvadratenheter, till exempel cm², m² eller dm².</p>
+
+<h3>Formler</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0">
+  <div style="background:#fff;border:1.5px solid #90b4c2;border-radius:8px;padding:10px 14px;min-width:140px">
+    <div style="font-size:11px;color:#4a6b7a;font-weight:600;margin-bottom:4px">Rektangel</div>
+    <svg viewBox="0 0 110 60" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <rect x="12" y="10" width="86" height="38" fill="rgba(74,107,122,0.12)" stroke="#4a6b7a" stroke-width="1.5"/>
+      <text x="55" y="8" font-size="9" fill="#4a6b7a" text-anchor="middle">l</text>
+      <text x="5" y="30" font-size="9" fill="#4a6b7a" dominant-baseline="middle">b</text>
+    </svg>
+    <div style="font-size:13px;font-weight:600;color:#4a6b7a">A = l × b</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #90b4c2;border-radius:8px;padding:10px 14px;min-width:140px">
+    <div style="font-size:11px;color:#4a6b7a;font-weight:600;margin-bottom:4px">Kvadrat</div>
+    <svg viewBox="0 0 70 60" style="width:70px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <rect x="10" y="6" width="46" height="46" fill="rgba(74,107,122,0.12)" stroke="#4a6b7a" stroke-width="1.5"/>
+      <text x="33" y="4" font-size="9" fill="#4a6b7a" text-anchor="middle">s</text>
+    </svg>
+    <div style="font-size:13px;font-weight:600;color:#4a6b7a">A = s × s</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #90b4c2;border-radius:8px;padding:10px 14px;min-width:140px">
+    <div style="font-size:11px;color:#4a6b7a;font-weight:600;margin-bottom:4px">Triangel</div>
+    <svg viewBox="0 0 110 68" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <polygon points="15,56 95,56 65,10" fill="rgba(74,107,122,0.12)" stroke="#4a6b7a" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="65" y1="10" x2="65" y2="56" stroke="#4a6b7a" stroke-width="1" stroke-dasharray="3,2"/>
+      <polyline points="61,56 61,52 65,52" fill="none" stroke="#4a6b7a" stroke-width="1"/>
+      <text x="48" y="65" font-size="9" fill="#4a6b7a" text-anchor="middle">b</text>
+      <text x="72" y="35" font-size="9" fill="#4a6b7a" dominant-baseline="middle">h</text>
+    </svg>
+    <div style="font-size:13px;font-weight:600;color:#4a6b7a">A = (b × h) ÷ 2</div>
+  </div>
+</div>
+
+<h3>Höjden i en triangel</h3>
+<p>Höjden (h) är det lodräta avståndet från toppen ner till basen. Den streckas ofta ut som en streckad linje och är alltid vinkelrät mot basen.</p>
+
+<h3>Exempel</h3>
+<p>Rektangel: l = 6 m, b = 4 m → A = 6 × 4 = <strong>24 m²</strong></p>
+<p>Triangel: b = 8 cm, h = 5 cm → A = (8 × 5) ÷ 2 = 40 ÷ 2 = <strong>20 cm²</strong></p>`},
 
  {id:'volym',
   art:`<svg viewBox="0 0 28 24" aria-hidden="true">
