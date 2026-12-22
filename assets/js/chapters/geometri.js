@@ -399,6 +399,103 @@ function vinklarBlandad(){
 }
 
 /* =====================================================================
+   Omkrets
+   ===================================================================== */
+
+function rektSVG(l,b){
+  const col='#8a5c4a';
+  return `<div class="vis"><svg viewBox="0 0 110 70" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="18" y="14" width="74" height="36" fill="rgba(138,92,74,0.08)" stroke="#888" stroke-width="1.5"/>
+    <text x="55" y="11" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="55" y="62" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="11" y="32" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
+    <text x="99" y="32" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
+  </svg></div>`;
+}
+
+function triSVG(a,b,c){
+  const col='#8a5c4a';
+  return `<div class="vis"><svg viewBox="0 0 110 72" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <polygon points="15,62 95,62 55,12" fill="rgba(138,92,74,0.08)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="55" y="70" font-size="9" fill="${col}" text-anchor="middle">${a}</text>
+    <text x="82" y="40" font-size="9" fill="${col}" text-anchor="start">${b}</text>
+    <text x="28" y="40" font-size="9" fill="${col}" text-anchor="end">${c}</text>
+  </svg></div>`;
+}
+
+function kvadSVG(s){
+  const col='#8a5c4a';
+  return `<div class="vis"><svg viewBox="0 0 80 68" style="max-width:150px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="12" y="8" width="50" height="50" fill="rgba(138,92,74,0.08)" stroke="#888" stroke-width="1.5"/>
+    <text x="37" y="6" font-size="9" fill="${col}" text-anchor="middle">${s}</text>
+    <text x="67" y="34" font-size="9" fill="${col}" dominant-baseline="middle">${s}</text>
+  </svg></div>`;
+}
+
+/* Nivå 1 – Rektangel, kvadrat, triangel med givna sidor */
+function omkretEnkel(){
+  const tasks=[
+    ()=>{const l=R(4,12),b=R(2,7);const a=2*(l+b);
+      return{q:`En rektangel har längden ${l} cm och bredden ${b} cm. Räkna ut omkretsen.${rektSVG(l,b)}`,
+        a,s:[`Omkretsen är summan av alla sidor.`,`O = l + b + l + b = 2 × (l + b)`,`O = 2 × (${l} + ${b}) = 2 × ${l+b} = ${a} cm.`],f:`Svar: ${a} cm`};},
+    ()=>{const sz=R(3,12);const a=4*sz;
+      return{q:`En kvadrat har sidan ${sz} cm. Räkna ut omkretsen.${kvadSVG(sz)}`,
+        a,s:[`En kvadrat har fyra lika långa sidor.`,`O = 4 × s = 4 × ${sz} = ${a} cm.`],f:`Svar: ${a} cm`};},
+    ()=>{const s1=R(3,8),s2=R(3,8),s3=R(3,8);const a=s1+s2+s3;
+      return{q:`En triangel har sidorna ${s1} cm, ${s2} cm och ${s3} cm. Räkna ut omkretsen.${triSVG(s1,s2,s3)}`,
+        a,s:[`Omkretsen är summan av alla sidor.`,`O = ${s1} + ${s2} + ${s3} = ${a} cm.`],f:`Svar: ${a} cm`};},
+    ()=>{const l=R(5,14),b=R(3,8);const a=2*(l+b);
+      return{q:`En rektangel är ${l} m lång och ${b} m bred. Hur lång är omkretsen?${rektSVG(l,b)}`,
+        a,s:[`O = 2 × (l + b)`,`O = 2 × (${l} + ${b}) = 2 × ${l+b} = ${a} m.`],f:`Svar: ${a} m`};},
+    ()=>{const side=R(3,9),base=R(4,10);const a=2*side+base;
+      return{q:`En likbent triangel har två lika sidor på ${side} cm och basen ${base} cm. Räkna ut omkretsen.${triSVG(base,side,side)}`,
+        a,s:[`Omkretsen = alla sidor adderade.`,`O = ${side} + ${side} + ${base} = ${a} cm.`],f:`Svar: ${a} cm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 2 – Blandade figurer, hitta saknad sida */
+function omkretFigurer(){
+  const tasks=[
+    ()=>{const l=R(8,20),b=R(4,10);const a=2*(l+b);
+      return{q:`En rektangel är ${l} m lång och ${b} m bred. Räkna ut omkretsen.${rektSVG(l,b)}`,
+        a,s:[`O = 2 × (l + b)`,`O = 2 × (${l} + ${b}) = 2 × ${l+b} = ${a} m.`],f:`Svar: ${a} m`};},
+    ()=>{const l=R(5,15),b=R(3,8);const O=2*(l+b);
+      return{q:`En rektangel har längden ${l} m och omkretsen ${O} m. Hur bred är den?${rektSVG(l,'?')}`,
+        a:b,s:[`O = 2 × (l + b)`,`${O} = 2 × (${l} + b)`,`${O/2} = ${l} + b`,`b = ${O/2} − ${l} = ${b} m.`],f:`Svar: ${b} m`};},
+    ()=>{const sz=pick([4,5,6,7,8,9,10]);const O=4*sz;
+      return{q:`Omkretsen av en kvadrat är ${O} cm. Hur lång är varje sida?${kvadSVG('?')}`,
+        a:sz,s:[`En kvadrat har fyra lika långa sidor.`,`O = 4 × s`,`${O} = 4 × s`,`s = ${O} ÷ 4 = ${sz} cm.`],f:`Svar: ${sz} cm`};},
+    ()=>{const s1=R(5,12),s2=R(5,12),s3=R(5,12);const O=s1+s2+s3;
+      return{q:`En triangel har omkretsen ${O} cm. Två sidor är ${s1} cm och ${s2} cm. Hur lång är den tredje sidan?${triSVG('?',s1,s2)}`,
+        a:s3,s:[`O = a + b + c`,`${O} = ${s1} + ${s2} + c`,`c = ${O} − ${s1} − ${s2} = ${s3} cm.`],f:`Svar: ${s3} cm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 3 – Problemlösning */
+function omkretBlandad(){
+  const tasks=[
+    ()=>{const l=R(10,25),b=R(5,15);const a=2*(l+b);
+      return{q:`En trädgård är ${l} m lång och ${b} m bred. Du ska sätta upp ett staket runt hela trädgården. Hur lång staket behövs?${rektSVG(l,b)}`,
+        a,s:[`Staketet går längs hela omkretsen.`,`O = 2 × (l + b)`,`O = 2 × (${l} + ${b}) = ${a} m.`],f:`Svar: ${a} m`};},
+    ()=>{const side=pick([6,7,8,9,10,11,12]);const a=6*side;
+      return{q:`En regelbunden sexhörning har sex lika långa sidor på ${side} cm. Räkna ut omkretsen.`,
+        a,s:[`En regelbunden sexhörning har sex lika långa sidor.`,`O = 6 × s = 6 × ${side} = ${a} cm.`],f:`Svar: ${a} cm`};},
+    ()=>{const l=R(8,20),b=R(4,12);const laps=pick([2,3,4]);const a=laps*2*(l+b);
+      return{q:`En fotbollsplan är ${l} m lång och ${b} m bred. En spelare springer ${laps} varv runt planen. Hur långt springer spelaren?`,
+        a,s:[`Ett varv = omkretsen av planen.`,`O = 2 × (${l} + ${b}) = ${2*(l+b)} m.`,`${laps} varv = ${laps} × ${2*(l+b)} = ${a} m.`],f:`Svar: ${a} m`};},
+    ()=>{const s1=R(5,12),s2=R(5,12),s3=R(5,12),s4=R(5,12);const a=s1+s2+s3+s4;
+      return{q:`En fyrhörning har sidorna ${s1} cm, ${s2} cm, ${s3} cm och ${s4} cm. Räkna ut omkretsen.`,
+        a,s:[`Omkretsen är summan av alla sidor.`,`O = ${s1} + ${s2} + ${s3} + ${s4} = ${a} cm.`],f:`Svar: ${a} cm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* =====================================================================
    Teori
    ===================================================================== */
 const TOPICS=[
@@ -473,9 +570,47 @@ const TOPICS=[
     <rect x="3" y="4" width="22" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="2.5"/>
   </svg>`,
   name:'Omkrets',icon:'o=',c:'#8a5c4a',cl:'#ebddd7',
-  lv:[[platshallare],[platshallare],[platshallare]],
+  lv:[[omkretEnkel],[omkretFigurer],[omkretBlandad]],
   levels:{n:5,names:['Räkna ut','Blandade figurer','Problem']},
-  theory:`<h3>Omkrets</h3><p>Teori tillkommer.</p>`},
+  theory:`<h3>Vad är omkrets?</h3>
+<p>Omkretsen är den totala längden av alla sidor runt en figur – alltså hur långt det är att gå runt figuren.</p>
+
+<h3>Formler</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0">
+  <div style="background:#fff;border:1.5px solid #c9a898;border-radius:8px;padding:10px 14px;min-width:140px">
+    <div style="font-size:11px;color:#8a5c4a;font-weight:600;margin-bottom:4px">Rektangel</div>
+    <svg viewBox="0 0 110 60" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <rect x="12" y="8" width="86" height="38" fill="rgba(138,92,74,0.08)" stroke="#8a5c4a" stroke-width="1.5"/>
+      <text x="55" y="6" font-size="9" fill="#8a5c4a" text-anchor="middle">l</text>
+      <text x="5" y="28" font-size="9" fill="#8a5c4a" dominant-baseline="middle">b</text>
+    </svg>
+    <div style="font-size:13px;font-weight:600;color:#8a5c4a">O = 2 × (l + b)</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9a898;border-radius:8px;padding:10px 14px;min-width:140px">
+    <div style="font-size:11px;color:#8a5c4a;font-weight:600;margin-bottom:4px">Kvadrat</div>
+    <svg viewBox="0 0 70 60" style="width:70px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <rect x="10" y="6" width="46" height="46" fill="rgba(138,92,74,0.08)" stroke="#8a5c4a" stroke-width="1.5"/>
+      <text x="33" y="4" font-size="9" fill="#8a5c4a" text-anchor="middle">s</text>
+    </svg>
+    <div style="font-size:13px;font-weight:600;color:#8a5c4a">O = 4 × s</div>
+  </div>
+  <div style="background:#fff;border:1.5px solid #c9a898;border-radius:8px;padding:10px 14px;min-width:140px">
+    <div style="font-size:11px;color:#8a5c4a;font-weight:600;margin-bottom:4px">Triangel</div>
+    <svg viewBox="0 0 110 60" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <polygon points="15,54 95,54 55,8" fill="rgba(138,92,74,0.08)" stroke="#8a5c4a" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="55" y="61" font-size="9" fill="#8a5c4a" text-anchor="middle">a</text>
+      <text x="81" y="35" font-size="9" fill="#8a5c4a" text-anchor="start">b</text>
+      <text x="29" y="35" font-size="9" fill="#8a5c4a" text-anchor="end">c</text>
+    </svg>
+    <div style="font-size:13px;font-weight:600;color:#8a5c4a">O = a + b + c</div>
+  </div>
+</div>
+
+<h3>Exempel</h3>
+<p>En rektangel är 8 m lång och 3 m bred.<br>
+O = 2 × (8 + 3) = 2 × 11 = <strong>22 m</strong></p>
+<p>En kvadrat har sidan 5 cm.<br>
+O = 4 × 5 = <strong>20 cm</strong></p>`},
 
  {id:'area',
   art:`<svg viewBox="0 0 28 20" aria-hidden="true">
