@@ -24,7 +24,7 @@ const SITE={
     {id:'algebra', grade:'6', nr:'03', name:'Algebra och matematiska samband', short:'Algebra',
      desc:'Proportionalitet, koordinatsystem, uttryck, förenkling, mönster och ekvationer.', art:'algebra', bg:'#2f4c3c', dark:true, c:'#45765c', ready:true},
     {id:'geometri', grade:'6', nr:'04', name:'Geometri', short:'Geometri',
-     desc:'Omkrets, area, vinklar, volym och skala.', art:'geometri', bg:'#ece5d8', c:'#9a7c58', ready:false},
+     desc:'Omkrets, area, vinklar, volym och skala.', art:'geometri', bg:'#ece5d8', c:'#9a7c58', ready:true},
     {id:'nationella-prov', grade:'6', nr:'05', name:'Nationella prov', short:'Nationella prov',
      desc:'Blandade övningsprov från alla områden.', art:'prov', bg:'#4a3a31', dark:true, c:'#4a3a31', ready:false}
   ]
