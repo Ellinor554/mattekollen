@@ -18,7 +18,7 @@ const SITE={
   ],
   chapters:[
     {id:'taluppfattning', grade:'6', nr:'01', name:'Taluppfattning och tals användning', short:'Taluppfattning',
-     desc:'Positionssystemet, negativa tal och räknesätten.', art:'tallinje', bg:'#e9dfcc', c:'#6b4f41', ready:false},
+     desc:'Positionssystemet, negativa tal och räknesätten.', art:'tallinje', bg:'#e9dfcc', c:'#6b4f41', ready:true},
     {id:'brak', grade:'6', nr:'02', name:'Bråk, decimaltal och procent', short:'Bråk och procent',
      desc:'Jämföra och växla mellan bråk, decimaltal och procent.', art:'brak', bg:'#dfe8d6', c:'#45765c', ready:true},
     {id:'algebra', grade:'6', nr:'03', name:'Algebra och matematiska samband', short:'Algebra',
