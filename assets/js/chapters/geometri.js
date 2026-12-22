@@ -2,13 +2,123 @@
 
 const C1='#9a7c58',C2='#6b5340';
 
-/* Platshållare tills riktiga uppgifter läggs till */
+/* Talformatering: decimalkomma + tusentalsseparator */
+function sv(n){
+  if(!Number.isInteger(n))return(''+n).replace('.',',');
+  const s=''+n;if(s.length<=3)return s;
+  const g=[];for(let i=s.length;i>0;i-=3)g.unshift(s.slice(Math.max(0,i-3),i));
+  return g.join(' ');
+}
+
+/* Platshållare för kategorier utan uppgifter än */
 function platshallare(){
   const a=R(2,9),b=R(2,9);
-  return{q:`Uppgifter för detta område tillkommer. Under tiden: Beräkna ${a} + ${b}.`,
-    type:'num',ans:a+b,
-    steps:[`${a} + ${b} = ${a+b}.`],final:`Svar: ${a+b}`};}
+  return{q:`Uppgifter tillkommer. Under tiden: Beräkna ${a} + ${b}.`,
+    type:'num',ans:a+b,steps:[`${a} + ${b} = ${a+b}.`],final:`Svar: ${a+b}`};}
 
+/* =====================================================================
+   Längdenheter och omvandling
+   ===================================================================== */
+
+/* Nivå 1 – angränsande enheter, heltal */
+function langdEnkel(){
+  const tasks=[
+    ()=>{const v=pick([10,20,30,40,50,60,70,80,90,100,150,200]);const a=v/10;
+      return{q:`Hur många cm är ${v} mm?`,a,
+        s:[`Det går 10 mm på 1 cm.`,`${v} ÷ 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} cm`};},
+    ()=>{const v=R(2,15);const a=v*10;
+      return{q:`Hur många mm är ${v} cm?`,a,
+        s:[`1 cm = 10 mm.`,`${v} × 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} mm`};},
+    ()=>{const v=pick([10,20,30,40,50,60,70,80,90,100]);const a=v/10;
+      return{q:`Hur många dm är ${v} cm?`,a,
+        s:[`Det går 10 cm på 1 dm.`,`${v} ÷ 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} dm`};},
+    ()=>{const v=R(2,12);const a=v*10;
+      return{q:`Hur många cm är ${v} dm?`,a,
+        s:[`1 dm = 10 cm.`,`${v} × 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} cm`};},
+    ()=>{const v=pick([10,20,30,40,50,60,70,80,90,100]);const a=v/10;
+      return{q:`Hur många m är ${v} dm?`,a,
+        s:[`Det går 10 dm på 1 m.`,`${v} ÷ 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} m`};},
+    ()=>{const v=R(2,12);const a=v*10;
+      return{q:`Hur många dm är ${v} m?`,a,
+        s:[`1 m = 10 dm.`,`${v} × 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} dm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 2 – hoppa en enhet, km och mil, enkla decimaler */
+function langdOmvandla(){
+  const tasks=[
+    ()=>{const v=pick([100,200,300,400,500,600,700,800,900,1000]);const a=v/100;
+      return{q:`Hur många dm är ${sv(v)} mm?`,a,
+        s:[`1 dm = 100 mm.`,`${sv(v)} ÷ 100 = ${sv(a)}.`],f:`Svar: ${sv(a)} dm`};},
+    ()=>{const v=R(2,9);const a=v*100;
+      return{q:`Hur många mm är ${v} dm?`,a,
+        s:[`1 dm = 100 mm.`,`${v} × 100 = ${sv(a)}.`],f:`Svar: ${sv(a)} mm`};},
+    ()=>{const v=pick([100,200,300,400,500,600,700,800,900,1000]);const a=v/100;
+      return{q:`Hur många m är ${sv(v)} cm?`,a,
+        s:[`1 m = 100 cm.`,`${sv(v)} ÷ 100 = ${sv(a)}.`],f:`Svar: ${sv(a)} m`};},
+    ()=>{const v=R(2,9);const a=v*100;
+      return{q:`Hur många cm är ${v} m?`,a,
+        s:[`1 m = 100 cm.`,`${v} × 100 = ${sv(a)}.`],f:`Svar: ${sv(a)} cm`};},
+    ()=>{const v=pick([1000,2000,3000,4000,5000,6000,7000,8000,9000,10000]);const a=v/1000;
+      return{q:`Hur många km är ${sv(v)} m?`,a,
+        s:[`1 km = 1 000 m.`,`${sv(v)} ÷ 1 000 = ${sv(a)}.`],f:`Svar: ${sv(a)} km`};},
+    ()=>{const v=R(2,15);const a=v*1000;
+      return{q:`Hur många m är ${v} km?`,a,
+        s:[`1 km = 1 000 m.`,`${v} × 1 000 = ${sv(a)}.`],f:`Svar: ${sv(a)} m`};},
+    ()=>{const v=pick([10,20,30,40,50,100]);const a=v/10;
+      return{q:`Hur många mil är ${sv(v)} km?`,a,
+        s:[`Det går 10 km på 1 mil.`,`${sv(v)} ÷ 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} mil`};},
+    ()=>{const v=R(1,10);const a=v*10;
+      return{q:`Hur många km är ${v} mil?`,a,
+        s:[`1 mil = 10 km.`,`${v} × 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} km`};},
+    ()=>{const w=R(1,9);const v=w+0.5;const a=v*10;
+      return{q:`Hur många dm är ${sv(v)} m?`,a,
+        s:[`1 m = 10 dm.`,`${sv(v)} × 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} dm`};},
+    ()=>{const w=R(1,9);const v=w+0.5;const a=v*10;
+      return{q:`Hur många cm är ${sv(v)} dm?`,a,
+        s:[`1 dm = 10 cm.`,`${sv(v)} × 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} cm`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* Nivå 3 – svårare decimaler och vardagssammanhang */
+function langdBlandad(){
+  const tasks=[
+    ()=>{const w=R(1,9);const d=pick([1,2,3,4,6,7,8,9]);const v=w+d/10;const a=Math.round(v*10);
+      return{q:`Hur många cm är ${sv(v)} dm?`,a,
+        s:[`1 dm = 10 cm.`,`${sv(v)} × 10 = ${sv(a)}.`],f:`Svar: ${sv(a)} cm`};},
+    ()=>{const d=pick([1,2,3,4,5,6,7,8,9]);const v=d/10;const a=d*10;
+      return{q:`Hur många cm är ${sv(v)} m?`,a,
+        s:[`1 m = 100 cm.`,`${sv(v)} × 100 = ${sv(a)}.`],f:`Svar: ${sv(a)} cm`};},
+    ()=>{const w=R(1,9);const v=w*1000+500;const a=w+0.5;
+      return{q:`Hur många km är ${sv(v)} m?`,a,
+        s:[`1 km = 1 000 m.`,`${sv(v)} ÷ 1 000 = ${sv(a)}.`],f:`Svar: ${sv(a)} km`};},
+    ()=>{const w=R(1,9);const v=w+0.5;const a=Math.round(v*1000);
+      return{q:`Hur många m är ${sv(v)} km?`,a,
+        s:[`1 km = 1 000 m.`,`${sv(v)} × 1 000 = ${sv(a)}.`],f:`Svar: ${sv(a)} m`};},
+    ()=>{const sc=pick([
+        {ctx:'En joggingslinga är',v:3500,fu:'m',tu:'km',a:3.5,r1:'1 km = 1 000 m.',r2:'3 500 ÷ 1 000 = 3,5.'},
+        {ctx:'En skolkorridor är',v:48,fu:'m',tu:'dm',a:480,r1:'1 m = 10 dm.',r2:'48 × 10 = 480.'},
+        {ctx:'En swimmingpool är',v:250,fu:'cm',tu:'m',a:2.5,r1:'1 m = 100 cm.',r2:'250 ÷ 100 = 2,5.'},
+        {ctx:'En mobiltelefon är',v:155,fu:'mm',tu:'cm',a:15.5,r1:'Det går 10 mm på 1 cm.',r2:'155 ÷ 10 = 15,5.'},
+        {ctx:'En fjällvandring är',v:4,fu:'mil',tu:'km',a:40,r1:'1 mil = 10 km.',r2:'4 × 10 = 40.'},
+        {ctx:'En buss är',v:12,fu:'m',tu:'dm',a:120,r1:'1 m = 10 dm.',r2:'12 × 10 = 120.'},
+        {ctx:'En cykelväg är',v:6,fu:'km',tu:'m',a:6000,r1:'1 km = 1 000 m.',r2:'6 × 1 000 = 6 000.'},
+        {ctx:'En dörr är',v:210,fu:'cm',tu:'m',a:2.1,r1:'1 m = 100 cm.',r2:'210 ÷ 100 = 2,1.'},
+      ]);
+      return{q:`${sc.ctx} ${sv(sc.v)} ${sc.fu} lång. Hur många ${sc.tu} är det?`,a:sc.a,
+        s:[sc.r1,sc.r2],f:`Svar: ${sv(sc.a)} ${sc.tu}`};},
+  ];
+  const {q,a,s,f}=pick(tasks)();
+  return{q,type:'num',ans:a,steps:s,final:f};
+}
+
+/* =====================================================================
+   Teori
+   ===================================================================== */
 const TOPICS=[
  {id:'figurer',
   art:`<svg viewBox="0 0 28 22" aria-hidden="true">
@@ -28,9 +138,26 @@ const TOPICS=[
     <line x1="22" y1="4" x2="22" y2="10" stroke="currentColor" stroke-width="1.2"/>
   </svg>`,
   name:'Längdenheter och omvandling',icon:'km',c:'#7c6a48',cl:'#ede6d7',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['Enheter','Omvandla','Blandade']},
-  theory:`<h3>Längdenheter och omvandling</h3><p>Teori tillkommer.</p>`},
+  lv:[[langdEnkel],[langdOmvandla],[langdBlandad]],
+  levels:{n:5,names:['Angränsande enheter','Längre hopp','Blandade']},
+  theory:`<h3>Längdenheter</h3>
+<p>Vi mäter längd i olika enheter beroende på hur lång sträckan är.</p>
+<div class="vis" style="text-align:center;margin:10px 0;line-height:2.4">
+  <b>mil</b><br>
+  <span style="font-size:0.8rem;color:#888">× 10 &nbsp;↕&nbsp; ÷ 10</span><br>
+  <b>km</b><br>
+  <span style="font-size:0.8rem;color:#888">× 1 000 &nbsp;↕&nbsp; ÷ 1 000</span><br>
+  <b>m</b><br>
+  <span style="font-size:0.8rem;color:#888">× 10 &nbsp;↕&nbsp; ÷ 10</span><br>
+  <b>dm</b><br>
+  <span style="font-size:0.8rem;color:#888">× 10 &nbsp;↕&nbsp; ÷ 10</span><br>
+  <b>cm</b><br>
+  <span style="font-size:0.8rem;color:#888">× 10 &nbsp;↕&nbsp; ÷ 10</span><br>
+  <b>mm</b>
+</div>
+<h3>Kom ihåg</h3>
+<ul class="rules"><li>Mot <b>större enhet</b> → dela</li><li>Mot <b>mindre enhet</b> → multiplicera</li></ul>
+<div class="ex">30 cm → dm: 30 ÷ 10 = 3 dm<br>4 m → dm: 4 × 10 = 40 dm</div>`},
 
  {id:'skala',
   art:`<svg viewBox="0 0 28 20" aria-hidden="true">
