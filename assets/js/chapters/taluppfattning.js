@@ -1260,7 +1260,7 @@ ${mulTabell(2340,1,3,7020)}
 <h4>Enkla fall – tänk i hundradelar</h4>
 <p><b>0,15 ÷ 5:</b> 0,15 = 15 hundradelar &rarr; 15 ÷ 5 = 3 &rarr; 3 hundradelar = <b>0,03</b></p>
 <h4>Flersiffrig täljare – kort division</h4>
-<p>Dela en siffra i taget och för resten vidare:</p>
+<p>Dividera siffra för siffra och för resten vidare:</p>
 <p><b>41,4 ÷ 3</b></p>
 <ul>
   <li>Hur många gånger får 3 plats i 4? → 1, minnessiffra 1</li>
