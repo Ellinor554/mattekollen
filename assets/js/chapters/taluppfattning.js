@@ -736,6 +736,145 @@ function uppstSub3(){
 }
 
 
+/* =====================================================================
+   Multiplikation med uppställning
+   ===================================================================== */
+
+// aN=multiplikand i hundradels (t.ex. 2340=23,4), decA=antal decimaler,
+// mulN=ensiffrig multiplikator, prodN=produkt i hundradels (null=fråga)
+function mulTabell(aN,decA,mulN,prodN=null){
+  const expProd=prodN!==null?prodN:aN*mulN;
+  const maxN=Math.max(aN,expProd);
+  const showH=maxN>=10000;
+  const showT=maxN>=1000;
+  const cols=[];
+  if(showH) cols.push('h');
+  if(showT) cols.push('t');
+  cols.push('e'); cols.push(','); cols.push('ti');
+  if(decA>=2) cols.push('hu');
+  const dig=(n,c)=>{switch(c){
+    case 'h':return Math.floor(n/10000);
+    case 't':return Math.floor(n/1000)%10;
+    case 'e':return Math.floor(n/100)%10;
+    case 'ti':return Math.floor(n/10)%10;
+    case 'hu':return n%10;
+  }};
+  const showVal=(n,c)=>{
+    if(c===',') return ',';
+    if(c==='h'&&n<10000) return '\xa0';
+    if(c==='t'&&n<1000)  return '\xa0';
+    return `${dig(n,c)}`;
+  };
+  const lbl={h:'Hundratal',t:'Tiotal',e:'Ental',ti:'Tiondel',hu:'Hundradel'};
+  const bs='border:1px solid #ccc';
+  const hdrCell=c=>c===','?`<td></td>`
+    :`<td style="padding:1px 5px;${bs};background:#e8f0e8;font-size:9px;text-align:center;white-space:nowrap">${lbl[c]}</td>`;
+  const dataCell=(val,c,extra='')=>c===','
+    ?`<td style="padding:1px 3px;font-size:16px;font-weight:bold">,</td>`
+    :`<td style="padding:2px 8px;${bs};font-size:16px;text-align:center${extra}">${val}</td>`;
+  const emptyCell=c=>c===','?`<td></td>`
+    :`<td style="padding:2px 8px;${bs};font-size:16px">&nbsp;</td>`;
+  const sol=prodN!==null;
+  const hdr=cols.map(hdrCell).join('');
+  const rowA=cols.map(c=>dataCell(showVal(aN,c),c)).join('');
+  // Multiplikatorraden: bara entalskolumnen får siffran, övriga tomma
+  const sep=';border-bottom:2px solid #555';
+  const rowMul=cols.map(c=>{
+    if(c===',') return `<td style="border-bottom:2px solid #555"></td>`;
+    if(c==='e') return dataCell(mulN,c,sep);
+    return `<td style="padding:2px 8px;${bs};font-size:16px;border-bottom:2px solid #555">&nbsp;</td>`;
+  }).join('');
+  const rowP=sol
+    ? cols.map(c=>dataCell(showVal(expProd,c),c,';font-weight:bold')).join('')
+    : cols.map(emptyCell).join('');
+  return `<table style="border-collapse:collapse;margin:8px auto">
+    <tr><td></td>${hdr}</tr>
+    <tr><td style="padding-right:5px">&nbsp;</td>${rowA}</tr>
+    <tr><td style="font-size:16px;padding-right:5px;text-align:right;vertical-align:bottom">&times;</td>${rowMul}</tr>
+    <tr><td></td>${rowP}</tr>
+  </table>`;
+}
+
+function mulStepText(aN,decA,mulN){
+  const startI=decA>=2?0:1;
+  const positions=[
+    {name:'Hundradel',valA:aN%10},
+    {name:'Tiondel',  valA:Math.floor(aN/10)%10},
+    {name:'Ental',    valA:Math.floor(aN/100)%10},
+    {name:'Tiotal',   valA:Math.floor(aN/1000)%10},
+    {name:'Hundratal',valA:Math.floor(aN/10000)},
+  ];
+  let carry=0;
+  const steps=[];
+  for(let i=startI;i<5;i++){
+    const p=positions[i];
+    if(p.valA===0&&carry===0) continue;
+    const raw=p.valA*mulN+carry;
+    const newCarry=Math.floor(raw/10);
+    let s;
+    if(carry>0) s=`<b>${p.name}:</b> ${p.valA} &times; ${mulN} + ${carry} (minnessiffra) = ${raw}`;
+    else        s=`<b>${p.name}:</b> ${p.valA} &times; ${mulN} = ${raw}`;
+    if(newCarry) s+=` &rarr; ${raw} &ge; 10, skriv <b>${raw%10}</b>, f\xf6r \xf6ver ${newCarry}`;
+    else         s+=` &rarr; skriv <b>${raw}</b>`;
+    carry=newCarry;
+    steps.push(s);
+  }
+  if(carry>0) steps.push(`F\xf6r \xf6ver ${carry} &rarr; skriv <b>${carry}</b>`);
+  const prodS=fmtDec(aN*mulN);
+  const decWord=decA===1?'1 decimal':'2 decimaler';
+  steps.push(`Decimalkommat: ${fmtDecFixed(aN,decA)} har ${decWord} &rarr; svaret f&aring;r ${decWord}: <b>${prodS}</b>`);
+  return steps;
+}
+
+/* Niv\xe5 1 \u2013 En decimal, inga minnessiffror */
+function uppstMul1(){
+  let aN,m;
+  m=R(2,4);
+  const maxD=Math.floor(9/m);
+  const Ti=R(1,maxD),E=R(1,maxD),T=R(1,maxD);
+  aN=T*1000+E*100+Ti*10;
+  const prodN=aN*m;
+  const prodS=fmtDec(prodN);
+  return{q:`Ber\xe4kna:${mulTabell(aN,1,m)}`,
+    type:'text',ans:prodS,
+    steps:[...mulStepText(aN,1,m),mulTabell(aN,1,m,prodN)],
+    final:`Svar: ${prodS}`};
+}
+
+/* Niv\xe5 2 \u2013 En decimal, med minnessiffror */
+function uppstMul2(){
+  let aN,m,hasCarry;
+  do {
+    m=R(3,7);
+    const Ti=R(1,9),E=R(1,9),T=R(1,6);
+    aN=T*1000+E*100+Ti*10;
+    hasCarry=Ti*m>=10||E*m>=10||T*m>=10;
+  } while(!hasCarry);
+  const prodN=aN*m;
+  const prodS=fmtDec(prodN);
+  return{q:`Ber\xe4kna:${mulTabell(aN,1,m)}`,
+    type:'text',ans:prodS,
+    steps:[...mulStepText(aN,1,m),mulTabell(aN,1,m,prodN)],
+    final:`Svar: ${prodS}`};
+}
+
+/* Niv\xe5 3 \u2013 Tv\xe5 decimaler */
+function uppstMul3(){
+  let aN,m,prodN;
+  do {
+    m=R(2,6);
+    const Hu=R(1,9),Ti=R(1,9),E=R(1,9),T=R(1,5);
+    aN=T*1000+E*100+Ti*10+Hu;
+    prodN=aN*m;
+  } while(prodN>99999);
+  const prodS=fmtDec(prodN);
+  return{q:`Ber\xe4kna:${mulTabell(aN,2,m)}`,
+    type:'text',ans:prodS,
+    steps:[...mulStepText(aN,2,m),mulTabell(aN,2,m,prodN)],
+    final:`Svar: ${prodS}`};
+}
+
+
 const TOPICS=[
 
  {id:'grundtal',
@@ -890,9 +1029,19 @@ ${oppstTabell(4253,1876,2,2,2377,'-')}
     <line x1="27" y1="5" x2="22" y2="10" stroke="currentColor" stroke-width="2"/>
   </svg>`,
   name:'Uppställning: Multiplikation',icon:'×',c:'#664a7a',cl:'#e3d7ea',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['Decimal × heltal','Fler decimaler','Problem']},
-  theory:`<h3>Uppställning: Multiplikation</h3><p>Teori tillkommer.</p>`},
+  lv:[[uppstMul1],[uppstMul2],[uppstMul3]],
+  levels:{n:5,names:['En decimal','Med minnessiffra','Två decimaler']},
+  theory:`<h3>Multiplikation med uppställning</h3>
+<p>Multiplicera varje siffra för sig, börja från höger. Räkna antalet decimaler – svaret får lika många.</p>
+${mulTabell(2340,1,3,7020)}
+<h3>Minnessiffra</h3>
+<p>Om produkten i en kolumn &ge; 10: skriv entalssiffran och för över till nästa kolumn.</p>
+<ul>
+  <li>Tiondel: 4 &times; 3 = 12 &rarr; skriv 2, för över 1</li>
+  <li>Ental: 3 &times; 3 + 1 (minnessiffra) = 10 &rarr; skriv 0, för över 1</li>
+  <li>Tiotal: 2 &times; 3 + 1 (minnessiffra) = 7 &rarr; skriv 7</li>
+  <li>1 decimal i uppgiften &rarr; 1 decimal i svaret: 70,2</li>
+</ul>`},
 
  {id:'uppst-div',
   art:`<svg viewBox="0 0 28 20" aria-hidden="true">
