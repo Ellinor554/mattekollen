@@ -166,8 +166,8 @@ function grundtalJamfora(){
       const ans=vänster?'<':'>';
       return{q:`Skriv &lt; eller &gt;: &nbsp; <b>${l} __ ${r}</b>`,
         type:'text',ans,
-        steps:[`Tiondelpositionen: ${liten} har 0 tiondels, ${stor} har ${t} tiondels.`,
-               `${t} tiondels > 0 tiondels`,
+        steps:[`Tiondelpositionen: ${liten} har 0 tiondelar, ${stor} har ${t} tiondelar.`,
+               `${t} tiondelar > 0 tiondelar`,
                `Alltså: ${liten} &lt; ${stor}`],
         final:`Svar: ${ans}`};},
     // Två tiondrar jämförs: h,c1 mot h,c2
@@ -178,7 +178,7 @@ function grundtalJamfora(){
       const ans=vänster?'<':'>';
       return{q:`Skriv &lt; eller &gt;: &nbsp; <b>${l} __ ${r}</b>`,
         type:'text',ans,
-        steps:[`Jämför tiondelspositionen: ${c1} jämfört med ${c2}.`,
+        steps:[`Jämför tiondelarpositionen: ${c1} jämfört med ${c2}.`,
                `${c2} > ${c1}`,
                `Alltså: ${h},${c1} &lt; ${h},${c2}`],
         final:`Svar: ${ans}`};},
@@ -208,7 +208,7 @@ function grundtalJamfora(){
                `${h2} > ${h1}`,
                `Alltså: ${liten} &lt; ${stor}`],
         final:`Svar: ${ans}`};},
-    // Störst av tre (A/B/C) – tiondels- och hundradelsposition
+    // Störst av tre (A/B/C) – tiondelar- och hundradelarposition
     ()=>{
       const h=R(1,9),x=R(2,7),y=R(1,9);
       const opts=shuffle([
@@ -236,7 +236,7 @@ function grundtalJamfora(){
       const loser=opts[['a','b'].indexOf(ans)];
       return{q:`Vilket tal är <b>minst</b>?<br>A)&nbsp;${opts[0].str} &nbsp; B)&nbsp;${opts[1].str}`,
         type:'text',ans,
-        steps:[`${opts[0].str} = ${opts[0].val} hundradels.&nbsp; ${opts[1].str} = ${opts[1].val} hundradels.`,
+        steps:[`${opts[0].str} = ${opts[0].val} hundradelar.&nbsp; ${opts[1].str} = ${opts[1].val} hundradelar.`,
                `Minst: ${loser.str}.`],
         final:`Svar: ${ans.toUpperCase()}`};},
   ];
@@ -479,7 +479,7 @@ function negativaProblem(){
    ===================================================================== */
 
 function fmtDec(n){
-  // n: heltal i hundradels (faktiskt värde = n/100)
+  // n: heltal i hundradelar (faktiskt värde = n/100)
   const int=Math.floor(n/100),dec=n%100;
   if(dec===0) return `${int}`;
   if(dec%10===0) return `${int},${Math.floor(dec/10)}`;
@@ -746,8 +746,8 @@ function uppstSub3(){
    Multiplikation med uppställning
    ===================================================================== */
 
-// aN=multiplikand i hundradels (t.ex. 2340=23,4), decA=antal decimaler,
-// mulN=ensiffrig multiplikator, prodN=produkt i hundradels (null=fråga)
+// aN=multiplikand i hundradelar (t.ex. 2340=23,4), decA=antal decimaler,
+// mulN=ensiffrig multiplikator, prodN=produkt i hundradelar (null=fråga)
 function mulTabell(aN,decA,mulN,prodN=null,cells=false){
   const expProd=prodN!==null?prodN:aN*mulN;
   const maxN=Math.max(aN,expProd);
@@ -894,18 +894,18 @@ function uppstMul3(){
 /* Nivå 1 – En decimal (tiondels) */
 function divKort1(){
   const divN=R(2,8);
-  const qTi=R(1,9);                   // kvot i tiondels
-  const dividendH=divN*qTi*10;        // i hundradels, slutar på 0 → 1 dec
+  const qTi=R(1,9);                   // kvot i tiondelar
+  const dividendH=divN*qTi*10;        // i hundradelar, slutar på 0 → 1 dec
   const quotientH=qTi*10;
   const dividendS=fmtDec(dividendH);
   const quotientS=fmtDec(quotientH);
-  const dTi=dividendH/10;             // antal tiondels i täljaren
+  const dTi=dividendH/10;             // antal tiondelar i täljaren
   return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
     type:'num',ans:quotientH/100,
     steps:[
-      `Hur många tiondels är ${dividendS}? &nbsp;→ ${dTi} tiondels`,
+      `Hur många tiondelar är ${dividendS}? &nbsp;→ ${dTi} tiondelar`,
       `${dTi} ÷ ${divN} = ${qTi} &nbsp;(vanlig division med heltal)`,
-      `${dTi} tiondels ÷ ${divN} = ${qTi} tiondels = <b>${quotientS}</b>`
+      `${dTi} tiondelar ÷ ${divN} = ${qTi} tiondelar = <b>${quotientS}</b>`
     ],
     final:`Svar: ${quotientS}`};
 }
@@ -924,53 +924,69 @@ function divKort2(){
   return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
     type:'num',ans:qHu/100,
     steps:[
-      `Hur många hundradels är ${dividendS}? &nbsp;→ ${dividendH} hundradels`,
+      `Hur många hundradelar är ${dividendS}? &nbsp;→ ${dividendH} hundradelar`,
       `${dividendH} ÷ ${divN} = ${qHu} &nbsp;(vanlig division med heltal)`,
-      `${dividendH} hundradels ÷ ${divN} = ${qHu} hundradels = <b>${quotientS}</b>`
+      `${dividendH} hundradelar ÷ ${divN} = ${qHu} hundradelar = <b>${quotientS}</b>`
     ],
     final:`Svar: ${quotientS}`};
 }
 
-/* Nivå 4 – Flersiffrig täljare, 1 decimal (tänk i tiondels) */
+/* Kortdivisionsalgoritm – returnerar steg-array för (dividendH/100) ÷ divN */
+function kortDivSteg(divN,dividendH){
+  const qH=dividendH/divN;
+  const divStr=fmtDec(dividendH),qStr=fmtDec(qH);
+  const ci=divStr.indexOf(',');
+  const numIntDig=ci>=0?ci:divStr.length;
+  const digits=divStr.replace(',','').split('').map(Number);
+  const qDecLen=qStr.indexOf(',')>=0?qStr.length-qStr.indexOf(',')-1:0;
+  const divDecLen=ci>=0?divStr.length-ci-1:0;
+  for(let i=0;i<Math.max(0,qDecLen-divDecLen);i++) digits.push(0);
+  const steps=[];
+  let carry=0;
+  for(let i=0;i<digits.length;i++){
+    const isFirstDec=(i===numIntDig);
+    const cur=carry*10+digits[i];
+    const qd=Math.floor(cur/divN);
+    const rest=cur%divN;
+    let s=isFirstDec?'Decimal. ':'';
+    if(carry>0) s+=`Minnessiffran ${carry} framför ${digits[i]}: <b>${cur}</b>. `;
+    s+=`Hur många gånger får ${divN} plats i ${cur}? → <b>${qd}</b>`;
+    if(rest>0) s+=`, minnessiffra ${rest}`;
+    steps.push(s);
+    carry=rest;
+  }
+  return steps;
+}
+
+/* Nivå 4 – Flersiffrig täljare, 1 decimal */
 function divKort4(){
   const tasks=[
-    // X,Y ÷ N = P,Q  (multi-digit integer part, both sides 1 decimal)
+    // X,Y ÷ N = P,Q  (båda sidor 1 decimal)
     ()=>{
       let divN,qTi;
       do{divN=R(2,9);qTi=R(12,80);}while(qTi%10===0);
-      const qH=qTi*10,dividendH=qH*divN,dTi=dividendH/10;
-      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qH);
-      return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
+      const qH=qTi*10,dividendH=qH*divN;
+      return{q:`Beräkna: &nbsp; ${frac(fmtDec(dividendH),String(divN))}`,
         type:'num',ans:qH/100,
-        steps:[
-          `${dividendS} = ${dTi} tiondels`,
-          `${dTi} ÷ ${divN} = ${qTi} &nbsp;(heltalsdivision)`,
-          `${qTi} tiondels = <b>${quotientS}</b>`
-        ],
-        final:`Svar: ${quotientS}`};
+        steps:kortDivSteg(divN,dividendH),
+        final:`Svar: ${fmtDec(qH)}`};
     },
-    // Heltal ÷ N = P,Q  (dividenden är hel, kvoten får en decimal; t.ex. 9 ÷ 2 = 4,5)
+    // Heltal ÷ N = P,Q  (dividenden är hel, kvoten får en decimal)
     ()=>{
       let divN,qTi;
       do{divN=R(2,9);qTi=R(11,60);}
       while(qTi%10===0||(qTi*divN)%10!==0);
-      // qTi*divN%10===0 → dividendH divisible by 100 → integer dividend
-      const qH=qTi*10,dividendH=qH*divN,dInt=dividendH/100,dTi=dInt*10;
-      const quotientS=fmtDec(qH);
+      const qH=qTi*10,dividendH=qH*divN,dInt=dividendH/100;
       return{q:`Beräkna: &nbsp; ${frac(String(dInt),String(divN))}`,
         type:'num',ans:qH/100,
-        steps:[
-          `${dInt} = ${dTi} tiondels`,
-          `${dTi} ÷ ${divN} = ${qTi} &nbsp;(heltalsdivision)`,
-          `${qTi} tiondels = <b>${quotientS}</b>`
-        ],
-        final:`Svar: ${quotientS}`};
+        steps:kortDivSteg(divN,dividendH),
+        final:`Svar: ${fmtDec(qH)}`};
     },
   ];
   return pick(tasks)();
 }
 
-/* Nivå 5 – Fler decimaler i svaret / tvåsiffrig täljare (tänk i hundradels) */
+/* Nivå 5 – Fler decimaler i svaret / tvåsiffrig täljare */
 function divKort5(){
   const tasks=[
     // 1-decimal dividend → 2-decimal quotient  (t.ex. 7,4 ÷ 4 = 1,85)
@@ -978,54 +994,34 @@ function divKort5(){
       let divN,qH,dividendH;
       do{divN=R(2,9);qH=R(11,99);}
       while(qH%10===0||(qH*divN)%10!==0||(qH*divN)%100===0);
-      // qH%10!==0 → 2-decimal quotient
-      // (qH*divN)%10===0 && %100!==0 → 1-decimal dividend
       dividendH=qH*divN;
-      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qH);
-      return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
+      return{q:`Beräkna: &nbsp; ${frac(fmtDec(dividendH),String(divN))}`,
         type:'num',ans:qH/100,
-        steps:[
-          `${dividendS} = ${dividendS}0 = ${dividendH} hundradels &nbsp;(lägg till en nolla på slutet)`,
-          `${dividendH} ÷ ${divN} = ${qH} &nbsp;(heltalsdivision)`,
-          `${qH} hundradels = <b>${quotientS}</b>`
-        ],
-        final:`Svar: ${quotientS}`};
+        steps:kortDivSteg(divN,dividendH),
+        final:`Svar: ${fmtDec(qH)}`};
     },
-    // Integer dividend → 2-decimal quotient  (t.ex. 18 ÷ 8 = 2,25)
+    // Heltal ÷ N = 2-decimal quotient  (t.ex. 18 ÷ 8 = 2,25)
     ()=>{
       let divN,qH,dividendH;
       do{divN=R(2,9);qH=R(11,99);}
       while(qH%10===0||(qH*divN)%100!==0||qH*divN>2400);
-      // qH%10!==0 → 2-decimal quotient
-      // (qH*divN)%100===0 → integer dividend
       dividendH=qH*divN;
-      const dInt=dividendH/100,quotientS=fmtDec(qH);
+      const dInt=dividendH/100;
       return{q:`Beräkna: &nbsp; ${frac(String(dInt),String(divN))}`,
         type:'num',ans:qH/100,
-        steps:[
-          `${dInt} = ${dInt*100} hundradels &nbsp;(skriv som ${dInt},00)`,
-          `${dInt*100} ÷ ${divN} = ${qH} &nbsp;(heltalsdivision)`,
-          `${qH} hundradels = <b>${quotientS}</b>`
-        ],
-        final:`Svar: ${quotientS}`};
+        steps:kortDivSteg(divN,dividendH),
+        final:`Svar: ${fmtDec(qH)}`};
     },
     // 2-decimal dividend, 2-decimal quotient, flersiffrig  (t.ex. 18,09 ÷ 3 = 6,03)
     ()=>{
       let divN,qH,dividendH;
       do{divN=R(2,9);qH=R(101,500);}
       while(qH%10===0||(qH*divN)%10===0||qH*divN>9999);
-      // qH%10!==0 → 2-decimal quotient
-      // (qH*divN)%10!==0 → 2-decimal dividend
       dividendH=qH*divN;
-      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qH);
-      return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
+      return{q:`Beräkna: &nbsp; ${frac(fmtDec(dividendH),String(divN))}`,
         type:'num',ans:qH/100,
-        steps:[
-          `${dividendS} = ${dividendH} hundradels`,
-          `${dividendH} ÷ ${divN} = ${qH} &nbsp;(heltalsdivision)`,
-          `${qH} hundradels = <b>${quotientS}</b>`
-        ],
-        final:`Svar: ${quotientS}`};
+        steps:kortDivSteg(divN,dividendH),
+        final:`Svar: ${fmtDec(qH)}`};
     },
   ];
   return pick(tasks)();
@@ -1041,8 +1037,8 @@ function divKort3(){
       return{q:`${divN} barn delar lika på <b>${dividendS} kg</b> ${item}. Hur många kg ${item} får varje barn?`,
         type:'num',ans,show:`${quotientS} kg`,
         steps:[`${dividendS} kg ÷ ${divN} = ?`,
-               `${dividendS} = ${dividendH/10} tiondels`,
-               `${dividendH/10} tiondels ÷ ${divN} = ${qTi} tiondels = <b>${quotientS} kg</b>`],
+               `${dividendS} = ${dividendH/10} tiondelar`,
+               `${dividendH/10} tiondelar ÷ ${divN} = ${qTi} tiondelar = <b>${quotientS} kg</b>`],
         final:`Svar: ${quotientS} kg`};
     },
     ()=>{
@@ -1052,8 +1048,8 @@ function divKort3(){
       return{q:`<b>${dividendS} dl</b> ${drink} hälls lika i <b>${divN} glas</b>. Hur mycket ${drink} får varje glas?`,
         type:'num',ans,show:`${quotientS} dl`,
         steps:[`${dividendS} dl ÷ ${divN} = ?`,
-               `${dividendS} dl = ${dividendH/10} tiondels dl`,
-               `${dividendH/10} tiondels ÷ ${divN} = ${qTi} tiondels = <b>${quotientS} dl</b>`],
+               `${dividendS} dl = ${dividendH/10} tiondelar dl`,
+               `${dividendH/10} tiondelar ÷ ${divN} = ${qTi} tiondelar = <b>${quotientS} dl</b>`],
         final:`Svar: ${quotientS} dl`};
     },
     ()=>{
@@ -1064,8 +1060,8 @@ function divKort3(){
       return{q:`<b>${dividendS} kg</b> ${item} delas lika på <b>${divN} skålar</b>. Hur många kg ${item} är det i varje skål?`,
         type:'num',ans,show:`${quotientS} kg`,
         steps:[`${dividendS} kg ÷ ${divN} = ?`,
-               `${dividendS} kg = ${dividendH} hundradels kg`,
-               `${dividendH} hundradels ÷ ${divN} = ${qHu} hundradels = <b>${quotientS} kg</b>`],
+               `${dividendS} kg = ${dividendH} hundradelar kg`,
+               `${dividendH} hundradelar ÷ ${divN} = ${qHu} hundradelar = <b>${quotientS} kg</b>`],
         final:`Svar: ${quotientS} kg`};
     },
     ()=>{
@@ -1074,8 +1070,8 @@ function divKort3(){
       return{q:`Ett snöre är <b>${dividendS} m</b> långt och klipps i <b>${divN} lika delar</b>. Hur lång är varje del?`,
         type:'num',ans,
         steps:[`${dividendS} m ÷ ${divN} = ?`,
-               `${dividendS} m = ${dividendH/10} tiondels m`,
-               `${dividendH/10} tiondels ÷ ${divN} = ${qTi} tiondels = <b>${quotientS} m</b>`],
+               `${dividendS} m = ${dividendH/10} tiondelar m`,
+               `${dividendH/10} tiondelar ÷ ${divN} = ${qTi} tiondelar = <b>${quotientS} m</b>`],
         final:`Svar: ${quotientS} m`};
     },
   ];
@@ -1143,7 +1139,7 @@ const TOPICS=[
 </ul>
 
 <h3>Avrundning</h3>
-<p>Avrunda till närmaste heltal: titta på tiondelspositionen.</p>
+<p>Avrunda till närmaste heltal: titta på tiondelarpositionen.</p>
 <ul>
   <li>Tiondel &lt; 5 → runda <b>nedåt</b>: 3,4 ≈ 3</li>
   <li>Tiondel ≥ 5 → runda <b>uppåt</b>: 3,7 ≈ 4</li>
@@ -1259,30 +1255,26 @@ ${mulTabell(2340,1,3,7020)}
   lv:[[divKort1],[divKort2],[divKort3],[divKort4],[divKort5]],
   levels:{n:5,names:['En decimal','Två decimaler','Tillämpning','Flersiffrig','Svårare']},
   theory:`<h3>Division med decimaltal</h3>
-<p>Tricket: <b>tänk i tiondels eller hundradels</b>, dela som heltal, och svaret hamnar rätt.</p>
-<h4>En decimal (tänk i tiondels)</h4>
-<p><b>Exempel:</b> 2,1 ÷ 3 = ?</p>
+<h4>Enkla fall – tänk i tiondelar</h4>
+<p><b>2,1 ÷ 3:</b> 2,1 = 21 tiondelar &rarr; 21 ÷ 3 = 7 &rarr; 7 tiondelar = <b>0,7</b></p>
+<h4>Enkla fall – tänk i hundradelar</h4>
+<p><b>0,15 ÷ 5:</b> 0,15 = 15 hundradelar &rarr; 15 ÷ 5 = 3 &rarr; 3 hundradelar = <b>0,03</b></p>
+<h4>Flersiffrig täljare – kort division</h4>
+<p>Dela en siffra i taget och för resten vidare:</p>
+<p><b>41,4 ÷ 3</b></p>
 <ul>
-  <li>2,1 = 21 tiondels</li><li>21 ÷ 3 = 7</li><li>7 tiondels = <b>0,7</b></li>
+  <li>Hur många gånger får 3 plats i 4? → 1, minnessiffra 1</li>
+  <li>Minnessiffran 1 framför 1: 11. Hur många gånger får 3 plats i 11? → 3, minnessiffra 2</li>
+  <li>Decimal. Minnessiffran 2 framför 4: 24. Hur många gånger får 3 plats i 24? → 8</li>
 </ul>
-<p><b>Flersiffrig:</b> 41,4 ÷ 3 = ?</p>
+<p>Svar: <b>13,8</b></p>
+<p><b>7,4 ÷ 4</b> (extra decimal i svaret – lägg till en nolla)</p>
 <ul>
-  <li>41,4 = 414 tiondels</li><li>414 ÷ 3 = 138</li><li>138 tiondels = <b>13,8</b></li>
+  <li>Hur många gånger får 4 plats i 7? → 1, minnessiffra 3</li>
+  <li>Decimal. Minnessiffran 3 framför 4: 34. Hur många gånger får 4 plats i 34? → 8, minnessiffra 2</li>
+  <li>Minnessiffran 2 framför 0: 20. Hur många gånger får 4 plats i 20? → 5</li>
 </ul>
-<p><b>Heltal ÷ N:</b> 9 ÷ 2 = ?</p>
-<ul>
-  <li>9 = 90 tiondels</li><li>90 ÷ 2 = 45</li><li>45 tiondels = <b>4,5</b></li>
-</ul>
-<h4>Två decimaler (tänk i hundradels)</h4>
-<p><b>Exempel:</b> 0,15 ÷ 5 = ?</p>
-<ul>
-  <li>0,15 = 15 hundradels</li><li>15 ÷ 5 = 3</li><li>3 hundradels = <b>0,03</b></li>
-</ul>
-<p><b>Fler decimaler i svaret:</b> 7,4 ÷ 4 = ?</p>
-<ul>
-  <li>7,4 = 7,40 = 740 hundradels</li><li>740 ÷ 4 = 185</li><li>185 hundradels = <b>1,85</b></li>
-</ul>
-<p style="font-size:12px;color:#666">Kontroll: 4 × 1,85 = 7,40 = 7,4 ✓</p>`},
+<p>Svar: <b>1,85</b></p>`},
 
  {id:'mul10',
   art:`<svg viewBox="0 0 28 16" aria-hidden="true">
