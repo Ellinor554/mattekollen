@@ -637,6 +637,105 @@ function uppstAdd3(){
     final:`Svar: ${sumS}`};
 }
 
+/* =====================================================================
+   Subtraktion med uppställning
+   ===================================================================== */
+
+function subStepText(aN,bN){
+  const maxN=Math.max(aN,bN);
+  const showHu=!!(aN%10||bN%10);
+  const positions=[
+    {name:'Hundradel',next:'tiondel',  valA:aN%10,                  valB:bN%10},
+    {name:'Tiondel',  next:'ental',    valA:Math.floor(aN/10)%10,   valB:Math.floor(bN/10)%10},
+    {name:'Ental',    next:'tiotal',   valA:Math.floor(aN/100)%10,  valB:Math.floor(bN/100)%10},
+    {name:'Tiotal',   next:'hundratal',valA:Math.floor(aN/1000)%10, valB:Math.floor(bN/1000)%10},
+    {name:'Hundratal',next:'',         valA:Math.floor(aN/10000),   valB:Math.floor(bN/10000)},
+  ];
+  let borrow=0;
+  const steps=[];
+  for(let i=0;i<5;i++){
+    const p=positions[i];
+    if(i===0&&!showHu) continue;
+    if(i===3&&maxN<1000&&borrow===0) break;
+    if(i===4&&maxN<10000&&borrow===0) break;
+    if(p.valA===0&&p.valB===0&&borrow===0) continue;
+    const eff=p.valA-borrow;
+    const needBorrow=eff<p.valB;
+    const result=eff+(needBorrow?10:0)-p.valB;
+    const newBorrow=needBorrow?1:0;
+    let s;
+    if(!borrow&&!needBorrow){
+      s=`<b>${p.name}:</b> ${p.valA} &minus; ${p.valB} = ${result} &rarr; skriv <b>${result}</b>`;
+    } else if(!borrow&&needBorrow){
+      s=`<b>${p.name}:</b> ${p.valA} &minus; ${p.valB} &rarr; ${p.valA} r\xe4cker inte, v\xe4xlar fr\xe5n ${p.next}en. ${p.valA+10} &minus; ${p.valB} = ${result} &rarr; skriv <b>${result}</b>`;
+    } else if(borrow&&!needBorrow){
+      s=`<b>${p.name}:</b> ${p.valA} &minus; 1 (v\xe4xlat) &minus; ${p.valB} = ${result} &rarr; skriv <b>${result}</b>`;
+    } else {
+      s=`<b>${p.name}:</b> ${p.valA} &minus; 1 (v\xe4xlat) &minus; ${p.valB} &rarr; r\xe4cker inte, v\xe4xlar fr\xe5n ${p.next}en. 10 + ${p.valA} &minus; 1 (v\xe4xlat) &minus; ${p.valB} = ${result} &rarr; skriv <b>${result}</b>`;
+    }
+    borrow=newBorrow;
+    steps.push(s);
+  }
+  return steps;
+}
+
+/* Niv\xe5 1 \u2013 En decimal, ingen v\xe4xling */
+function uppstSub1(){
+  let aN,bN,diffN;
+  do {
+    const Ti_B=R(0,8),Ti_A=R(Ti_B,9);
+    const E_B=R(0,8),E_A=R(E_B,9);
+    const T_B=R(1,8),T_A=R(T_B,9);
+    bN=T_B*1000+E_B*100+Ti_B*10;
+    aN=T_A*1000+E_A*100+Ti_A*10;
+    diffN=aN-bN;
+  } while(diffN===0);
+  const diffS=fmtDec(diffN);
+  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,1,1,null,'-')}`,
+    type:'text',ans:diffS,
+    steps:[...subStepText(aN,bN),oppstTabell(aN,bN,1,1,diffN,'-')],
+    final:`Svar: ${diffS}`};
+}
+
+/* Niv\xe5 2 \u2013 Blandat (en/tv\xe5 decimaler), ingen v\xe4xling */
+function uppstSub2(){
+  let aN,bN,diffN;
+  do {
+    const Hu_A=R(1,9);
+    const Ti_B=R(0,8),Ti_A=R(Ti_B,9);
+    const E_B=R(0,8),E_A=R(E_B,9);
+    const T_B=R(1,8),T_A=R(T_B,9);
+    bN=T_B*1000+E_B*100+Ti_B*10;
+    aN=T_A*1000+E_A*100+Ti_A*10+Hu_A;
+    diffN=aN-bN;
+  } while(diffN===0);
+  const diffS=fmtDec(diffN);
+  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,2,1,null,'-')}`,
+    type:'text',ans:diffS,
+    steps:[nollaStegText(aN,bN,2,1),...subStepText(aN,bN),oppstTabell(aN,bN,2,1,diffN,'-')].filter(Boolean),
+    final:`Svar: ${diffS}`};
+}
+
+/* Niv\xe5 3 \u2013 Tv\xe5 decimaler, med v\xe4xling */
+function uppstSub3(){
+  let aN,bN,diffN;
+  do {
+    const Hu_B=R(5,9),Hu_A=R(0,4); // Hu_A < Hu_B garanterar v\xe4xling
+    const Ti_B=R(1,9),Ti_A=R(1,9);
+    const E_B=R(1,9),E_A=R(1,9);
+    const T_B=R(1,7),T_A=R(T_B,9);
+    bN=T_B*1000+E_B*100+Ti_B*10+Hu_B;
+    aN=T_A*1000+E_A*100+Ti_A*10+Hu_A;
+    diffN=aN-bN;
+  } while(diffN<=0);
+  const diffS=fmtDec(diffN);
+  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,2,2,null,'-')}`,
+    type:'text',ans:diffS,
+    steps:[...subStepText(aN,bN),oppstTabell(aN,bN,2,2,diffN,'-')],
+    final:`Svar: ${diffS}`};
+}
+
+
 const TOPICS=[
 
  {id:'grundtal',
@@ -767,9 +866,19 @@ ${oppstTabell(1537,760,2,1,2297)}
     <line x1="23" y1="7" x2="27" y2="7" stroke="currentColor" stroke-width="2"/>
   </svg>`,
   name:'Uppställning: Subtraktion',icon:'−',c:'#7a4a5c',cl:'#ead7e0',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['En decimal','Två decimaler','Blandade']},
-  theory:`<h3>Uppställning: Subtraktion</h3><p>Teori tillkommer.</p>`},
+  lv:[[uppstSub1],[uppstSub2],[uppstSub3]],
+  levels:{n:5,names:['En decimal','Blandat','Med växling']},
+  theory:`<h3>Subtraktion med uppställning</h3>
+<p>Skriv talen under varandra med <b>decimalkommat i linje</b>. Räkna kolumn för kolumn, börja från höger.</p>
+${oppstTabell(4250,1870,1,1,2380,'-')}
+<h3>Växling</h3>
+<p>Om siffran uppe är för liten: <b>växla</b> – låna 10 från nästa kolumn till vänster. Minska den kolumnens siffra med 1.</p>
+<ul>
+  <li>Tiondel: 5 &minus; 7 &rarr; 5 räcker inte, växlar från ental. 15 &minus; 7 = 8</li>
+  <li>Ental: 2 &minus; 1 (växlat) &minus; 8 &rarr; räcker inte, växlar från tiotal. 10 + 2 &minus; 1 (växlat) &minus; 8 = 3</li>
+  <li>Tiotal: 4 &minus; 1 (växlat) &minus; 1 = 2</li>
+</ul>
+<p>Svar: <b>23,8</b></p>`},
 
  {id:'uppst-mul',
   art:`<svg viewBox="0 0 28 22" aria-hidden="true">
