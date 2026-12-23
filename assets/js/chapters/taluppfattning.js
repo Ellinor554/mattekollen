@@ -870,15 +870,16 @@ ${oppstTabell(1537,760,2,1,2297)}
   levels:{n:5,names:['En decimal','Blandat','Med växling']},
   theory:`<h3>Subtraktion med uppställning</h3>
 <p>Skriv talen under varandra med <b>decimalkommat i linje</b>. Räkna kolumn för kolumn, börja från höger.</p>
-${oppstTabell(4250,1870,1,1,2380,'-')}
+${oppstTabell(4253,1876,2,2,2377,'-')}
 <h3>Växling</h3>
 <p>Om siffran uppe är för liten: <b>växla</b> – låna 10 från nästa kolumn till vänster. Minska den kolumnens siffra med 1.</p>
 <ul>
-  <li>Tiondel: 5 &minus; 7 &rarr; 5 räcker inte, växlar från ental. 15 &minus; 7 = 8</li>
+  <li>Hundradel: 3 &minus; 6 &rarr; 3 räcker inte, växlar från tiondel. 13 &minus; 6 = 7</li>
+  <li>Tiondel: 5 &minus; 1 (växlat) &minus; 7 &rarr; räcker inte, växlar från ental. 10 + 5 &minus; 1 (växlat) &minus; 7 = 7</li>
   <li>Ental: 2 &minus; 1 (växlat) &minus; 8 &rarr; räcker inte, växlar från tiotal. 10 + 2 &minus; 1 (växlat) &minus; 8 = 3</li>
   <li>Tiotal: 4 &minus; 1 (växlat) &minus; 1 = 2</li>
 </ul>
-<p>Svar: <b>23,8</b></p>`},
+<p>Svar: <b>23,77</b></p>`},
 
  {id:'uppst-mul',
   art:`<svg viewBox="0 0 28 22" aria-hidden="true">
