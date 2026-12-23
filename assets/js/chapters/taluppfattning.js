@@ -79,13 +79,13 @@ function grundtalPositionsvarde(){
     tusendel:'tusendelsposition',
   }[posId];
   const fkl={
-    tusental: `Tusentalssiffran är den FJÄRDE siffran till vänster om kommat (positionsvärde: ${siffra}&nbsp;000).`,
-    hundratal:`Hundratalsiffran är den TREDJE siffran till vänster om kommat (positionsvärde: ${siffra}00).`,
-    tiotal:   `Tiotalsiffran är den ANDRA siffran till vänster om kommat (positionsvärde: ${siffra*10}).`,
-    ental:    `Entalssiffran är NÄRMAST till vänster om kommat (positionsvärde: ${siffra}).`,
-    tiondel:  `Tiondelssiffran är den FÖRSTA siffran efter kommat (positionsvärde: 0,${siffra}).`,
-    hundradel:`Hundradelsiffran är den ANDRA siffran efter kommat (positionsvärde: 0,0${siffra}).`,
-    tusendel: `Tusendelssiffran är den TREDJE siffran efter kommat (positionsvärde: 0,00${siffra}).`,
+    tusental: `Tusentalssiffran är den FJÄRDE siffran till vänster om decimalkommat (positionsvärde: ${siffra}&nbsp;000).`,
+    hundratal:`Hundratalsiffran är den TREDJE siffran till vänster om decimalkommat (positionsvärde: ${siffra}00).`,
+    tiotal:   `Tiotalsiffran är den ANDRA siffran till vänster om decimalkommat (positionsvärde: ${siffra*10}).`,
+    ental:    `Entalssiffran är NÄRMAST till vänster om decimalkommat (positionsvärde: ${siffra}).`,
+    tiondel:  `Tiondelssiffran är den FÖRSTA siffran efter decimalkommat (positionsvärde: 0,${siffra}).`,
+    hundradel:`Hundradelsiffran är den ANDRA siffran efter decimalkommat (positionsvärde: 0,0${siffra}).`,
+    tusendel: `Tusendelssiffran är den TREDJE siffran efter decimalkommat (positionsvärde: 0,00${siffra}).`,
   }[posId];
 
   return{q:`Vilken siffra är på <b>${namn}</b> i talet <b>${numStr}</b>?`,
@@ -747,7 +747,7 @@ ${tallinjeNegSVG(-10,10,[0])}
   lv:[[uppstAdd1],[uppstAdd2],[uppstAdd3]],
   levels:{n:5,names:['En decimal','Blandat','Större tal']},
   theory:`<h3>Addition med uppställning</h3>
-<p>Skriv talen under varandra med <b>kommat i linje</b>. Räkna sedan kolumn för kolumn, börja från höger.</p>
+<p>Skriv talen under varandra med <b>decimalkommat i linje</b>. Räkna sedan kolumn för kolumn, börja från höger.</p>
 ${oppstTabell(1537,760,2,1,2297)}
 <h3>Minnesiffra</h3>
 <p>Om summan i en kolumn blir ≥ 10: skriv entalssiffran och minns 1 till nästa kolumn.</p>
