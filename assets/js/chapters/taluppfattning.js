@@ -486,8 +486,8 @@ function fmtDec(n){
   return `${int},${dec<10?'0':''}${dec}`;
 }
 
-function oppstTabell(aN,bN,sumN,op='+'){
-  const maxN=Math.max(aN,bN,sumN);
+function oppstTabell(aN,bN,sumN=null,op='+'){
+  const maxN=Math.max(aN,bN,sumN??0);
   const showH=maxN>=10000;
   const showT=maxN>=1000;
   const showHu=!!(aN%10||bN%10||sumN%10);
@@ -521,7 +521,9 @@ function oppstTabell(aN,bN,sumN,op='+'){
   const hdr=cols.map(hdrCell).join('');
   const rowA=cols.map(c=>dataCell(aN,c)).join('');
   const rowB=cols.map(c=>dataCell(bN,c,';border-bottom:2px solid #555')).join('');
-  const rowS=cols.map(c=>dataCell(sumN,c,';font-weight:bold')).join('');
+  const rowS=sumN!==null
+    ? cols.map(c=>dataCell(sumN,c,';font-weight:bold')).join('')
+    : cols.map(c=>c===','?`<td></td>`:`<td style="padding:2px 8px;border:1px solid #ccc;font-size:16px">&nbsp;</td>`).join('');
   return `<table style="border-collapse:collapse;margin:8px auto">
     <tr><td></td>${hdr}</tr>
     <tr><td style="padding-right:5px">&nbsp;</td>${rowA}</tr>
@@ -574,9 +576,9 @@ function uppstAdd1(){
   const bN=T_B*1000+E_B*100+Ti_B*10;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN,sumN)}`,
+  return{q:`Beräkna:${oppstTabell(aN,bN)}`,
     type:'text',ans:sumS,
-    steps:[addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
@@ -590,9 +592,9 @@ function uppstAdd2(){
   const bN=T_B*1000+E_B*100+Ti_B*10;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN,sumN)}`,
+  return{q:`Beräkna:${oppstTabell(aN,bN)}`,
     type:'text',ans:sumS,
-    steps:[addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
@@ -608,9 +610,9 @@ function uppstAdd3(){
   const bN=H_B*10000+T_B*1000+E_B*100+Ti_B*10+Hu_B;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN,sumN)}`,
+  return{q:`Beräkna:${oppstTabell(aN,bN)}`,
     type:'text',ans:sumS,
-    steps:[addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
