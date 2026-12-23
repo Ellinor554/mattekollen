@@ -931,6 +931,106 @@ function divKort2(){
     final:`Svar: ${quotientS}`};
 }
 
+/* Nivå 4 – Flersiffrig täljare, 1 decimal (tänk i tiondels) */
+function divKort4(){
+  const tasks=[
+    // X,Y ÷ N = P,Q  (multi-digit integer part, both sides 1 decimal)
+    ()=>{
+      let divN,qTi;
+      do{divN=R(2,9);qTi=R(12,80);}while(qTi%10===0);
+      const qH=qTi*10,dividendH=qH*divN,dTi=dividendH/10;
+      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qH);
+      return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
+        type:'num',ans:qH/100,
+        steps:[
+          `${dividendS} = ${dTi} tiondels`,
+          `${dTi} ÷ ${divN} = ${qTi} &nbsp;(heltalsdivision)`,
+          `${qTi} tiondels = <b>${quotientS}</b>`
+        ],
+        final:`Svar: ${quotientS}`};
+    },
+    // Heltal ÷ N = P,Q  (dividenden är hel, kvoten får en decimal; t.ex. 9 ÷ 2 = 4,5)
+    ()=>{
+      let divN,qTi;
+      do{divN=R(2,9);qTi=R(11,60);}
+      while(qTi%10===0||(qTi*divN)%10!==0);
+      // qTi*divN%10===0 → dividendH divisible by 100 → integer dividend
+      const qH=qTi*10,dividendH=qH*divN,dInt=dividendH/100,dTi=dInt*10;
+      const quotientS=fmtDec(qH);
+      return{q:`Beräkna: &nbsp; ${frac(String(dInt),String(divN))}`,
+        type:'num',ans:qH/100,
+        steps:[
+          `${dInt} = ${dTi} tiondels`,
+          `${dTi} ÷ ${divN} = ${qTi} &nbsp;(heltalsdivision)`,
+          `${qTi} tiondels = <b>${quotientS}</b>`
+        ],
+        final:`Svar: ${quotientS}`};
+    },
+  ];
+  return pick(tasks)();
+}
+
+/* Nivå 5 – Fler decimaler i svaret / tvåsiffrig täljare (tänk i hundradels) */
+function divKort5(){
+  const tasks=[
+    // 1-decimal dividend → 2-decimal quotient  (t.ex. 7,4 ÷ 4 = 1,85)
+    ()=>{
+      let divN,qH,dividendH;
+      do{divN=R(2,9);qH=R(11,99);}
+      while(qH%10===0||(qH*divN)%10!==0||(qH*divN)%100===0);
+      // qH%10!==0 → 2-decimal quotient
+      // (qH*divN)%10===0 && %100!==0 → 1-decimal dividend
+      dividendH=qH*divN;
+      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qH);
+      return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
+        type:'num',ans:qH/100,
+        steps:[
+          `${dividendS} = ${dividendS}0 = ${dividendH} hundradels &nbsp;(lägg till en nolla på slutet)`,
+          `${dividendH} ÷ ${divN} = ${qH} &nbsp;(heltalsdivision)`,
+          `${qH} hundradels = <b>${quotientS}</b>`
+        ],
+        final:`Svar: ${quotientS}`};
+    },
+    // Integer dividend → 2-decimal quotient  (t.ex. 18 ÷ 8 = 2,25)
+    ()=>{
+      let divN,qH,dividendH;
+      do{divN=R(2,9);qH=R(11,99);}
+      while(qH%10===0||(qH*divN)%100!==0||qH*divN>2400);
+      // qH%10!==0 → 2-decimal quotient
+      // (qH*divN)%100===0 → integer dividend
+      dividendH=qH*divN;
+      const dInt=dividendH/100,quotientS=fmtDec(qH);
+      return{q:`Beräkna: &nbsp; ${frac(String(dInt),String(divN))}`,
+        type:'num',ans:qH/100,
+        steps:[
+          `${dInt} = ${dInt*100} hundradels &nbsp;(skriv som ${dInt},00)`,
+          `${dInt*100} ÷ ${divN} = ${qH} &nbsp;(heltalsdivision)`,
+          `${qH} hundradels = <b>${quotientS}</b>`
+        ],
+        final:`Svar: ${quotientS}`};
+    },
+    // 2-decimal dividend, 2-decimal quotient, flersiffrig  (t.ex. 18,09 ÷ 3 = 6,03)
+    ()=>{
+      let divN,qH,dividendH;
+      do{divN=R(2,9);qH=R(101,500);}
+      while(qH%10===0||(qH*divN)%10===0||qH*divN>9999);
+      // qH%10!==0 → 2-decimal quotient
+      // (qH*divN)%10!==0 → 2-decimal dividend
+      dividendH=qH*divN;
+      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qH);
+      return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
+        type:'num',ans:qH/100,
+        steps:[
+          `${dividendS} = ${dividendH} hundradels`,
+          `${dividendH} ÷ ${divN} = ${qH} &nbsp;(heltalsdivision)`,
+          `${qH} hundradels = <b>${quotientS}</b>`
+        ],
+        final:`Svar: ${quotientS}`};
+    },
+  ];
+  return pick(tasks)();
+}
+
 /* Nivå 3 – Tillämpningsproblem */
 function divKort3(){
   const tasks=[
@@ -1156,27 +1256,33 @@ ${mulTabell(2340,1,3,7020)}
     <line x1="8" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.5"/>
   </svg>`,
   name:'Division: decimaltal',icon:'÷',c:'#4a6b58',cl:'#d7e3dd',
-  lv:[[divKort1],[divKort2],[divKort3]],
-  levels:{n:5,names:['En decimal','Två decimaler','Tillämpning']},
+  lv:[[divKort1],[divKort2],[divKort3],[divKort4],[divKort5]],
+  levels:{n:5,names:['En decimal','Två decimaler','Tillämpning','Flersiffrig','Svårare']},
   theory:`<h3>Division med decimaltal</h3>
-<p>Dela ett decimaltal med ett heltal: <b>tänk i tiondels eller hundradels</b>, dela dem som heltal, och svaret hamnar på rätt decimalnivå.</p>
-<h4>En decimal (tiondels)</h4>
+<p>Tricket: <b>tänk i tiondels eller hundradels</b>, dela som heltal, och svaret hamnar rätt.</p>
+<h4>En decimal (tänk i tiondels)</h4>
 <p><b>Exempel:</b> 2,1 ÷ 3 = ?</p>
 <ul>
-  <li>2,1 = 21 tiondels</li>
-  <li>21 ÷ 3 = 7</li>
-  <li>7 tiondels = <b>0,7</b></li>
+  <li>2,1 = 21 tiondels</li><li>21 ÷ 3 = 7</li><li>7 tiondels = <b>0,7</b></li>
 </ul>
-<p style="font-size:12px;color:#666">Kontroll: 3 × 0,7 = 2,1 ✓</p>
-<h4>Två decimaler (hundradels)</h4>
+<p><b>Flersiffrig:</b> 41,4 ÷ 3 = ?</p>
+<ul>
+  <li>41,4 = 414 tiondels</li><li>414 ÷ 3 = 138</li><li>138 tiondels = <b>13,8</b></li>
+</ul>
+<p><b>Heltal ÷ N:</b> 9 ÷ 2 = ?</p>
+<ul>
+  <li>9 = 90 tiondels</li><li>90 ÷ 2 = 45</li><li>45 tiondels = <b>4,5</b></li>
+</ul>
+<h4>Två decimaler (tänk i hundradels)</h4>
 <p><b>Exempel:</b> 0,15 ÷ 5 = ?</p>
 <ul>
-  <li>0,15 = 15 hundradels</li>
-  <li>15 ÷ 5 = 3</li>
-  <li>3 hundradels = <b>0,03</b></li>
+  <li>0,15 = 15 hundradels</li><li>15 ÷ 5 = 3</li><li>3 hundradels = <b>0,03</b></li>
 </ul>
-<p style="font-size:12px;color:#666">Kontroll: 5 × 0,03 = 0,15 ✓</p>
-<p><b>Sambandet:</b> 15 ÷ 5 = 3, alltså 0,15 ÷ 5 = 0,03 (en hundradels av 3 = 0,03).</p>`},
+<p><b>Fler decimaler i svaret:</b> 7,4 ÷ 4 = ?</p>
+<ul>
+  <li>7,4 = 7,40 = 740 hundradels</li><li>740 ÷ 4 = 185</li><li>185 hundradels = <b>1,85</b></li>
+</ul>
+<p style="font-size:12px;color:#666">Kontroll: 4 × 1,85 = 7,40 = 7,4 ✓</p>`},
 
  {id:'mul10',
   art:`<svg viewBox="0 0 28 16" aria-hidden="true">
