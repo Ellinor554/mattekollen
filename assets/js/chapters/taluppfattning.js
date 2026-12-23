@@ -887,6 +887,101 @@ function uppstMul3(){
 }
 
 
+/* =====================================================================
+   Division med decimaltal (kort division)
+   ===================================================================== */
+
+/* Nivå 1 – En decimal (tiondels) */
+function divKort1(){
+  const divN=R(2,8);
+  const qTi=R(1,9);                   // kvot i tiondels
+  const dividendH=divN*qTi*10;        // i hundradels, slutar på 0 → 1 dec
+  const quotientH=qTi*10;
+  const dividendS=fmtDec(dividendH);
+  const quotientS=fmtDec(quotientH);
+  const dTi=dividendH/10;             // antal tiondels i täljaren
+  return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
+    type:'num',ans:quotientH/100,
+    steps:[
+      `Hur många tiondels är ${dividendS}? &nbsp;→ ${dTi} tiondels`,
+      `${dTi} ÷ ${divN} = ${qTi} &nbsp;(vanlig division med heltal)`,
+      `${dTi} tiondels ÷ ${divN} = ${qTi} tiondels = <b>${quotientS}</b>`
+    ],
+    final:`Svar: ${quotientS}`};
+}
+
+/* Nivå 2 – Två decimaler (hundradels) */
+function divKort2(){
+  let divN,qHu,dividendH;
+  do{
+    divN=R(2,8);
+    qHu=R(1,20);
+    dividendH=divN*qHu;
+  }while(dividendH>99||dividendH%10===0);
+  // dividendH%10===0 → avslutande nolla → bara 1 dec (undviks)
+  const dividendS=fmtDec(dividendH);
+  const quotientS=fmtDec(qHu);
+  return{q:`Beräkna: &nbsp; ${frac(dividendS,String(divN))}`,
+    type:'num',ans:qHu/100,
+    steps:[
+      `Hur många hundradels är ${dividendS}? &nbsp;→ ${dividendH} hundradels`,
+      `${dividendH} ÷ ${divN} = ${qHu} &nbsp;(vanlig division med heltal)`,
+      `${dividendH} hundradels ÷ ${divN} = ${qHu} hundradels = <b>${quotientS}</b>`
+    ],
+    final:`Svar: ${quotientS}`};
+}
+
+/* Nivå 3 – Tillämpningsproblem */
+function divKort3(){
+  const tasks=[
+    ()=>{
+      const divN=R(2,6),qTi=R(1,9),dividendH=divN*qTi*10;
+      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qTi*10),ans=qTi*10/100;
+      const item=pick(['äpplen','jordgubbar','nötter','päron','aprikoser']);
+      return{q:`${divN} barn delar lika på <b>${dividendS} kg</b> ${item}. Hur många kg ${item} får varje barn?`,
+        type:'num',ans,show:`${quotientS} kg`,
+        steps:[`${dividendS} kg ÷ ${divN} = ?`,
+               `${dividendS} = ${dividendH/10} tiondels`,
+               `${dividendH/10} tiondels ÷ ${divN} = ${qTi} tiondels = <b>${quotientS} kg</b>`],
+        final:`Svar: ${quotientS} kg`};
+    },
+    ()=>{
+      const divN=R(2,6),qTi=R(1,9),dividendH=divN*qTi*10;
+      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qTi*10),ans=qTi*10/100;
+      const drink=pick(['saft','juice','mjölk','smoothie']);
+      return{q:`<b>${dividendS} dl</b> ${drink} hälls lika i <b>${divN} glas</b>. Hur mycket ${drink} får varje glas?`,
+        type:'num',ans,show:`${quotientS} dl`,
+        steps:[`${dividendS} dl ÷ ${divN} = ?`,
+               `${dividendS} dl = ${dividendH/10} tiondels dl`,
+               `${dividendH/10} tiondels ÷ ${divN} = ${qTi} tiondels = <b>${quotientS} dl</b>`],
+        final:`Svar: ${quotientS} dl`};
+    },
+    ()=>{
+      let divN,qHu,dividendH;
+      do{divN=R(2,6);qHu=R(1,9);dividendH=divN*qHu;}while(dividendH%10===0);
+      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qHu),ans=qHu/100;
+      const item=pick(['smör','honung','salt','socker','mjöl']);
+      return{q:`<b>${dividendS} kg</b> ${item} delas lika på <b>${divN} skålar</b>. Hur många kg ${item} är det i varje skål?`,
+        type:'num',ans,show:`${quotientS} kg`,
+        steps:[`${dividendS} kg ÷ ${divN} = ?`,
+               `${dividendS} kg = ${dividendH} hundradels kg`,
+               `${dividendH} hundradels ÷ ${divN} = ${qHu} hundradels = <b>${quotientS} kg</b>`],
+        final:`Svar: ${quotientS} kg`};
+    },
+    ()=>{
+      const divN=R(2,8),qTi=R(1,9),dividendH=divN*qTi*10;
+      const dividendS=fmtDec(dividendH),quotientS=fmtDec(qTi*10),ans=qTi*10/100;
+      return{q:`Ett snöre är <b>${dividendS} m</b> långt och klipps i <b>${divN} lika delar</b>. Hur lång är varje del?`,
+        type:'num',ans,
+        steps:[`${dividendS} m ÷ ${divN} = ?`,
+               `${dividendS} m = ${dividendH/10} tiondels m`,
+               `${dividendH/10} tiondels ÷ ${divN} = ${qTi} tiondels = <b>${quotientS} m</b>`],
+        final:`Svar: ${quotientS} m`};
+    },
+  ];
+  return pick(tasks)();
+}
+
 const TOPICS=[
 
  {id:'grundtal',
@@ -1060,10 +1155,28 @@ ${mulTabell(2340,1,3,7020)}
     <path d="M 8 17 L 3 17 L 3 4 L 25 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
     <line x1="8" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.5"/>
   </svg>`,
-  name:'Uppställning: Division',icon:'÷',c:'#4a6b58',cl:'#d7e3dd',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['Decimal ÷ heltal','Fler decimaler','Problem']},
-  theory:`<h3>Uppställning: Division</h3><p>Teori tillkommer.</p>`},
+  name:'Division: decimaltal',icon:'÷',c:'#4a6b58',cl:'#d7e3dd',
+  lv:[[divKort1],[divKort2],[divKort3]],
+  levels:{n:5,names:['En decimal','Två decimaler','Tillämpning']},
+  theory:`<h3>Division med decimaltal</h3>
+<p>Dela ett decimaltal med ett heltal: <b>tänk i tiondels eller hundradels</b>, dela dem som heltal, och svaret hamnar på rätt decimalnivå.</p>
+<h4>En decimal (tiondels)</h4>
+<p><b>Exempel:</b> 2,1 ÷ 3 = ?</p>
+<ul>
+  <li>2,1 = 21 tiondels</li>
+  <li>21 ÷ 3 = 7</li>
+  <li>7 tiondels = <b>0,7</b></li>
+</ul>
+<p style="font-size:12px;color:#666">Kontroll: 3 × 0,7 = 2,1 ✓</p>
+<h4>Två decimaler (hundradels)</h4>
+<p><b>Exempel:</b> 0,15 ÷ 5 = ?</p>
+<ul>
+  <li>0,15 = 15 hundradels</li>
+  <li>15 ÷ 5 = 3</li>
+  <li>3 hundradels = <b>0,03</b></li>
+</ul>
+<p style="font-size:12px;color:#666">Kontroll: 5 × 0,03 = 0,15 ✓</p>
+<p><b>Sambandet:</b> 15 ÷ 5 = 3, alltså 0,15 ÷ 5 = 0,03 (en hundradels av 3 = 0,03).</p>`},
 
  {id:'mul10',
   art:`<svg viewBox="0 0 28 16" aria-hidden="true">
