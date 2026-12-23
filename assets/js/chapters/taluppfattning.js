@@ -563,7 +563,7 @@ function addStepText(aN,bN){
     {name:'Hundratal', valA:Math.floor(aN/10000),   valB:Math.floor(bN/10000)},
   ];
   let carry=0;
-  const lines=[];
+  const steps=[];
   for(let i=0;i<5;i++){
     const p=positions[i];
     if(i===0&&!showHu) continue;
@@ -572,14 +572,16 @@ function addStepText(aN,bN){
     if(p.valA===0&&p.valB===0&&carry===0) continue;
     const raw=p.valA+p.valB+carry;
     const newCarry=Math.floor(raw/10);
-    let line=`${p.name}: `;
-    line+=carry?`${p.valA}+${p.valB}+1=${raw}`:`${p.valA}+${p.valB}=${raw}`;
-    if(newCarry) line+=` → skriv <b>${raw%10}</b>, minns 1`;
+    let s=`<b>${p.name}:</b> ${p.valA} + ${p.valB}`;
+    if(carry) s+=` + 1 (minnessiffra)`;
+    s+=` = ${raw}`;
+    if(newCarry) s+=` &rarr; ${raw} &ge; 10, skriv <b>${raw%10}</b>, för över 1`;
+    else s+=` &rarr; skriv <b>${raw}</b>`;
     carry=newCarry;
-    lines.push(line);
+    steps.push(s);
   }
-  if(carry) lines.push(`Minns 1 → skriv <b>1</b>`);
-  return lines.join('<br>');
+  if(carry) steps.push(`För över 1 &rarr; skriv <b>1</b>`);
+  return steps;
 }
 
 /* =====================================================================
@@ -597,7 +599,7 @@ function uppstAdd1(){
   const sumS=fmtDec(sumN);
   return{q:`Beräkna:${oppstTabell(aN,bN,1,1)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,1,1,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[oppstTabell(aN,bN,1,1,sumN),...addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
@@ -613,7 +615,7 @@ function uppstAdd2(){
   const sumS=fmtDec(sumN);
   return{q:`Beräkna:${oppstTabell(aN,bN,2,1)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,2,1,sumN),nollaStegText(aN,bN,2,1),addStepText(aN,bN),`Svar: <b>${sumS}</b>`].filter(Boolean),
+    steps:[oppstTabell(aN,bN,2,1,sumN),nollaStegText(aN,bN,2,1),...addStepText(aN,bN),`Svar: <b>${sumS}</b>`].filter(Boolean),
     final:`Svar: ${sumS}`};
 }
 
@@ -631,7 +633,7 @@ function uppstAdd3(){
   const sumS=fmtDec(sumN);
   return{q:`Beräkna:${oppstTabell(aN,bN,2,2)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,2,2,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[oppstTabell(aN,bN,2,2,sumN),...addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
