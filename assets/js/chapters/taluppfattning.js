@@ -487,7 +487,7 @@ function fmtDec(n){
 }
 
 // decA/decB: antal decimaler (1 eller 2). sumN=null → frågeläge, annars lösningsläge.
-function oppstTabell(aN,bN,decA,decB,sumN=null,op='+'){
+function oppstTabell(aN,bN,decA,decB,sumN=null,op='+',cells=false){
   const maxDec=Math.max(decA,decB);
   const maxN=Math.max(aN,bN,sumN??0);
   const showH=maxN>=10000;
@@ -521,13 +521,19 @@ function oppstTabell(aN,bN,decA,decB,sumN=null,op='+'){
     :`<td style="padding:2px 8px;${bs};font-size:16px;text-align:center${extra}">${val}</td>`;
   const emptyCell=c=>c===','?`<td></td>`
     :`<td style="padding:2px 8px;${bs};font-size:16px">&nbsp;</td>`;
+  const intCols=new Set(['h','t','e']);
+  const cellInput=c=>c===','
+    ?`<td></td>`
+    :`<td style="padding:2px 4px;border:1px solid #ccc;background:#fffde7;text-align:center"><input class="cell-ans" data-int="${intCols.has(c)?1:0}" maxlength="1" type="text" inputmode="numeric" style="width:28px;text-align:center;font-size:16px;border:none;background:transparent;outline:none;color:#333"></td>`;
   const sol=sumN!==null;
   const hdr=cols.map(hdrCell).join('');
   const rowA=cols.map(c=>dataCell(showVal(aN,c,decA,sol),c)).join('');
   const rowB=cols.map(c=>dataCell(showVal(bN,c,decB,sol),c,';border-bottom:2px solid #555')).join('');
   const rowS=sol
     ? cols.map(c=>dataCell(showVal(sumN,c,99,true),c,';font-weight:bold')).join('')
-    : cols.map(emptyCell).join('');
+    : cells
+      ? cols.map(cellInput).join('')
+      : cols.map(emptyCell).join('');
   return `<table style="border-collapse:collapse;margin:8px auto">
     <tr><td></td>${hdr}</tr>
     <tr><td style="padding-right:5px">&nbsp;</td>${rowA}</tr>
@@ -597,8 +603,8 @@ function uppstAdd1(){
   const bN=T_B*1000+E_B*100+Ti_B*10;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN,1,1)}`,
-    type:'text',ans:sumS,
+  return{q:`Beräkna:${oppstTabell(aN,bN,1,1,null,'+',true)}`,
+    type:'cells',ans:sumS,show:sumS,
     steps:[...addStepText(aN,bN),oppstTabell(aN,bN,1,1,sumN)],
     final:`Svar: ${sumS}`};
 }
@@ -613,8 +619,8 @@ function uppstAdd2(){
   const bN=T_B*1000+E_B*100+Ti_B*10;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN,2,1)}`,
-    type:'text',ans:sumS,
+  return{q:`Beräkna:${oppstTabell(aN,bN,2,1,null,'+',true)}`,
+    type:'cells',ans:sumS,show:sumS,
     steps:[nollaStegText(aN,bN,2,1),...addStepText(aN,bN),oppstTabell(aN,bN,2,1,sumN)].filter(Boolean),
     final:`Svar: ${sumS}`};
 }
@@ -631,8 +637,8 @@ function uppstAdd3(){
   const bN=H_B*10000+T_B*1000+E_B*100+Ti_B*10+Hu_B;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN,2,2)}`,
-    type:'text',ans:sumS,
+  return{q:`Beräkna:${oppstTabell(aN,bN,2,2,null,'+',true)}`,
+    type:'cells',ans:sumS,show:sumS,
     steps:[...addStepText(aN,bN),oppstTabell(aN,bN,2,2,sumN)],
     final:`Svar: ${sumS}`};
 }
@@ -691,8 +697,8 @@ function uppstSub1(){
     diffN=aN-bN;
   } while(diffN===0);
   const diffS=fmtDec(diffN);
-  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,1,1,null,'-')}`,
-    type:'text',ans:diffS,
+  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,1,1,null,'-',true)}`,
+    type:'cells',ans:diffS,show:diffS,
     steps:[...subStepText(aN,bN),oppstTabell(aN,bN,1,1,diffN,'-')],
     final:`Svar: ${diffS}`};
 }
@@ -710,8 +716,8 @@ function uppstSub2(){
     diffN=aN-bN;
   } while(diffN===0);
   const diffS=fmtDec(diffN);
-  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,2,1,null,'-')}`,
-    type:'text',ans:diffS,
+  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,2,1,null,'-',true)}`,
+    type:'cells',ans:diffS,show:diffS,
     steps:[nollaStegText(aN,bN,2,1),...subStepText(aN,bN),oppstTabell(aN,bN,2,1,diffN,'-')].filter(Boolean),
     final:`Svar: ${diffS}`};
 }
@@ -729,8 +735,8 @@ function uppstSub3(){
     diffN=aN-bN;
   } while(diffN<=0);
   const diffS=fmtDec(diffN);
-  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,2,2,null,'-')}`,
-    type:'text',ans:diffS,
+  return{q:`Ber\xe4kna:${oppstTabell(aN,bN,2,2,null,'-',true)}`,
+    type:'cells',ans:diffS,show:diffS,
     steps:[...subStepText(aN,bN),oppstTabell(aN,bN,2,2,diffN,'-')],
     final:`Svar: ${diffS}`};
 }
@@ -742,7 +748,7 @@ function uppstSub3(){
 
 // aN=multiplikand i hundradels (t.ex. 2340=23,4), decA=antal decimaler,
 // mulN=ensiffrig multiplikator, prodN=produkt i hundradels (null=fråga)
-function mulTabell(aN,decA,mulN,prodN=null){
+function mulTabell(aN,decA,mulN,prodN=null,cells=false){
   const expProd=prodN!==null?prodN:aN*mulN;
   const maxN=Math.max(aN,expProd);
   const showH=maxN>=10000;
@@ -774,6 +780,10 @@ function mulTabell(aN,decA,mulN,prodN=null){
     :`<td style="padding:2px 8px;${bs};font-size:16px;text-align:center${extra}">${val}</td>`;
   const emptyCell=c=>c===','?`<td></td>`
     :`<td style="padding:2px 8px;${bs};font-size:16px">&nbsp;</td>`;
+  const intCols=new Set(['h','t','e']);
+  const cellInput=c=>c===','
+    ?`<td></td>`
+    :`<td style="padding:2px 4px;border:1px solid #ccc;background:#fffde7;text-align:center"><input class="cell-ans" data-int="${intCols.has(c)?1:0}" maxlength="1" type="text" inputmode="numeric" style="width:28px;text-align:center;font-size:16px;border:none;background:transparent;outline:none;color:#333"></td>`;
   const sol=prodN!==null;
   const hdr=cols.map(hdrCell).join('');
   const rowA=cols.map(c=>dataCell(showVal(aN,c),c)).join('');
@@ -786,7 +796,9 @@ function mulTabell(aN,decA,mulN,prodN=null){
   }).join('');
   const rowP=sol
     ? cols.map(c=>dataCell(showVal(expProd,c),c,';font-weight:bold')).join('')
-    : cols.map(emptyCell).join('');
+    : cells
+      ? cols.map(cellInput).join('')
+      : cols.map(emptyCell).join('');
   return `<table style="border-collapse:collapse;margin:8px auto">
     <tr><td></td>${hdr}</tr>
     <tr><td style="padding-right:5px">&nbsp;</td>${rowA}</tr>
@@ -835,8 +847,8 @@ function uppstMul1(){
   aN=T*1000+E*100+Ti*10;
   const prodN=aN*m;
   const prodS=fmtDec(prodN);
-  return{q:`Ber\xe4kna:${mulTabell(aN,1,m)}`,
-    type:'text',ans:prodS,
+  return{q:`Ber\xe4kna:${mulTabell(aN,1,m,null,true)}`,
+    type:'cells',ans:prodS,show:prodS,
     steps:[...mulStepText(aN,1,m),mulTabell(aN,1,m,prodN)],
     final:`Svar: ${prodS}`};
 }
@@ -852,8 +864,8 @@ function uppstMul2(){
   } while(!hasCarry);
   const prodN=aN*m;
   const prodS=fmtDec(prodN);
-  return{q:`Ber\xe4kna:${mulTabell(aN,1,m)}`,
-    type:'text',ans:prodS,
+  return{q:`Ber\xe4kna:${mulTabell(aN,1,m,null,true)}`,
+    type:'cells',ans:prodS,show:prodS,
     steps:[...mulStepText(aN,1,m),mulTabell(aN,1,m,prodN)],
     final:`Svar: ${prodS}`};
 }
@@ -868,8 +880,8 @@ function uppstMul3(){
     prodN=aN*m;
   } while(prodN>99999);
   const prodS=fmtDec(prodN);
-  return{q:`Ber\xe4kna:${mulTabell(aN,2,m)}`,
-    type:'text',ans:prodS,
+  return{q:`Ber\xe4kna:${mulTabell(aN,2,m,null,true)}`,
+    type:'cells',ans:prodS,show:prodS,
     steps:[...mulStepText(aN,2,m),mulTabell(aN,2,m,prodN)],
     final:`Svar: ${prodS}`};
 }

@@ -88,7 +88,7 @@ function parseNum(s){s=stripUnits(s).replace(/^[a-z]\s*=\s*/i,'').replace(/[−�
 function check(task,input){
   const s=input.trim();if(!s)return{ok:null,msg:'Skriv ett svar först.'};
   if(task.type==='num'){const v=parseNum(s);if(v===null)return{ok:null,msg:'Skriv bara ett tal som svar.'};return{ok:Math.abs(v-task.ans)<1e-9};}
-  if(task.type==='text'){return{ok:task.ans.includes(s.toLowerCase().replace(/[.\s!]/g,''))};}
+  if(task.type==='text'||task.type==='cells'){return{ok:task.ans.includes(s.toLowerCase().replace(/[.\s!]/g,''))};}
   if(task.type==='point'){const m=s.replace(/[−–]/g,'-').match(/-?\d+/g);
     if(!m||m.length!==2)return{ok:null,msg:'Skriv koordinaterna som (x, y), t.ex. (3, 5).'};
     return{ok:+m[0]===task.ans[0]&&+m[1]===task.ans[1]};}
@@ -278,22 +278,47 @@ function newTask(){const T=TOPIC[S.topic],lvl=T.levels?S.lvl:1,G=gensFor(T,lvl);
   document.getElementById('qnum').textContent='Uppgift '+S.count;
   document.getElementById('q').innerHTML=S.task.q;
   const a=document.getElementById('ans');a.value='';a.className='ans';a.disabled=false;a.readOnly=false;
-  a.placeholder=S.task.type==='point'?'(x, y)':'Ditt svar';
+  const isCells=S.task.type==='cells';
+  a.style.display=isCells?'none':'';
+  if(!isCells)a.placeholder=S.task.type==='point'?'(x, y)':'Ditt svar';
   document.getElementById('hint').textContent=HINT[S.task.type]||'';
   const fb=document.getElementById('fb');fb.className='feedback';fb.textContent='';
   document.getElementById('checkBtn').disabled=false;
   const ep=document.getElementById('explainPanel');if(ep)ep.hidden=true;
-  updateStats();a.focus({preventScroll:true});}
-function doCheck(){if(S.solved)return;const a=document.getElementById('ans'),fb=document.getElementById('fb');const r=check(S.task,a.value);
+  updateStats();if(isCells)setupCells('#q');else a.focus({preventScroll:true});}
+function doCheck(){if(S.solved)return;const a=document.getElementById('ans'),fb=document.getElementById('fb');
+  const isCells=S.task.type==='cells';let inputVal;
+  if(isCells){
+    const cells=[...document.querySelectorAll('#q .cell-ans')];
+    if(cells.some(c=>!c.value.trim())){fb.className='feedback info';fb.textContent='Fyll i alla rutor.';return;}
+    const intStr=cells.filter(c=>c.dataset.int==='1').map(c=>c.value).join('').replace(/^0+/,'')||'0';
+    const decStr=cells.filter(c=>c.dataset.int==='0').map(c=>c.value).join('').replace(/0+$/,'');
+    inputVal=decStr?intStr+','+decStr:intStr;
+  }else{inputVal=a.value;}
+  const r=check(S.task,inputVal);
   if(r.ok===null){fb.className='feedback info';fb.textContent=r.msg;return;}
   if(!S.attempted){S.attempted=true;S.tried++;}
-  if(r.ok){S.solved=true;a.className='ans ok';a.readOnly=true;
+  if(r.ok){S.solved=true;if(isCells){[...document.querySelectorAll('#q .cell-ans')].forEach(c=>{c.disabled=true;c.style.background='#d4f7d4';});}else{a.className='ans ok';a.readOnly=true;}
     if(!S.usedHelp&&S.streak>=0){S.streak++;}S.right++;if(!S.usedHelp)logPractice(S.topic,S.lvl);
     fb.className='feedback ok';fb.innerHTML=pick(['Rätt!','Snyggt!','Helt rätt!','Bra jobbat!'])+(S.usedHelp?' Nu kan du prova en ny uppgift på egen hand.':' Tryck Enter för nästa uppgift.');
     document.getElementById('checkBtn').disabled=true;
     const T=TOPIC[S.topic];if(T.levels&&S.lvl<nLevels(T)&&!S.usedHelp){S.lvlRight++;updateLevels();if(S.lvlRight>=T.levels.n){const done=S.lvl;S.lvl++;logLevel(S.topic,S.lvl);S.lvlRight=0;S.lastGen=null;fb.innerHTML=pick(['Rätt!','Snyggt!','Helt rätt!','Bra jobbat!'])+' Tryck Enter för nästa uppgift.';updateLevels();}}}
-  else{S.streak=0;a.className='ans bad';fb.className='feedback bad';fb.innerHTML=(r.msg||'Inte riktigt.')+' Försök igen – eller tryck på <b>Visa förklaring</b>.';}
+  else{S.streak=0;if(!isCells)a.className='ans bad';fb.className='feedback bad';fb.innerHTML=(r.msg||'Inte riktigt.')+' Försök igen – eller tryck på <b>Visa förklaring</b>.';}
   updateStats();}
+function setupCells(sel){
+  const cells=[...document.querySelectorAll(sel+' .cell-ans')];
+  cells.forEach((c,i)=>{
+    c.addEventListener('input',()=>{
+      c.value=c.value.replace(/[^0-9]/g,'').slice(-1);
+      if(c.value&&i<cells.length-1)cells[i+1].focus();
+    });
+    c.addEventListener('keydown',e=>{
+      if(e.key==='Backspace'&&!c.value&&i>0){e.preventDefault();cells[i-1].focus();}
+      if(e.key==='Enter'){S.solved?newTask():doCheck();}
+    });
+  });
+  if(cells.length)cells[0].focus({preventScroll:true});
+}
 function showTheory(){const ep=document.getElementById('explainPanel');if(ep)ep.hidden=false;document.getElementById('explain').innerHTML=TOPIC[S.topic].theory;}
 function showSteps(){S.usedHelp=true;if(S.shown===0)S.shown=1;const ep=document.getElementById('explainPanel');if(!ep)return;ep.hidden=false;renderSteps();ep.scrollIntoView({behavior:'smooth',block:'start'});}
 function renderSteps(){const t=S.task,all=[...t.steps,t.final],n=Math.min(S.shown,all.length);
@@ -326,17 +351,29 @@ function openQuiz(ids,title,kicker){Object.assign(Q,{tasks:makeTasks(ids,20),i:0
 function closeQuiz(){if(!Q.done&&Q.i>0&&!confirm('Vill du avbryta? Dina svar sparas inte.'))return;ov.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('quizClose').onclick=closeQuiz;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeQuiz();});
-function renderQ(){const t=Q.tasks[Q.i],last=Q.i===Q.tasks.length-1;bar.style.width=(Q.i/Q.tasks.length*100)+'%';Q.warned=false;
+function renderQ(){const t=Q.tasks[Q.i],last=Q.i===Q.tasks.length-1;const isCells=t.type==='cells';bar.style.width=(Q.i/Q.tasks.length*100)+'%';Q.warned=false;
   qb.innerHTML=`<div class="qcount">Uppgift ${Q.i+1} av ${Q.tasks.length}${Q.ids.length>1?' · '+TOPIC[t.topic].name:''}</div>
    <div class="question">${t.q}</div>
-   <div class="answer-row"><input class="ans" id="qa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t.type==='point'?'(x, y)':'Ditt svar'}"><button class="btn primary" id="qNext">${last?'Lämna in ✓':'Nästa →'}</button></div>
+   <div class="answer-row">${!isCells?`<input class="ans" id="qa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t.type==='point'?'(x, y)':'Ditt svar'}">`:''}` +
+   `<button class="btn primary" id="qNext">${last?'Lämna in ✓':'Nästa →'}</button></div>
    <div class="fmt-hint">${HINT[t.type]||''}</div><div class="warn" id="qWarn"></div>`;
-  const inp=document.getElementById('qa');inp.focus();
-  const go=()=>{const v=inp.value.trim();
-    if(!v&&!Q.warned){Q.warned=true;document.getElementById('qWarn').textContent='Du har inte skrivit något svar. Tryck igen för att hoppa över.';return;}
-    if(v){const r=check(t,v);if(r.ok===null&&!Q.warned){Q.warned=true;document.getElementById('qWarn').textContent=r.msg+' (Tryck igen för att gå vidare ändå.)';return;}}
+  if(!isCells){const inp=document.getElementById('qa');inp.focus();}else setupCells('#quizBody');
+  const go=()=>{
+    let v;
+    if(isCells){
+      const cells=[...document.querySelectorAll('#quizBody .cell-ans')];
+      if(cells.some(c=>!c.value.trim())){if(!Q.warned){Q.warned=true;document.getElementById('qWarn').textContent='Fyll i alla rutor. Tryck igen för att hoppa över.';}else{Q.answers[Q.i]='';Q.i++;Q.i<Q.tasks.length?renderQ():renderResult();}return;}
+      const intStr=cells.filter(c=>c.dataset.int==='1').map(c=>c.value).join('').replace(/^0+/,'')||'0';
+      const decStr=cells.filter(c=>c.dataset.int==='0').map(c=>c.value).join('').replace(/0+$/,'');
+      v=decStr?intStr+','+decStr:intStr;
+    }else{
+      v=document.getElementById('qa').value.trim();
+      if(!v&&!Q.warned){Q.warned=true;document.getElementById('qWarn').textContent='Du har inte skrivit något svar. Tryck igen för att hoppa över.';return;}
+      if(v){const r=check(t,v);if(r.ok===null&&!Q.warned){Q.warned=true;document.getElementById('qWarn').textContent=r.msg+' (Tryck igen för att gå vidare ändå.)';return;}}
+    }
     Q.answers[Q.i]=v;Q.i++;Q.i<Q.tasks.length?renderQ():renderResult();};
-  document.getElementById('qNext').onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
+  document.getElementById('qNext').onclick=go;
+  if(!isCells&&document.getElementById('qa'))document.getElementById('qa').addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
 function renderResult(){Q.done=true;bar.style.width='100%';
   const res=Q.tasks.map((t,i)=>check(t,Q.answers[i]||'').ok===true);const score=res.filter(Boolean).length,pct=Math.round(score/Q.tasks.length*100);
   {const per={};Q.tasks.forEach((t,i)=>{per[t.topic]=per[t.topic]||[0,0];per[t.topic][1]++;if(res[i])per[t.topic][0]++;});logTest(Q.kicker==='Provläge'?'prov':'forhor',Q.ids,score,Q.tasks.length,per);}
@@ -345,7 +382,7 @@ function renderResult(){Q.done=true;bar.style.width='100%';
   qb.innerHTML=`<div class="result-top"><div class="score">${score}<small> / ${Q.tasks.length}</small></div><div class="pass-badge ${passed(score,Q.tasks.length)?'ok':'no'}">${passed(score,Q.tasks.length)?'Godkänt':'Inte godkänt än – gränsen är '+Math.ceil(PASS*Q.tasks.length)+' rätt'}</div><p style="font-size:1.1rem;margin:10px 0 0">${msg}</p></div>
    ${Q.ids.length>1?`<table class="review"><tr><th>Område</th><th>Rätt</th></tr>${Object.entries(per).map(([id,[a,b]])=>`<tr><td>${TOPIC[id].name}</td><td><b>${a}</b> av ${b}</td></tr>`).join('')}</table><br>`:''}
    <table class="review"><tr><th></th><th>Uppgift</th><th>Ditt svar</th><th>Rätt svar</th></tr>
-   ${Q.tasks.map((t,i)=>`<tr class="${res[i]?'r-ok':'r-bad'}"><td>${res[i]?'✓':'✗'}</td><td class="qt">${t.q}</td><td>${Q.answers[i]?Q.answers[i].replace(/</g,'&lt;'):'<i style="color:#999">inget svar</i>'}</td><td>${t.show||M(fmt(t.ans))}</td></tr>`).join('')}</table>
+   ${Q.tasks.map((t,i)=>`<tr class="${res[i]?'r-ok':'r-bad'}"><td>${res[i]?'✓':'✗'}</td><td class="qt">${t.type==='cells'?t.q.replace(/<input[^>]*>/g,'<span style="display:inline-block;min-width:1.2em;border-bottom:1.5px solid #888">&nbsp;</span>'):t.q}</td><td>${Q.answers[i]?Q.answers[i].replace(/</g,'&lt;'):'<i style="color:#999">inget svar</i>'}</td><td>${t.show||M(fmt(t.ans))}</td></tr>`).join('')}</table>
    <div class="p-actions center" style="justify-content:center"><button class="btn primary" id="again">Gör ett nytt ${Q.kicker==='Provläge'?'prov':'förhör'}</button><button class="btn" id="closeR">Stäng</button></div>`;
   document.getElementById('again').onclick=()=>openQuiz(Q.ids,Q.title,Q.kicker);document.getElementById('closeR').onclick=closeQuiz;qb.parentElement.scrollTop=0;}
 
