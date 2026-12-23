@@ -599,7 +599,7 @@ function uppstAdd1(){
   const sumS=fmtDec(sumN);
   return{q:`Beräkna:${oppstTabell(aN,bN,1,1)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,1,1,sumN),...addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[...addStepText(aN,bN),oppstTabell(aN,bN,1,1,sumN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
@@ -615,7 +615,7 @@ function uppstAdd2(){
   const sumS=fmtDec(sumN);
   return{q:`Beräkna:${oppstTabell(aN,bN,2,1)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,2,1,sumN),nollaStegText(aN,bN,2,1),...addStepText(aN,bN),`Svar: <b>${sumS}</b>`].filter(Boolean),
+    steps:[nollaStegText(aN,bN,2,1),...addStepText(aN,bN),oppstTabell(aN,bN,2,1,sumN),`Svar: <b>${sumS}</b>`].filter(Boolean),
     final:`Svar: ${sumS}`};
 }
 
@@ -633,7 +633,7 @@ function uppstAdd3(){
   const sumS=fmtDec(sumN);
   return{q:`Beräkna:${oppstTabell(aN,bN,2,2)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,2,2,sumN),...addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[...addStepText(aN,bN),oppstTabell(aN,bN,2,2,sumN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
