@@ -474,6 +474,147 @@ function negativaProblem(){
   return pick(tasks)();
 }
 
+/* =====================================================================
+   Hjälpfunktioner för uppställning (addition & subtraktion)
+   ===================================================================== */
+
+function fmtDec(n){
+  // n: heltal i hundradels (faktiskt värde = n/100)
+  const int=Math.floor(n/100),dec=n%100;
+  if(dec===0) return `${int}`;
+  if(dec%10===0) return `${int},${Math.floor(dec/10)}`;
+  return `${int},${dec<10?'0':''}${dec}`;
+}
+
+function oppstTabell(aN,bN,sumN,op='+'){
+  const maxN=Math.max(aN,bN,sumN);
+  const showH=maxN>=10000;
+  const showT=maxN>=1000;
+  const showHu=!!(aN%10||bN%10||sumN%10);
+  const cols=[];
+  if(showH) cols.push('h');
+  if(showT) cols.push('t');
+  cols.push('e'); cols.push(','); cols.push('ti');
+  if(showHu) cols.push('hu');
+  const dig=(n,c)=>{switch(c){
+    case 'h': return Math.floor(n/10000);
+    case 't': return Math.floor(n/1000)%10;
+    case 'e': return Math.floor(n/100)%10;
+    case 'ti':return Math.floor(n/10)%10;
+    case 'hu':return n%10;
+  }};
+  const show=(n,c)=>{
+    if(c===',') return ',';
+    const d=dig(n,c);
+    if(c==='h'&&n<10000) return ' ';
+    if(c==='t'&&n<1000)  return ' ';
+    return `${d}`;
+  };
+  const lbl={h:'Hundratal',t:'Tiotal',e:'Ental',',':'',ti:'Tiondel',hu:'Hundradel'};
+  const bs='border:1px solid #ccc';
+  const hdrCell=c=>c===','
+    ?`<td></td>`
+    :`<td style="padding:1px 5px;${bs};background:#e8f0e8;font-size:9px;text-align:center;white-space:nowrap">${lbl[c]}</td>`;
+  const dataCell=(n,c,extra='')=>c===','
+    ?`<td style="padding:1px 3px;font-size:16px;font-weight:bold">,</td>`
+    :`<td style="padding:2px 8px;${bs};font-size:16px;text-align:center${extra}">${show(n,c)}</td>`;
+  const hdr=cols.map(hdrCell).join('');
+  const rowA=cols.map(c=>dataCell(aN,c)).join('');
+  const rowB=cols.map(c=>dataCell(bN,c,';border-bottom:2px solid #555')).join('');
+  const rowS=cols.map(c=>dataCell(sumN,c,';font-weight:bold')).join('');
+  return `<table style="border-collapse:collapse;margin:8px auto">
+    <tr><td></td>${hdr}</tr>
+    <tr><td style="padding-right:5px">&nbsp;</td>${rowA}</tr>
+    <tr><td style="font-size:16px;padding-right:5px;text-align:right;vertical-align:bottom">${op}</td>${rowB}</tr>
+    <tr><td></td>${rowS}</tr>
+  </table>`;
+}
+
+function addStepText(aN,bN){
+  const sumN=aN+bN;
+  const maxN=Math.max(aN,bN,sumN);
+  const showHu=!!(aN%10||bN%10);
+  const positions=[
+    {name:'Hundradel', valA:aN%10,                  valB:bN%10},
+    {name:'Tiondel',   valA:Math.floor(aN/10)%10,   valB:Math.floor(bN/10)%10},
+    {name:'Ental',     valA:Math.floor(aN/100)%10,  valB:Math.floor(bN/100)%10},
+    {name:'Tiotal',    valA:Math.floor(aN/1000)%10, valB:Math.floor(bN/1000)%10},
+    {name:'Hundratal', valA:Math.floor(aN/10000),   valB:Math.floor(bN/10000)},
+  ];
+  let carry=0;
+  const lines=[];
+  for(let i=0;i<5;i++){
+    const p=positions[i];
+    if(i===0&&!showHu) continue;
+    if(i===3&&maxN<1000&&carry===0) break;
+    if(i===4&&maxN<10000&&carry===0) break;
+    if(p.valA===0&&p.valB===0&&carry===0) continue;
+    const raw=p.valA+p.valB+carry;
+    const newCarry=Math.floor(raw/10);
+    let line=`${p.name}: `;
+    line+=carry?`${p.valA}+${p.valB}+1=${raw}`:`${p.valA}+${p.valB}=${raw}`;
+    if(newCarry) line+=` → skriv <b>${raw%10}</b>, minns 1`;
+    carry=newCarry;
+    lines.push(line);
+  }
+  if(carry) lines.push(`Minns 1 → skriv <b>1</b>`);
+  return lines.join('<br>');
+}
+
+/* =====================================================================
+   Addition med uppställning
+   ===================================================================== */
+
+/* Nivå 1 – En decimal, inga minnesiffror */
+function uppstAdd1(){
+  const Ti_A=R(1,4),Ti_B=R(1,9-Ti_A);
+  const E_A=R(1,4),E_B=R(1,9-E_A);
+  const T_A=R(1,5),T_B=R(0,9-T_A);
+  const aN=T_A*1000+E_A*100+Ti_A*10;
+  const bN=T_B*1000+E_B*100+Ti_B*10;
+  const sumN=aN+bN;
+  const aS=fmtDec(aN),bS=fmtDec(bN),sumS=fmtDec(sumN);
+  return{q:`Beräkna med uppställning: <b>${aS} + ${bS}</b>`,
+    type:'text',ans:sumS,
+    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    final:`Svar: ${sumS}`};
+}
+
+/* Nivå 2 – Blandade decimaler, med minnesiffror */
+function uppstAdd2(){
+  // A har 2 decimaler, B har 1 decimal → tydlig olikhet
+  const Ti_A=R(1,9),Hu_A=R(1,9);
+  const E_A=R(2,9),T_A=R(1,8);
+  const Ti_B=R(1,9);
+  const E_B=R(1,9),T_B=R(0,pick([4,6,8]));
+  const aN=T_A*1000+E_A*100+Ti_A*10+Hu_A;
+  const bN=T_B*1000+E_B*100+Ti_B*10;
+  const sumN=aN+bN;
+  const aS=fmtDec(aN),bS=fmtDec(bN),sumS=fmtDec(sumN);
+  return{q:`Beräkna med uppställning: <b>${aS} + ${bS}</b>`,
+    type:'text',ans:sumS,
+    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    final:`Svar: ${sumS}`};
+}
+
+/* Nivå 3 – Större tal, två decimaler */
+function uppstAdd3(){
+  const Ti_A=R(1,9),Hu_A=R(1,9);
+  const E_A=R(1,9),T_A=R(2,9);
+  const H_A=pick([0,0,0,R(1,4)]);
+  const Ti_B=R(1,9),Hu_B=R(1,9);
+  const E_B=R(1,9),T_B=R(2,9);
+  const H_B=pick([0,0,0,R(1,4)]);
+  const aN=H_A*10000+T_A*1000+E_A*100+Ti_A*10+Hu_A;
+  const bN=H_B*10000+T_B*1000+E_B*100+Ti_B*10+Hu_B;
+  const sumN=aN+bN;
+  const aS=fmtDec(aN),bS=fmtDec(bN),sumS=fmtDec(sumN);
+  return{q:`Beräkna med uppställning: <b>${aS} + ${bS}</b>`,
+    type:'text',ans:sumS,
+    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    final:`Svar: ${sumS}`};
+}
+
 const TOPICS=[
 
  {id:'grundtal',
@@ -581,9 +722,20 @@ ${tallinjeNegSVG(-10,10,[0])}
     <line x1="25" y1="5"  x2="25" y2="9"  stroke="currentColor" stroke-width="2"/>
   </svg>`,
   name:'Uppställning: Addition',icon:'+',c:'#45765c',cl:'#dfe8d6',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['En decimal','Två decimaler','Blandade']},
-  theory:`<h3>Uppställning: Addition</h3><p>Teori tillkommer.</p>`},
+  lv:[[uppstAdd1],[uppstAdd2],[uppstAdd3]],
+  levels:{n:5,names:['En decimal','Blandat','Större tal']},
+  theory:`<h3>Addition med uppställning</h3>
+<p>Skriv talen under varandra med <b>kommat i linje</b>. Räkna sedan kolumn för kolumn, börja från höger.</p>
+${oppstTabell(1537,760,2297)}
+<h3>Minnesiffra</h3>
+<p>Om summan i en kolumn blir ≥ 10: skriv entalssiffran och minns 1 till nästa kolumn.</p>
+<ul>
+  <li>Hundradel: 7+0 = 7</li>
+  <li>Tiondel: 3+6 = 9</li>
+  <li>Ental: 5+7 = 12 → skriv <b>2</b>, minns 1</li>
+  <li>Tiotal: 1+0+1 = 2</li>
+</ul>
+<p>Svar: <b>22,97</b></p>`},
 
  {id:'uppst-sub',
   art:`<svg viewBox="0 0 28 22" aria-hidden="true">
