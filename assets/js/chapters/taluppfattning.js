@@ -573,16 +573,15 @@ function uppstAdd1(){
   const aN=T_A*1000+E_A*100+Ti_A*10;
   const bN=T_B*1000+E_B*100+Ti_B*10;
   const sumN=aN+bN;
-  const aS=fmtDec(aN),bS=fmtDec(bN),sumS=fmtDec(sumN);
-  return{q:`Beräkna med uppställning: <b>${aS} + ${bS}</b>`,
+  const sumS=fmtDec(sumN);
+  return{q:`Beräkna:${oppstTabell(aN,bN,sumN)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
 /* Nivå 2 – Blandade decimaler, med minnesiffror */
 function uppstAdd2(){
-  // A har 2 decimaler, B har 1 decimal → tydlig olikhet
   const Ti_A=R(1,9),Hu_A=R(1,9);
   const E_A=R(2,9),T_A=R(1,8);
   const Ti_B=R(1,9);
@@ -590,10 +589,10 @@ function uppstAdd2(){
   const aN=T_A*1000+E_A*100+Ti_A*10+Hu_A;
   const bN=T_B*1000+E_B*100+Ti_B*10;
   const sumN=aN+bN;
-  const aS=fmtDec(aN),bS=fmtDec(bN),sumS=fmtDec(sumN);
-  return{q:`Beräkna med uppställning: <b>${aS} + ${bS}</b>`,
+  const sumS=fmtDec(sumN);
+  return{q:`Beräkna:${oppstTabell(aN,bN,sumN)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
@@ -608,10 +607,10 @@ function uppstAdd3(){
   const aN=H_A*10000+T_A*1000+E_A*100+Ti_A*10+Hu_A;
   const bN=H_B*10000+T_B*1000+E_B*100+Ti_B*10+Hu_B;
   const sumN=aN+bN;
-  const aS=fmtDec(aN),bS=fmtDec(bN),sumS=fmtDec(sumN);
-  return{q:`Beräkna med uppställning: <b>${aS} + ${bS}</b>`,
+  const sumS=fmtDec(sumN);
+  return{q:`Beräkna:${oppstTabell(aN,bN,sumN)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
