@@ -274,6 +274,7 @@ function startPractice(){const T=TOPIC[S.topic];
 function updateLevels(){}
 function updateStats(){document.getElementById('stats').innerHTML=`Rätt i rad: <b>${S.streak}</b> &nbsp;·&nbsp; Rätt: <b>${S.right}</b> av ${S.tried}`;}
 function newTask(){const T=TOPIC[S.topic],lvl=T.levels?S.lvl:1,G=gensFor(T,lvl);let g;do{g=pick(G);}while(G.length>1&&g===S.lastGen);S.lastGen=g;
+  if(S._cellsEnter){document.removeEventListener('keydown',S._cellsEnter);S._cellsEnter=null;}
   S.task=g(lvl);updateLevels();S.count++;S.attempted=false;S.usedHelp=false;S.solved=false;S.shown=0;
   document.getElementById('qnum').textContent='Uppgift '+S.count;
   document.getElementById('q').innerHTML=S.task.q;
@@ -310,14 +311,20 @@ function setupCells(sel){
   cells.forEach((c,i)=>{
     c.addEventListener('input',()=>{
       c.value=c.value.replace(/[^0-9]/g,'').slice(-1);
-      if(c.value&&i<cells.length-1)cells[i+1].focus();
+      if(c.value&&i>0)cells[i-1].focus();
     });
     c.addEventListener('keydown',e=>{
-      if(e.key==='Backspace'&&!c.value&&i>0){e.preventDefault();cells[i-1].focus();}
-      if(e.key==='Enter'){S.solved?newTask():doCheck();}
+      if(e.key==='Backspace'&&!c.value&&i<cells.length-1){e.preventDefault();cells[i+1].focus();}
+      if(e.key==='ArrowLeft'&&i>0){e.preventDefault();cells[i-1].focus();}
+      if(e.key==='ArrowRight'&&i<cells.length-1){e.preventDefault();cells[i+1].focus();}
     });
   });
-  if(cells.length)cells[0].focus({preventScroll:true});
+  if(cells.length)cells[cells.length-1].focus({preventScroll:true});
+  if(sel==='#q'){
+    if(S._cellsEnter)document.removeEventListener('keydown',S._cellsEnter);
+    S._cellsEnter=e=>{if(e.key==='Enter'){S.solved?newTask():doCheck();}};
+    document.addEventListener('keydown',S._cellsEnter);
+  }
 }
 function showTheory(){const ep=document.getElementById('explainPanel');if(ep)ep.hidden=false;document.getElementById('explain').innerHTML=TOPIC[S.topic].theory;}
 function showSteps(){S.usedHelp=true;if(S.shown===0)S.shown=1;const ep=document.getElementById('explainPanel');if(!ep)return;ep.hidden=false;renderSteps();ep.scrollIntoView({behavior:'smooth',block:'start'});}
