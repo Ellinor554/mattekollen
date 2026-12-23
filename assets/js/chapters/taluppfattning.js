@@ -486,16 +486,17 @@ function fmtDec(n){
   return `${int},${dec<10?'0':''}${dec}`;
 }
 
-function oppstTabell(aN,bN,sumN=null,op='+'){
+// decA/decB: antal decimaler (1 eller 2). sumN=null → frågeläge, annars lösningsläge.
+function oppstTabell(aN,bN,decA,decB,sumN=null,op='+'){
+  const maxDec=Math.max(decA,decB);
   const maxN=Math.max(aN,bN,sumN??0);
   const showH=maxN>=10000;
   const showT=maxN>=1000;
-  const showHu=!!(aN%10||bN%10||sumN%10);
   const cols=[];
   if(showH) cols.push('h');
   if(showT) cols.push('t');
   cols.push('e'); cols.push(','); cols.push('ti');
-  if(showHu) cols.push('hu');
+  if(maxDec>=2) cols.push('hu');
   const dig=(n,c)=>{switch(c){
     case 'h': return Math.floor(n/10000);
     case 't': return Math.floor(n/1000)%10;
@@ -503,33 +504,51 @@ function oppstTabell(aN,bN,sumN=null,op='+'){
     case 'ti':return Math.floor(n/10)%10;
     case 'hu':return n%10;
   }};
-  const show=(n,c)=>{
+  // sol=true → visa nollor; sol=false → blank för saknade decimalpositioner
+  const showVal=(n,c,dec,sol)=>{
     if(c===',') return ',';
-    const d=dig(n,c);
     if(c==='h'&&n<10000) return ' ';
     if(c==='t'&&n<1000)  return ' ';
-    return `${d}`;
+    if(!sol&&c==='hu'&&dec<2) return ' '; // blank saknad hundradel i frågeläge
+    return `${dig(n,c)}`;
   };
-  const lbl={h:'Hundratal',t:'Tiotal',e:'Ental',',':'',ti:'Tiondel',hu:'Hundradel'};
+  const lbl={h:'Hundratal',t:'Tiotal',e:'Ental',ti:'Tiondel',hu:'Hundradel'};
   const bs='border:1px solid #ccc';
-  const hdrCell=c=>c===','
-    ?`<td></td>`
+  const hdrCell=c=>c===','?`<td></td>`
     :`<td style="padding:1px 5px;${bs};background:#e8f0e8;font-size:9px;text-align:center;white-space:nowrap">${lbl[c]}</td>`;
-  const dataCell=(n,c,extra='')=>c===','
+  const dataCell=(val,c,extra='')=>c===','
     ?`<td style="padding:1px 3px;font-size:16px;font-weight:bold">,</td>`
-    :`<td style="padding:2px 8px;${bs};font-size:16px;text-align:center${extra}">${show(n,c)}</td>`;
+    :`<td style="padding:2px 8px;${bs};font-size:16px;text-align:center${extra}">${val}</td>`;
+  const emptyCell=c=>c===','?`<td></td>`
+    :`<td style="padding:2px 8px;${bs};font-size:16px">&nbsp;</td>`;
+  const sol=sumN!==null;
   const hdr=cols.map(hdrCell).join('');
-  const rowA=cols.map(c=>dataCell(aN,c)).join('');
-  const rowB=cols.map(c=>dataCell(bN,c,';border-bottom:2px solid #555')).join('');
-  const rowS=sumN!==null
-    ? cols.map(c=>dataCell(sumN,c,';font-weight:bold')).join('')
-    : cols.map(c=>c===','?`<td></td>`:`<td style="padding:2px 8px;border:1px solid #ccc;font-size:16px">&nbsp;</td>`).join('');
+  const rowA=cols.map(c=>dataCell(showVal(aN,c,decA,sol),c)).join('');
+  const rowB=cols.map(c=>dataCell(showVal(bN,c,decB,sol),c,';border-bottom:2px solid #555')).join('');
+  const rowS=sol
+    ? cols.map(c=>dataCell(showVal(sumN,c,99,true),c,';font-weight:bold')).join('')
+    : cols.map(emptyCell).join('');
   return `<table style="border-collapse:collapse;margin:8px auto">
     <tr><td></td>${hdr}</tr>
     <tr><td style="padding-right:5px">&nbsp;</td>${rowA}</tr>
     <tr><td style="font-size:16px;padding-right:5px;text-align:right;vertical-align:bottom">${op}</td>${rowB}</tr>
     <tr><td></td>${rowS}</tr>
   </table>`;
+}
+
+// Formaterar med exakt dec decimaler (behåller avslutande nollor)
+function fmtDecFixed(n,dec){
+  const int=Math.floor(n/100),ti=Math.floor(n/10)%10,hu=n%10;
+  if(dec===0) return `${int}`;
+  if(dec===1) return `${int},${ti}`;
+  return `${int},${ti}${hu}`;
+}
+
+// Returnerar förklaringstext när ett tal saknar hundradel, annars null
+function nollaStegText(aN,bN,decA,decB){
+  if(decA===decB) return null;
+  if(decA<decB) return `<b>${fmtDecFixed(aN,decA)}</b> saknar hundradel – fyll i en 0: <b>${fmtDecFixed(aN,decB)}</b>`;
+  return `<b>${fmtDecFixed(bN,decB)}</b> saknar hundradel – fyll i en 0: <b>${fmtDecFixed(bN,decA)}</b>`;
 }
 
 function addStepText(aN,bN){
@@ -576,9 +595,9 @@ function uppstAdd1(){
   const bN=T_B*1000+E_B*100+Ti_B*10;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN)}`,
+  return{q:`Beräkna:${oppstTabell(aN,bN,1,1)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[oppstTabell(aN,bN,1,1,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
@@ -592,9 +611,9 @@ function uppstAdd2(){
   const bN=T_B*1000+E_B*100+Ti_B*10;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN)}`,
+  return{q:`Beräkna:${oppstTabell(aN,bN,2,1)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[oppstTabell(aN,bN,2,1,sumN),nollaStegText(aN,bN,2,1),addStepText(aN,bN),`Svar: <b>${sumS}</b>`].filter(Boolean),
     final:`Svar: ${sumS}`};
 }
 
@@ -610,9 +629,9 @@ function uppstAdd3(){
   const bN=H_B*10000+T_B*1000+E_B*100+Ti_B*10+Hu_B;
   const sumN=aN+bN;
   const sumS=fmtDec(sumN);
-  return{q:`Beräkna:${oppstTabell(aN,bN)}`,
+  return{q:`Beräkna:${oppstTabell(aN,bN,2,2)}`,
     type:'text',ans:sumS,
-    steps:[oppstTabell(aN,bN,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
+    steps:[oppstTabell(aN,bN,2,2,sumN),addStepText(aN,bN),`Svar: <b>${sumS}</b>`],
     final:`Svar: ${sumS}`};
 }
 
@@ -727,7 +746,7 @@ ${tallinjeNegSVG(-10,10,[0])}
   levels:{n:5,names:['En decimal','Blandat','Större tal']},
   theory:`<h3>Addition med uppställning</h3>
 <p>Skriv talen under varandra med <b>kommat i linje</b>. Räkna sedan kolumn för kolumn, börja från höger.</p>
-${oppstTabell(1537,760,2297)}
+${oppstTabell(1537,760,2,1,2297)}
 <h3>Minnesiffra</h3>
 <p>Om summan i en kolumn blir ≥ 10: skriv entalssiffran och minns 1 till nästa kolumn.</p>
 <ul>
