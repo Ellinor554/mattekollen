@@ -1115,6 +1115,96 @@ function divKort3(){
   return pick(tasks)();
 }
 
+function posTabell2(aH,bH){
+  const aS=fmtDec(aH),bS=fmtDec(bH);
+  const pd=s=>{
+    const ci=s.indexOf(',');
+    const int=ci>=0?s.slice(0,ci):s,dec=ci>=0?s.slice(ci+1):'';
+    const d={};
+    for(let i=0;i<int.length;i++) d[int.length-1-i]=int[i];
+    for(let i=0;i<dec.length;i++) d[-(i+1)]=dec[i];
+    return d;
+  };
+  const aD=pd(aS),bD=pd(bS);
+  const allP=new Set([...Object.keys(aD),...Object.keys(bD)].map(Number));
+  const minP=Math.min(...allP,-1),maxP=Math.max(...allP,0);
+  const nm={4:'tiotusentals',3:'tusentals',2:'hundratal',1:'tiotal',0:'ental','-1':'tiondelar','-2':'hundradelar'};
+  const th='style="text-align:center;padding:2px 6px;border:1px solid #aaa;background:#f5f5f5;font-size:0.8em;"';
+  const td='style="text-align:center;padding:2px 6px;border:1px solid #aaa;"';
+  const cm='style="padding:2px 2px;color:#aaa;border:none;"';
+  const pos=[];for(let p=maxP;p>=minP;p--) pos.push(p);
+  const hc=minP<0;
+  const mkRow=(d,bl)=>{
+    let r='<tr>';
+    for(const p of pos){
+      const v=d[p]||'';
+      r+=`<td ${td}>${bl&&v?`<b>${v}</b>`:v}</td>`;
+      if(p===0&&hc) r+=`<td ${cm}>,</td>`;
+    }
+    return r+'</tr>';
+  };
+  let h=`<table style="border-collapse:collapse;margin:6px 0;"><tr>`;
+  for(const p of pos){h+=`<th ${th}>${nm[p]||''}</th>`;if(p===0&&hc)h+=`<th ${cm}></th>`;}
+  h+='</tr>'+mkRow(aD,false)+mkRow(bD,true)+'</table>';
+  return h;
+}
+
+function mul10_1(){
+  const sub=pick([0,1]);let numH;
+  if(sub===0){const int=R(0,9),d1=R(1,9);numH=int*100+d1*10;}
+  else{const int=R(0,9),d1=R(0,9),d2=R(1,9);numH=int*100+d1*10+d2;}
+  const resH=numH*10,numS=fmtDec(numH),resS=fmtDec(resH);
+  return{q:`Beräkna: &nbsp; <b>${numS}</b> × 10`,type:'num',ans:resH/100,
+    steps:[`Varje siffra i ${numS} hoppar ett steg åt vänster (× 10):`,posTabell2(numH,resH)],
+    final:`Svar: ${resS}`};
+}
+function mul10_2(){
+  const sub=pick([0,1]);let numH;
+  if(sub===0){const int=R(0,9),d1=R(1,9);numH=int*100+d1*10;}
+  else{const int=R(0,9),d1=R(0,9),d2=R(1,9);numH=int*100+d1*10+d2;}
+  const resH=numH*100,numS=fmtDec(numH),resS=fmtDec(resH);
+  return{q:`Beräkna: &nbsp; <b>${numS}</b> × 100`,type:'num',ans:resH/100,
+    steps:[`Varje siffra i ${numS} hoppar två steg åt vänster (× 100 = × 10 × 10):`,posTabell2(numH,resH)],
+    final:`Svar: ${resS}`};
+}
+function mul10_3(){
+  const sub=pick([0,1]);let numH;
+  if(sub===0){const int=R(0,9),d1=R(1,9);numH=int*100+d1*10;}
+  else{const int=R(0,9),d1=R(0,9),d2=R(1,9);numH=int*100+d1*10+d2;}
+  const resH=numH*1000,numS=fmtDec(numH),resS=fmtDec(resH);
+  return{q:`Beräkna: &nbsp; <b>${numS}</b> × 1 000`,type:'num',ans:resH/100,
+    steps:[`Varje siffra i ${numS} hoppar tre steg åt vänster (× 1 000 = × 10 × 10 × 10):`,posTabell2(numH,resH)],
+    final:`Svar: ${resS}`};
+}
+
+function div10_1(){
+  const sub=pick([0,1]);let resH;
+  if(sub===0){const int=R(1,9),d1=R(1,9);resH=int*100+d1*10;}
+  else{const int=R(0,9),d1=R(0,9),d2=R(1,9);resH=int*100+d1*10+d2;}
+  const bigH=resH*10,bigS=fmtDec(bigH),resS=fmtDec(resH);
+  return{q:`Beräkna: &nbsp; <b>${bigS}</b> ÷ 10`,type:'num',ans:resH/100,
+    steps:[`Varje siffra i ${bigS} hoppar ett steg åt höger (÷ 10):`,posTabell2(bigH,resH)],
+    final:`Svar: ${resS}`};
+}
+function div10_2(){
+  const sub=pick([0,1]);let resH;
+  if(sub===0){const int=R(1,9),d1=R(0,9),d2=R(1,9);resH=int*100+d1*10+d2;}
+  else{const int=R(1,9),d1=R(1,9);resH=int*100+d1*10;}
+  const bigH=resH*100,bigS=fmtDec(bigH),resS=fmtDec(resH);
+  return{q:`Beräkna: &nbsp; <b>${bigS}</b> ÷ 100`,type:'num',ans:resH/100,
+    steps:[`Varje siffra i ${bigS} hoppar två steg åt höger (÷ 100 = ÷ 10 ÷ 10):`,posTabell2(bigH,resH)],
+    final:`Svar: ${resS}`};
+}
+function div10_3(){
+  const sub=pick([0,1]);let resH;
+  if(sub===0){const int=R(1,9),d1=R(0,9),d2=R(1,9);resH=int*100+d1*10+d2;}
+  else{const int=R(1,9),d1=R(1,9);resH=int*100+d1*10;}
+  const bigH=resH*1000,bigS=fmtDec(bigH),resS=fmtDec(resH);
+  return{q:`Beräkna: &nbsp; <b>${bigS}</b> ÷ 1 000`,type:'num',ans:resH/100,
+    steps:[`Varje siffra i ${bigS} hoppar tre steg åt höger (÷ 1 000 = ÷ 10 ÷ 10 ÷ 10):`,posTabell2(bigH,resH)],
+    final:`Svar: ${resS}`};
+}
+
 const TOPICS=[
 
  {id:'grundtal',
@@ -1331,9 +1421,62 @@ ${mulTabell(2340,1,3,7020)}
     <line x1="13" y1="10" x2="15" y2="8" stroke="currentColor" stroke-width="1.5"/>
   </svg>`,
   name:'Multiplikation med 10, 100 och 1 000',icon:'×10',c:'#8a5c4a',cl:'#ebddd7',
-  lv:[[platshallare],[platshallare],[platshallare]],
+  lv:[[mul10_1],[mul10_2],[mul10_3]],
   levels:{n:5,names:['× 10','× 100','× 1 000']},
-  theory:`<h3>Multiplikation med 10, 100 och 1 000</h3><p>Teori tillkommer.</p>`},
+  theory:`<h3>Multiplicera med 10, 100 och 1 000</h3>
+<p>När du multiplicerar med 10 blir varje siffra <b>10 gånger större</b>. I positionssystemet hoppar varje siffra ett steg åt vänster.</p>
+<table style="border-collapse:collapse;margin:10px 0;font-size:0.9em;"><thead><tr>
+  <th style="text-align:left;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;min-width:7em"></th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">tusentals</th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">hundratal</th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">tiotal</th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">ental</th>
+  <th style="text-align:center;padding:3px 2px;background:#f5f5f5;border:0;color:#ccc;"></th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">tiondelar</th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">hundradelar</th>
+</tr></thead><tbody>
+<tr>
+  <td style="text-align:left;padding:3px 8px;border:1px solid #bbb;color:#666;font-size:0.85em;">2,34</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;">2</td>
+  <td style="text-align:center;padding:3px 2px;border:0;color:#999;">,</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;">3</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;">4</td>
+</tr>
+<tr>
+  <td style="text-align:left;padding:3px 8px;border:1px solid #bbb;color:#666;font-size:0.85em;">× 10 = 23,4</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>2</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>3</b></td>
+  <td style="text-align:center;padding:3px 2px;border:0;color:#999;">,</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>4</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+</tr>
+<tr>
+  <td style="text-align:left;padding:3px 8px;border:1px solid #bbb;color:#666;font-size:0.85em;">× 100 = 234</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>2</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>3</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>4</b></td>
+  <td style="text-align:center;padding:3px 2px;border:0;color:#999;">,</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+</tr>
+<tr>
+  <td style="text-align:left;padding:3px 8px;border:1px solid #bbb;color:#666;font-size:0.85em;">× 1 000 = 2 340</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>2</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>3</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>4</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>0</b></td>
+  <td style="text-align:center;padding:3px 2px;border:0;color:#999;">,</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+</tr>
+</tbody></table>
+<p>× 10 → <b>ett</b> steg åt vänster &nbsp;|&nbsp; × 100 → <b>två</b> steg &nbsp;|&nbsp; × 1 000 → <b>tre</b> steg</p>`},
 
  {id:'div10',
   art:`<svg viewBox="0 0 28 16" aria-hidden="true">
@@ -1344,9 +1487,62 @@ ${mulTabell(2340,1,3,7020)}
     <line x1="14" y1="10" x2="13" y2="8" stroke="currentColor" stroke-width="1.5"/>
   </svg>`,
   name:'Division med 10, 100 och 1 000',icon:'÷10',c:'#5c6b4a',cl:'#dde3d7',
-  lv:[[platshallare],[platshallare],[platshallare]],
+  lv:[[div10_1],[div10_2],[div10_3]],
   levels:{n:5,names:['÷ 10','÷ 100','÷ 1 000']},
-  theory:`<h3>Division med 10, 100 och 1 000</h3><p>Teori tillkommer.</p>`},
+  theory:`<h3>Dividera med 10, 100 och 1 000</h3>
+<p>När du dividerar med 10 blir varje siffra <b>10 gånger mindre</b>. I positionssystemet hoppar varje siffra ett steg åt höger.</p>
+<table style="border-collapse:collapse;margin:10px 0;font-size:0.9em;"><thead><tr>
+  <th style="text-align:left;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;min-width:8em"></th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">tusentals</th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">hundratal</th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">tiotal</th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">ental</th>
+  <th style="text-align:center;padding:3px 2px;background:#f5f5f5;border:0;color:#ccc;"></th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">tiondelar</th>
+  <th style="text-align:center;padding:3px 8px;border:1px solid #bbb;background:#f5f5f5;">hundradelar</th>
+</tr></thead><tbody>
+<tr>
+  <td style="text-align:left;padding:3px 8px;border:1px solid #bbb;color:#666;font-size:0.85em;">2 340</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;">2</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;">3</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;">4</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;">0</td>
+  <td style="text-align:center;padding:3px 2px;border:0;color:#999;">,</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+</tr>
+<tr>
+  <td style="text-align:left;padding:3px 8px;border:1px solid #bbb;color:#666;font-size:0.85em;">÷ 10 = 234</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>2</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>3</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>4</b></td>
+  <td style="text-align:center;padding:3px 2px;border:0;color:#999;">,</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+</tr>
+<tr>
+  <td style="text-align:left;padding:3px 8px;border:1px solid #bbb;color:#666;font-size:0.85em;">÷ 100 = 23,4</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>2</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>3</b></td>
+  <td style="text-align:center;padding:3px 2px;border:0;color:#999;">,</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>4</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+</tr>
+<tr>
+  <td style="text-align:left;padding:3px 8px;border:1px solid #bbb;color:#666;font-size:0.85em;">÷ 1 000 = 2,34</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>2</b></td>
+  <td style="text-align:center;padding:3px 2px;border:0;color:#999;">,</td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>3</b></td>
+  <td style="text-align:center;padding:3px 8px;border:1px solid #bbb;"><b>4</b></td>
+</tr>
+</tbody></table>
+<p>÷ 10 → <b>ett</b> steg åt höger &nbsp;|&nbsp; ÷ 100 → <b>två</b> steg &nbsp;|&nbsp; ÷ 1 000 → <b>tre</b> steg</p>`},
 
  {id:'mul0',
   art:`<svg viewBox="0 0 28 20" aria-hidden="true">
