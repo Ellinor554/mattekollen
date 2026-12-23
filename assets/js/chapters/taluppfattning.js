@@ -485,6 +485,13 @@ function fmtDec(n){
   if(dec%10===0) return `${int},${Math.floor(dec/10)}`;
   return `${int},${dec<10?'0':''}${dec}`;
 }
+function fmtTu(n){
+  // n: heltal i tusendelar (faktiskt värde = n/1000)
+  const int=Math.floor(n/1000),dec=n%1000;
+  if(dec===0) return `${int}`;
+  const s=String(dec).padStart(3,'0').replace(/0+$/,'');
+  return `${int},${s}`;
+}
 
 // decA/decB: antal decimaler (1 eller 2). sumN=null → frågeläge, annars lösningsläge.
 function oppstTabell(aN,bN,decA,decB,sumN=null,op='+',cells=false){
@@ -893,7 +900,7 @@ function uppstMul3(){
 
 /* Nivå 1 – En decimal (tiondels) */
 function divKort1(){
-  const divN=R(2,8);
+  const divN=R(2,9);
   const qTi=R(1,9);                   // kvot i tiondelar
   const dividendH=divN*qTi*10;        // i hundradelar, slutar på 0 → 1 dec
   const quotientH=qTi*10;
@@ -914,8 +921,8 @@ function divKort1(){
 function divKort2(){
   let divN,qHu,dividendH;
   do{
-    divN=R(2,8);
-    qHu=R(1,20);
+    divN=R(2,9);
+    qHu=R(1,30);
     dividendH=divN*qHu;
   }while(dividendH>99||dividendH%10===0);
   // dividendH%10===0 → avslutande nolla → bara 1 dec (undviks)
@@ -931,10 +938,11 @@ function divKort2(){
     final:`Svar: ${quotientS}`};
 }
 
-/* Kortdivisionsalgoritm – returnerar steg-array för (dividendH/100) ÷ divN */
-function kortDivSteg(divN,dividendH){
-  const qH=dividendH/divN;
-  const divStr=fmtDec(dividendH),qStr=fmtDec(qH);
+/* Kortdivisionsalgoritm – returnerar steg-array; fmt=fmtDec (standard) eller fmtTu */
+function kortDivSteg(divN,dividendN,fmt){
+  if(!fmt)fmt=fmtDec;
+  const qN=dividendN/divN;
+  const divStr=fmt(dividendN),qStr=fmt(qN);
   const ci=divStr.indexOf(',');
   const numIntDig=ci>=0?ci:divStr.length;
   const digits=divStr.replace(',','').split('').map(Number);
@@ -1027,11 +1035,40 @@ function divKort5(){
   return pick(tasks)();
 }
 
+/* Nivå 6 – Tre decimaler i svaret (tusendelar) */
+function divKort6(){
+  const tasks=[
+    // 2-decimal dividend → 3-decimal quotient  (t.ex. 2,43 ÷ 5 = 0,486)
+    ()=>{
+      let divN,qTu,dividendTu;
+      do{divN=R(2,9);qTu=R(101,599);}
+      while(qTu%10===0||(qTu*divN)%10!==0||(qTu*divN)%100===0||qTu*divN>9999);
+      dividendTu=qTu*divN;
+      return{q:`Beräkna: &nbsp; ${frac(fmtTu(dividendTu),String(divN))}`,
+        type:'num',ans:qTu/1000,
+        steps:kortDivSteg(divN,dividendTu,fmtTu),
+        final:`Svar: ${fmtTu(qTu)}`};
+    },
+    // 3-decimal dividend → 3-decimal quotient  (t.ex. 1,125 ÷ 9 = 0,125)
+    ()=>{
+      let divN,qTu,dividendTu;
+      do{divN=R(2,9);qTu=R(101,599);}
+      while(qTu%10===0||(qTu*divN)%10===0||qTu*divN>9999);
+      dividendTu=qTu*divN;
+      return{q:`Beräkna: &nbsp; ${frac(fmtTu(dividendTu),String(divN))}`,
+        type:'num',ans:qTu/1000,
+        steps:kortDivSteg(divN,dividendTu,fmtTu),
+        final:`Svar: ${fmtTu(qTu)}`};
+    },
+  ];
+  return pick(tasks)();
+}
+
 /* Nivå 3 – Tillämpningsproblem */
 function divKort3(){
   const tasks=[
     ()=>{
-      const divN=R(2,6),qTi=R(1,9),dividendH=divN*qTi*10;
+      const divN=R(2,8),qTi=R(1,9),dividendH=divN*qTi*10;
       const dividendS=fmtDec(dividendH),quotientS=fmtDec(qTi*10),ans=qTi*10/100;
       const item=pick(['äpplen','jordgubbar','nötter','päron','aprikoser']);
       return{q:`${divN} barn delar lika på <b>${dividendS} kg</b> ${item}. Hur många kg ${item} får varje barn?`,
@@ -1042,7 +1079,7 @@ function divKort3(){
         final:`Svar: ${quotientS} kg`};
     },
     ()=>{
-      const divN=R(2,6),qTi=R(1,9),dividendH=divN*qTi*10;
+      const divN=R(2,8),qTi=R(1,9),dividendH=divN*qTi*10;
       const dividendS=fmtDec(dividendH),quotientS=fmtDec(qTi*10),ans=qTi*10/100;
       const drink=pick(['saft','juice','mjölk','smoothie']);
       return{q:`<b>${dividendS} dl</b> ${drink} hälls lika i <b>${divN} glas</b>. Hur mycket ${drink} får varje glas?`,
@@ -1054,7 +1091,7 @@ function divKort3(){
     },
     ()=>{
       let divN,qHu,dividendH;
-      do{divN=R(2,6);qHu=R(1,9);dividendH=divN*qHu;}while(dividendH%10===0);
+      do{divN=R(2,8);qHu=R(1,9);dividendH=divN*qHu;}while(dividendH%10===0);
       const dividendS=fmtDec(dividendH),quotientS=fmtDec(qHu),ans=qHu/100;
       const item=pick(['smör','honung','salt','socker','mjöl']);
       return{q:`<b>${dividendS} kg</b> ${item} delas lika på <b>${divN} skålar</b>. Hur många kg ${item} är det i varje skål?`,
@@ -1252,8 +1289,8 @@ ${mulTabell(2340,1,3,7020)}
     <line x1="8" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.5"/>
   </svg>`,
   name:'Division: decimaltal',icon:'÷',c:'#4a6b58',cl:'#d7e3dd',
-  lv:[[divKort1],[divKort2],[divKort3],[divKort4],[divKort5]],
-  levels:{n:5,names:['En decimal','Två decimaler','Tillämpning','Flersiffrig','Svårare']},
+  lv:[[divKort1],[divKort2],[divKort3],[divKort4],[divKort5],[divKort6]],
+  levels:{n:5,names:['En decimal','Två decimaler','Tillämpning','Flersiffrig','Svårare','Tre decimaler']},
   theory:`<h3>Division med decimaltal</h3>
 <h4>Enkla fall – tänk i tiondelar</h4>
 <p><b>2,1 ÷ 3:</b> 2,1 = 21 tiondelar &rarr; 21 ÷ 3 = 7 &rarr; 7 tiondelar = <b>0,7</b></p>
@@ -1274,7 +1311,16 @@ ${mulTabell(2340,1,3,7020)}
   <li>Decimal. Minnessiffran 3 framför 4: 34. Hur många gånger får 4 plats i 34? → 8, minnessiffra 2</li>
   <li>Minnessiffran 2 framför 0: 20. Hur många gånger får 4 plats i 20? → 5</li>
 </ul>
-<p>Svar: <b>1,85</b></p>`},
+<p>Svar: <b>1,85</b></p>
+<h4>Tre decimaler i svaret</h4>
+<p><b>2,43 ÷ 5</b> (lägg till ytterligare en nolla och fortsätt dividera)</p>
+<ul>
+  <li>Hur många gånger får 5 plats i 2? → 0, minnessiffra 2</li>
+  <li>Decimal. Minnessiffran 2 framför 4: 24. Hur många gånger får 5 plats i 24? → 4, minnessiffra 4</li>
+  <li>Minnessiffran 4 framför 3: 43. Hur många gånger får 5 plats i 43? → 8, minnessiffra 3</li>
+  <li>Minnessiffran 3 framför 0: 30. Hur många gånger får 5 plats i 30? → 6</li>
+</ul>
+<p>Svar: <b>0,486</b></p>`},
 
  {id:'mul10',
   art:`<svg viewBox="0 0 28 16" aria-hidden="true">
