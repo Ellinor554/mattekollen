@@ -395,6 +395,7 @@ function renderResult(){Q.done=true;bar.style.width='100%';
 
 document.body.classList.toggle('novis',!VIS);
 const first=new URLSearchParams(location.search).get('o');if(first&&TOPIC[first])openTopic(first);else welcome();
+document.body.style.visibility='';
 }
 
 /* =====================================================================
@@ -442,7 +443,8 @@ function renderProgress(grade){setColors({c:'#45765c',cl:'#e6eee6'});const d=loa
   bindGradeTabs('pGrades',g=>renderProgress(g));
   const ni=document.getElementById('pName');ni.addEventListener('input',()=>{const x=loadP();x.name=ni.value.trim();saveP(x);document.getElementById('phName').textContent=x.name?x.name+' · ':'';});
   document.getElementById('pdfBtn').onclick=()=>{const x=loadP();x.name=ni.value.trim();saveP(x);window.print();};
-  document.getElementById('clearBtn').onclick=()=>{if(confirm('Vill du ta bort alla dina sparade framsteg? Det går inte att ångra.')){saveP({v:2,name:loadP().name,days:{}});renderProgress(grade);}};}
+  document.getElementById('clearBtn').onclick=()=>{if(confirm('Vill du ta bort alla dina sparade framsteg? Det går inte att ångra.')){saveP({v:2,name:loadP().name,days:{}});renderProgress(grade);}};
+  document.body.style.visibility='';}
 
 /* =====================================================================
    Startsida: index.html
@@ -457,4 +459,4 @@ function renderHome(grade){const G=gradeOf(grade),chs=SITE.chapters.filter(c=>c.
   <h2 class="grade-h">${esc(G.name)}</h2>
   ${chs.length?`<div class="tiles">${chs.map(chapterTile).join('')}</div>`:`<p class="empty">Kapitlen för ${esc(G.name.toLowerCase())} kommer snart.</p>`}
   </main>${footerHTML()}`;
-  bindGradeTabs('hGrades',g=>renderHome(g));}
+  bindGradeTabs('hGrades',g=>renderHome(g));document.body.style.visibility='';}
