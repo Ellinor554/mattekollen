@@ -1544,29 +1544,6 @@ ${mulTabell(2340,1,3,7020)}
 </tbody></table>
 <p>÷ 10 → <b>ett</b> steg åt höger &nbsp;|&nbsp; ÷ 100 → <b>två</b> steg &nbsp;|&nbsp; ÷ 1 000 → <b>tre</b> steg</p>`},
 
- {id:'mul0',
-  art:`<svg viewBox="0 0 28 20" aria-hidden="true">
-    <line x1="8" y1="4" x2="14" y2="16" stroke="currentColor" stroke-width="2"/>
-    <line x1="14" y1="4" x2="8" y2="16" stroke="currentColor" stroke-width="2"/>
-    <ellipse cx="22" cy="10" rx="4.5" ry="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-  </svg>`,
-  name:'Multiplikation med tal som slutar på noll',icon:'×20',c:'#6b4f41',cl:'#e9dfcc',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['× tiotal','× hundratal','Blandade']},
-  theory:`<h3>Multiplikation med tal som slutar på noll</h3><p>Teori tillkommer.</p>`},
-
- {id:'div0',
-  art:`<svg viewBox="0 0 28 20" aria-hidden="true">
-    <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="2"/>
-    <circle cx="10" cy="4"  r="1.5" fill="currentColor"/>
-    <circle cx="10" cy="16" r="1.5" fill="currentColor"/>
-    <ellipse cx="22" cy="10" rx="4.5" ry="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-  </svg>`,
-  name:'Division med tal som slutar på noll',icon:'÷20',c:'#4a5c6b',cl:'#d7dde3',
-  lv:[[platshallare],[platshallare],[platshallare]],
-  levels:{n:5,names:['÷ tiotal','÷ hundratal','Blandade']},
-  theory:`<h3>Division med tal som slutar på noll</h3><p>Teori tillkommer.</p>`},
-
  {id:'huvud',
   art:`<svg viewBox="0 0 28 20" aria-hidden="true">
     <line x1="2"  y1="10" x2="12" y2="10" stroke="currentColor" stroke-width="2"/>
