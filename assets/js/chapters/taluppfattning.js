@@ -493,6 +493,12 @@ function fmtTu(n){
   return `${int},${s}`;
 }
 
+function fmtTi(t){
+  // t: heltal i tiondelar (faktiskt värde = t/10), t.ex. 14→"1,4", 10→"1", 4→"0,4"
+  const int=Math.floor(t/10),dec=t%10;
+  return dec===0?String(int):`${int},${dec}`;
+}
+
 // decA/decB: antal decimaler (1 eller 2). sumN=null → frågeläge, annars lösningsläge.
 function oppstTabell(aN,bN,decA,decB,sumN=null,op='+',cells=false){
   const maxDec=Math.max(decA,decB);
@@ -1115,6 +1121,97 @@ function divKort3(){
   return pick(tasks)();
 }
 
+function huvud1(){
+  const sub=pick([0,1,2,3]);
+  if(sub===0){
+    // Heltal + 0,X  t.ex. 1 + 0,4
+    const a=R(1,9),x=R(1,9);
+    return{q:`Beräkna: &nbsp; <b>${a} + 0,${x}</b>`,type:'num',ans:a+x/10,
+      steps:[`Ental: ${a}. Tiondelar: ${x}. → ${a} ental och ${x} tiondelar.`],
+      final:`Svar: ${fmtTi(a*10+x)}`};
+  }
+  if(sub===1){
+    // X,Y + Z,W  t.ex. 1,2 + 0,5
+    const aTi=R(1,4)*10+R(1,9),bTi=R(1,4)*10+R(1,9);
+    const sTi=aTi+bTi,td=aTi%10+bTi%10,carry=td>=10;
+    return{q:`Beräkna: &nbsp; <b>${fmtTi(aTi)} + ${fmtTi(bTi)}</b>`,type:'num',ans:sTi/10,
+      steps:[`Tiondelar: ${aTi%10} + ${bTi%10} = ${td}${carry?' → bär 1 till entalen':''}.`+
+             ` Ental: ${Math.floor(aTi/10)} + ${Math.floor(bTi/10)}${carry?` + 1`:''} = ${Math.floor(sTi/10)}.`],
+      final:`Svar: ${fmtTi(sTi)}`};
+  }
+  if(sub===2){
+    // Heltal − 0,X  t.ex. 2 − 0,3
+    const a=R(1,9),x=R(1,9);
+    const dTi=a*10-x;
+    return{q:`Beräkna: &nbsp; <b>${a} &minus; 0,${x}</b>`,type:'num',ans:dTi/10,
+      steps:[`${a} = ${a*10} tiondelar. &nbsp; ${a*10} &minus; ${x} = ${dTi} tiondelar.`],
+      final:`Svar: ${fmtTi(dTi)}`};
+  }
+  // X,Y − Z,W  t.ex. 1,7 − 0,5
+  let aTi,bTi;
+  do{const aI=R(1,9),aD=R(1,9),bI=R(0,aI),bD=R(1,9);aTi=aI*10+aD;bTi=bI*10+bD;}
+  while(aTi<=bTi);
+  const dTi=aTi-bTi;
+  return{q:`Beräkna: &nbsp; <b>${fmtTi(aTi)} &minus; ${fmtTi(bTi)}</b>`,type:'num',ans:dTi/10,
+    steps:[`${fmtTi(aTi)} = ${aTi} tiondelar. &nbsp; ${aTi} &minus; ${bTi} = ${dTi} tiondelar.`],
+    final:`Svar: ${fmtTi(dTi)}`};
+}
+
+function huvud2(){
+  const sub=pick([0,1]);
+  if(sub===0){
+    // 0,X × N  t.ex. 0,4 × 2
+    let x,n;
+    do{x=R(1,9);n=R(2,9);}while(x*n>99);
+    return{q:`Beräkna: &nbsp; <b>0,${x} × ${n}</b>`,type:'num',ans:x*n/10,
+      steps:[`0,${x} = ${x} tiondelar. &nbsp; ${x} × ${n} = ${x*n} tiondelar.`],
+      final:`Svar: ${fmtTi(x*n)}`};
+  }
+  // X,Y × N  t.ex. 1,2 × 4
+  let aTi,n;
+  do{aTi=R(1,4)*10+R(1,9);n=R(2,5);}while(aTi*n>99);
+  const resTi=aTi*n;
+  return{q:`Beräkna: &nbsp; <b>${fmtTi(aTi)} × ${n}</b>`,type:'num',ans:resTi/10,
+    steps:[`${fmtTi(aTi)} = ${aTi} tiondelar. &nbsp; ${aTi} × ${n} = ${resTi} tiondelar.`],
+    final:`Svar: ${fmtTi(resTi)}`};
+}
+
+function huvud3(){
+  const sub=pick([0,1,2,3]);
+  if(sub===0){
+    // Addition
+    const aTi=R(1,4)*10+R(1,9),bTi=R(1,4)*10+R(1,9);
+    const sTi=aTi+bTi;
+    return{q:`Beräkna: &nbsp; <b>${fmtTi(aTi)} + ${fmtTi(bTi)}</b>`,type:'num',ans:sTi/10,
+      steps:[`${aTi} tiondelar + ${bTi} tiondelar = ${sTi} tiondelar.`],
+      final:`Svar: ${fmtTi(sTi)}`};
+  }
+  if(sub===1){
+    // Subtraktion
+    let aTi,bTi;
+    do{const aI=R(2,9),aD=R(1,9),bI=R(1,aI),bD=R(1,9);aTi=aI*10+aD;bTi=bI*10+bD;}
+    while(aTi<=bTi);
+    const dTi=aTi-bTi;
+    return{q:`Beräkna: &nbsp; <b>${fmtTi(aTi)} &minus; ${fmtTi(bTi)}</b>`,type:'num',ans:dTi/10,
+      steps:[`${aTi} tiondelar &minus; ${bTi} tiondelar = ${dTi} tiondelar.`],
+      final:`Svar: ${fmtTi(dTi)}`};
+  }
+  if(sub===2){
+    // Multiplikation
+    let aTi,n;
+    do{aTi=R(1,4)*10+R(1,9);n=R(2,9);}while(aTi*n>99);
+    return{q:`Beräkna: &nbsp; <b>${fmtTi(aTi)} × ${n}</b>`,type:'num',ans:aTi*n/10,
+      steps:[`${aTi} tiondelar × ${n} = ${aTi*n} tiondelar.`],
+      final:`Svar: ${fmtTi(aTi*n)}`};
+  }
+  // Division  t.ex. 0,8 ÷ 2
+  const qTi=R(1,9),n=R(2,9);
+  const divTi=qTi*n;
+  return{q:`Beräkna: &nbsp; <b>${fmtTi(divTi)} ÷ ${n}</b>`,type:'num',ans:qTi/10,
+    steps:[`${fmtTi(divTi)} = ${divTi} tiondelar. &nbsp; ${divTi} ÷ ${n} = ${qTi} tiondelar.`],
+    final:`Svar: ${fmtTi(qTi)}`};
+}
+
 function posTabell2(aH,bH){
   const aS=fmtDec(aH),bS=fmtDec(bH);
   const pd=s=>{
@@ -1552,9 +1649,22 @@ ${mulTabell(2340,1,3,7020)}
     <line x1="22" y1="5"  x2="17" y2="15" stroke="currentColor" stroke-width="2"/>
   </svg>`,
   name:'Huvudräkning med decimaltal',icon:'0,2×',c:'#664a7a',cl:'#e3d7ea',
-  lv:[[platshallare],[platshallare],[platshallare]],
+  lv:[[huvud1],[huvud2],[huvud3]],
   levels:{n:5,names:['Addition och subtraktion','Multiplikation','Alla räknesätt']},
-  theory:`<h3>Huvudräkning med decimaltal</h3><p>Teori tillkommer.</p>`},
+  theory:`<h3>Huvudräkning med decimaltal</h3>
+<p>Tricket är att <b>tänka i tiondelar</b> – då räknar du med hela tal!</p>
+<div class="ex"><b>Addition och subtraktion</b><br>
+1,2 + 0,5 → tiondelar: 2 + 5 = 7, ental: 1 + 0 = 1 → <b>1,7</b><br>
+2 − 0,3 → 20 tiondelar − 3 tiondelar = 17 tiondelar = <b>1,7</b>
+</div>
+<div class="ex"><b>Multiplikation</b><br>
+0,4 × 2 → 4 tiondelar × 2 = 8 tiondelar = <b>0,8</b><br>
+1,2 × 3 → 12 tiondelar × 3 = 36 tiondelar = <b>3,6</b>
+</div>
+<div class="ex"><b>Division</b><br>
+0,8 ÷ 2 → 8 tiondelar ÷ 2 = 4 tiondelar = <b>0,4</b><br>
+1,2 ÷ 4 → 12 tiondelar ÷ 4 = 3 tiondelar = <b>0,3</b>
+</div>`},
 
 ];
 
