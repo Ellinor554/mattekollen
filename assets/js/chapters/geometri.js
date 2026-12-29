@@ -916,26 +916,26 @@ const TOPICS=[
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0">
   <div style="background:#fff;border:1.5px solid #c9a898;border-radius:8px;padding:10px 14px;min-width:140px">
     <div style="font-size:11px;color:#8a5c4a;font-weight:600;margin-bottom:4px">Rektangel</div>
-    <svg viewBox="0 0 110 60" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
-      <rect x="12" y="8" width="86" height="38" fill="rgba(138,92,74,0.08)" stroke="#8a5c4a" stroke-width="1.5"/>
-      <text x="55" y="6" font-size="9" fill="#8a5c4a" text-anchor="middle">l</text>
-      <text x="5" y="28" font-size="9" fill="#8a5c4a" dominant-baseline="middle">b</text>
+    <svg viewBox="0 0 110 70" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <rect x="12" y="14" width="86" height="38" fill="rgba(138,92,74,0.08)" stroke="#8a5c4a" stroke-width="1.5"/>
+      <text x="55" y="10" font-size="9" fill="#8a5c4a" text-anchor="middle">l</text>
+      <text x="5" y="34" font-size="9" fill="#8a5c4a" dominant-baseline="middle">b</text>
     </svg>
     <div style="font-size:13px;font-weight:600;color:#8a5c4a">O = 2 × (l + b)</div>
   </div>
   <div style="background:#fff;border:1.5px solid #c9a898;border-radius:8px;padding:10px 14px;min-width:140px">
     <div style="font-size:11px;color:#8a5c4a;font-weight:600;margin-bottom:4px">Kvadrat</div>
-    <svg viewBox="0 0 70 60" style="width:70px;display:block;margin:4px auto 6px" aria-hidden="true">
-      <rect x="10" y="6" width="46" height="46" fill="rgba(138,92,74,0.08)" stroke="#8a5c4a" stroke-width="1.5"/>
-      <text x="33" y="4" font-size="9" fill="#8a5c4a" text-anchor="middle">s</text>
+    <svg viewBox="0 0 70 70" style="width:70px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <rect x="10" y="14" width="46" height="46" fill="rgba(138,92,74,0.08)" stroke="#8a5c4a" stroke-width="1.5"/>
+      <text x="33" y="10" font-size="9" fill="#8a5c4a" text-anchor="middle">s</text>
     </svg>
     <div style="font-size:13px;font-weight:600;color:#8a5c4a">O = 4 × s</div>
   </div>
   <div style="background:#fff;border:1.5px solid #c9a898;border-radius:8px;padding:10px 14px;min-width:140px">
     <div style="font-size:11px;color:#8a5c4a;font-weight:600;margin-bottom:4px">Triangel</div>
-    <svg viewBox="0 0 110 60" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
+    <svg viewBox="0 0 110 72" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
       <polygon points="15,54 95,54 55,8" fill="rgba(138,92,74,0.08)" stroke="#8a5c4a" stroke-width="1.5" stroke-linejoin="round"/>
-      <text x="55" y="61" font-size="9" fill="#8a5c4a" text-anchor="middle">a</text>
+      <text x="55" y="68" font-size="9" fill="#8a5c4a" text-anchor="middle">a</text>
       <text x="81" y="35" font-size="9" fill="#8a5c4a" text-anchor="start">b</text>
       <text x="29" y="35" font-size="9" fill="#8a5c4a" text-anchor="end">c</text>
     </svg>
@@ -967,28 +967,28 @@ O = 4 × 5 = <strong>20 cm</strong></p>`},
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0">
   <div style="background:#fff;border:1.5px solid #90b4c2;border-radius:8px;padding:10px 14px;min-width:140px">
     <div style="font-size:11px;color:#4a6b7a;font-weight:600;margin-bottom:4px">Rektangel</div>
-    <svg viewBox="0 0 110 60" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
-      <rect x="12" y="10" width="86" height="38" fill="rgba(74,107,122,0.12)" stroke="#4a6b7a" stroke-width="1.5"/>
-      <text x="55" y="8" font-size="9" fill="#4a6b7a" text-anchor="middle">l</text>
-      <text x="5" y="30" font-size="9" fill="#4a6b7a" dominant-baseline="middle">b</text>
+    <svg viewBox="0 0 110 70" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <rect x="12" y="14" width="86" height="38" fill="rgba(74,107,122,0.12)" stroke="#4a6b7a" stroke-width="1.5"/>
+      <text x="55" y="10" font-size="9" fill="#4a6b7a" text-anchor="middle">l</text>
+      <text x="5" y="34" font-size="9" fill="#4a6b7a" dominant-baseline="middle">b</text>
     </svg>
     <div style="font-size:13px;font-weight:600;color:#4a6b7a">A = l × b</div>
   </div>
   <div style="background:#fff;border:1.5px solid #90b4c2;border-radius:8px;padding:10px 14px;min-width:140px">
     <div style="font-size:11px;color:#4a6b7a;font-weight:600;margin-bottom:4px">Kvadrat</div>
-    <svg viewBox="0 0 70 60" style="width:70px;display:block;margin:4px auto 6px" aria-hidden="true">
-      <rect x="10" y="6" width="46" height="46" fill="rgba(74,107,122,0.12)" stroke="#4a6b7a" stroke-width="1.5"/>
-      <text x="33" y="4" font-size="9" fill="#4a6b7a" text-anchor="middle">s</text>
+    <svg viewBox="0 0 70 70" style="width:70px;display:block;margin:4px auto 6px" aria-hidden="true">
+      <rect x="10" y="14" width="46" height="46" fill="rgba(74,107,122,0.12)" stroke="#4a6b7a" stroke-width="1.5"/>
+      <text x="33" y="10" font-size="9" fill="#4a6b7a" text-anchor="middle">s</text>
     </svg>
     <div style="font-size:13px;font-weight:600;color:#4a6b7a">A = s × s</div>
   </div>
   <div style="background:#fff;border:1.5px solid #90b4c2;border-radius:8px;padding:10px 14px;min-width:140px">
     <div style="font-size:11px;color:#4a6b7a;font-weight:600;margin-bottom:4px">Triangel</div>
-    <svg viewBox="0 0 110 68" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
+    <svg viewBox="0 0 110 76" style="width:110px;display:block;margin:4px auto 6px" aria-hidden="true">
       <polygon points="15,56 95,56 65,10" fill="rgba(74,107,122,0.12)" stroke="#4a6b7a" stroke-width="1.5" stroke-linejoin="round"/>
       <line x1="65" y1="10" x2="65" y2="56" stroke="#4a6b7a" stroke-width="1" stroke-dasharray="3,2"/>
       <polyline points="61,56 61,52 65,52" fill="none" stroke="#4a6b7a" stroke-width="1"/>
-      <text x="48" y="65" font-size="9" fill="#4a6b7a" text-anchor="middle">b</text>
+      <text x="48" y="72" font-size="9" fill="#4a6b7a" text-anchor="middle">b</text>
       <text x="72" y="35" font-size="9" fill="#4a6b7a" dominant-baseline="middle">h</text>
     </svg>
     <div style="font-size:13px;font-weight:600;color:#4a6b7a">A = (b × h) ÷ 2</div>
@@ -1030,11 +1030,11 @@ O = 4 × 5 = <strong>20 cm</strong></p>`},
   </div>
   <div style="background:#fff;border:1.5px solid #b09ac4;border-radius:8px;padding:10px 14px;min-width:140px">
     <div style="font-size:11px;color:#664a7a;font-weight:600;margin-bottom:4px">Kub</div>
-    <svg viewBox="0 0 100 78" style="width:100px;display:block;margin:4px auto 6px" aria-hidden="true">
+    <svg viewBox="0 0 100 84" style="width:100px;display:block;margin:4px auto 6px" aria-hidden="true">
       <polygon points="20,22 64,22 64,66 20,66" fill="rgba(102,74,122,0.08)" stroke="#664a7a" stroke-width="1.5"/>
       <polygon points="20,22 36,8 80,8 64,22"   fill="rgba(102,74,122,0.14)" stroke="#664a7a" stroke-width="1.5"/>
       <polygon points="64,22 80,8 80,52 64,66"  fill="rgba(102,74,122,0.11)" stroke="#664a7a" stroke-width="1.5"/>
-      <text x="42" y="75" font-size="9" fill="#664a7a" text-anchor="middle">s</text>
+      <text x="42" y="80" font-size="9" fill="#664a7a" text-anchor="middle">s</text>
     </svg>
     <div style="font-size:13px;font-weight:600;color:#664a7a">V = s × s × s</div>
   </div>
