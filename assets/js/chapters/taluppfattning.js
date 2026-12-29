@@ -884,16 +884,33 @@ function uppstMul2(){
 }
 
 /* Niv\xe5 3 \u2013 Tv\xe5 decimaler */
+/* Nivå 3 – Två decimaler, inga minnessiffror */
 function uppstMul3(){
-  let aN,m,prodN;
+  let aN,m;
+  m=R(2,4);
+  const maxD=Math.floor(9/m);
+  const Hu=R(1,maxD),Ti=R(1,maxD),E=R(1,maxD),T=R(1,Math.min(maxD,5));
+  aN=T*1000+E*100+Ti*10+Hu;
+  const prodN=aN*m;
+  const prodS=fmtDec(prodN);
+  return{q:`Beräkna:${mulTabell(aN,2,m,null,true)}`,
+    type:'cells',ans:prodS,show:prodS,
+    steps:[...mulStepText(aN,2,m),mulTabell(aN,2,m,prodN)],
+    final:`Svar: ${prodS}`};
+}
+
+/* Nivå 4 – Två decimaler, med minnessiffror */
+function uppstMul4(){
+  let aN,m,prodN,hasCarry;
   do {
-    m=R(2,6);
+    m=R(3,7);
     const Hu=R(1,9),Ti=R(1,9),E=R(1,9),T=R(1,5);
     aN=T*1000+E*100+Ti*10+Hu;
     prodN=aN*m;
-  } while(prodN>99999);
+    hasCarry=Hu*m>=10||Ti*m>=10||E*m>=10||T*m>=10;
+  } while(!hasCarry||prodN>99999);
   const prodS=fmtDec(prodN);
-  return{q:`Ber\xe4kna:${mulTabell(aN,2,m,null,true)}`,
+  return{q:`Beräkna:${mulTabell(aN,2,m,null,true)}`,
     type:'cells',ans:prodS,show:prodS,
     steps:[...mulStepText(aN,2,m),mulTabell(aN,2,m,prodN)],
     final:`Svar: ${prodS}`};
@@ -1456,8 +1473,8 @@ ${oppstTabell(4253,1876,2,2,2377,'-')}
     <line x1="27" y1="5" x2="22" y2="10" stroke="currentColor" stroke-width="2"/>
   </svg>`,
   name:'Uppställning: Multiplikation',icon:'×',c:'#664a7a',cl:'#e3d7ea',
-  lv:[[uppstMul1],[uppstMul2],[uppstMul3]],
-  levels:{n:5,names:['En decimal','Med minnessiffra','Två decimaler']},
+  lv:[[uppstMul1],[uppstMul2],[uppstMul3],[uppstMul4]],
+  levels:{n:5,names:['En decimal','En dec., minnessiffra','Två decimaler','Två dec., minnessiffra']},
   theory:`<h3>Multiplikation med uppställning</h3>
 <p>Multiplicera varje siffra för sig, börja från höger. Räkna antalet decimaler – svaret får lika många.</p>
 ${mulTabell(2340,1,3,7020)}
@@ -1468,6 +1485,15 @@ ${mulTabell(2340,1,3,7020)}
   <li>Ental: 3 &times; 3 + 1 (minnessiffra) = 10 &rarr; skriv 0, för över 1</li>
   <li>Tiotal: 2 &times; 3 + 1 (minnessiffra) = 7 &rarr; skriv 7</li>
   <li>1 decimal i uppgiften &rarr; 1 decimal i svaret: 70,2</li>
+</ul>
+<h3>Två decimaler (hundradelar)</h3>
+<p>Samma metod – börja från hundradelskolumnen längst till höger.</p>
+${mulTabell(234,2,3,702)}
+<ul>
+  <li>Hundradel: 4 &times; 3 = 12 &rarr; skriv 2, för över 1</li>
+  <li>Tiondel: 3 &times; 3 + 1 (minnessiffra) = 10 &rarr; skriv 0, för över 1</li>
+  <li>Ental: 2 &times; 3 + 1 (minnessiffra) = 7 &rarr; skriv 7</li>
+  <li>2 decimaler i uppgiften &rarr; 2 decimaler i svaret: 7,02</li>
 </ul>`},
 
  {id:'uppst-div',
