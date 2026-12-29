@@ -404,31 +404,31 @@ function vinklarBlandad(){
 
 function rektSVG(l,b){
   const col='#8a5c4a';
-  return `<div class="vis"><svg viewBox="0 0 110 70" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
-    <rect x="18" y="14" width="74" height="36" fill="rgba(138,92,74,0.08)" stroke="#888" stroke-width="1.5"/>
-    <text x="55" y="11" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
-    <text x="55" y="62" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
-    <text x="11" y="32" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
-    <text x="99" y="32" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
+  return `<div class="vis"><svg viewBox="0 0 120 76" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="20" y="18" width="80" height="40" fill="rgba(138,92,74,0.08)" stroke="#888" stroke-width="1.5"/>
+    <text x="60" y="13" font-size="10" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="60" y="72" font-size="10" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="12" y="38" font-size="10" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
+    <text x="108" y="38" font-size="10" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
   </svg></div>`;
 }
 
 function triSVG(a,b,c){
   const col='#8a5c4a';
-  return `<div class="vis"><svg viewBox="0 0 110 72" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+  return `<div class="vis"><svg viewBox="0 0 120 86" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
     <polygon points="15,62 95,62 55,12" fill="rgba(138,92,74,0.08)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
-    <text x="55" y="70" font-size="9" fill="${col}" text-anchor="middle">${a}</text>
-    <text x="82" y="40" font-size="9" fill="${col}" text-anchor="start">${b}</text>
-    <text x="28" y="40" font-size="9" fill="${col}" text-anchor="end">${c}</text>
+    <text x="55" y="78" font-size="10" fill="${col}" text-anchor="middle">${a}</text>
+    <text x="88" y="40" font-size="10" fill="${col}" text-anchor="start">${b}</text>
+    <text x="22" y="40" font-size="10" fill="${col}" text-anchor="end">${c}</text>
   </svg></div>`;
 }
 
 function kvadSVG(s){
   const col='#8a5c4a';
-  return `<div class="vis"><svg viewBox="0 0 80 68" style="max-width:150px;display:block;margin:8px auto" aria-hidden="true">
-    <rect x="12" y="8" width="50" height="50" fill="rgba(138,92,74,0.08)" stroke="#888" stroke-width="1.5"/>
-    <text x="37" y="6" font-size="9" fill="${col}" text-anchor="middle">${s}</text>
-    <text x="67" y="34" font-size="9" fill="${col}" dominant-baseline="middle">${s}</text>
+  return `<div class="vis"><svg viewBox="0 0 90 86" style="max-width:160px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="13" y="20" width="52" height="52" fill="rgba(138,92,74,0.08)" stroke="#888" stroke-width="1.5"/>
+    <text x="39" y="14" font-size="10" fill="${col}" text-anchor="middle">${s}</text>
+    <text x="75" y="46" font-size="10" fill="${col}" dominant-baseline="middle">${s}</text>
   </svg></div>`;
 }
 
@@ -501,32 +501,32 @@ function omkretBlandad(){
 
 function rektAreaSVG(l,b){
   const col='#4a6b7a';
-  return `<div class="vis"><svg viewBox="0 0 110 70" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
-    <rect x="18" y="14" width="74" height="36" fill="rgba(74,107,122,0.10)" stroke="#888" stroke-width="1.5"/>
-    <text x="55" y="11" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
-    <text x="55" y="62" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
-    <text x="11" y="32" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
-    <text x="99" y="32" font-size="9" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
+  return `<div class="vis"><svg viewBox="0 0 120 76" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="20" y="18" width="80" height="40" fill="rgba(74,107,122,0.10)" stroke="#888" stroke-width="1.5"/>
+    <text x="60" y="13" font-size="10" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="60" y="72" font-size="10" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="12" y="38" font-size="10" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
+    <text x="108" y="38" font-size="10" fill="${col}" text-anchor="middle" dominant-baseline="middle">${b}</text>
   </svg></div>`;
 }
 
 function kvadAreaSVG(s){
   const col='#4a6b7a';
-  return `<div class="vis"><svg viewBox="0 0 80 68" style="max-width:150px;display:block;margin:8px auto" aria-hidden="true">
-    <rect x="12" y="8" width="50" height="50" fill="rgba(74,107,122,0.10)" stroke="#888" stroke-width="1.5"/>
-    <text x="37" y="6" font-size="9" fill="${col}" text-anchor="middle">${s}</text>
-    <text x="67" y="34" font-size="9" fill="${col}" dominant-baseline="middle">${s}</text>
+  return `<div class="vis"><svg viewBox="0 0 90 86" style="max-width:160px;display:block;margin:8px auto" aria-hidden="true">
+    <rect x="13" y="20" width="52" height="52" fill="rgba(74,107,122,0.10)" stroke="#888" stroke-width="1.5"/>
+    <text x="39" y="14" font-size="10" fill="${col}" text-anchor="middle">${s}</text>
+    <text x="75" y="46" font-size="10" fill="${col}" dominant-baseline="middle">${s}</text>
   </svg></div>`;
 }
 
 function triAreaSVG(b,h){
   const col='#4a6b7a';
-  return `<div class="vis"><svg viewBox="0 0 110 72" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+  return `<div class="vis"><svg viewBox="0 0 120 82" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
     <polygon points="20,60 90,60 65,15" fill="rgba(74,107,122,0.10)" stroke="#888" stroke-width="1.5" stroke-linejoin="round"/>
     <line x1="65" y1="15" x2="65" y2="60" stroke="${col}" stroke-width="1" stroke-dasharray="3,2"/>
     <polyline points="61,60 61,56 65,56" fill="none" stroke="${col}" stroke-width="1"/>
-    <text x="52" y="69" font-size="9" fill="${col}" text-anchor="middle">${b}</text>
-    <text x="72" y="39" font-size="9" fill="${col}" dominant-baseline="middle">${h}</text>
+    <text x="52" y="76" font-size="10" fill="${col}" text-anchor="middle">${b}</text>
+    <text x="82" y="39" font-size="10" fill="${col}" dominant-baseline="middle">${h}</text>
   </svg></div>`;
 }
 
@@ -603,13 +603,13 @@ function ratblockSVG(l,b,h){
   /* Front: (16,28)-(74,28)-(74,64)-(16,64)  Depth: dx=18,dy=14
      Top:   (16,28)-(34,14)-(92,14)-(74,28)
      Right: (74,28)-(92,14)-(92,50)-(74,64)  */
-  return `<div class="vis"><svg viewBox="0 0 108 78" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
+  return `<div class="vis"><svg viewBox="0 0 112 84" style="max-width:200px;display:block;margin:8px auto" aria-hidden="true">
     <polygon points="16,28 74,28 74,64 16,64" fill="rgba(102,74,122,0.08)" stroke="#888" stroke-width="1.5"/>
     <polygon points="16,28 34,14 92,14 74,28" fill="rgba(102,74,122,0.14)" stroke="#888" stroke-width="1.5"/>
     <polygon points="74,28 92,14 92,50 74,64" fill="rgba(102,74,122,0.11)" stroke="#888" stroke-width="1.5"/>
-    <text x="45" y="74" font-size="9" fill="${col}" text-anchor="middle">${l}</text>
-    <text x="63" y="11" font-size="9" fill="${col}" text-anchor="middle">${b}</text>
-    <text x="9"  y="46" font-size="9" fill="${col}" dominant-baseline="middle" text-anchor="middle">${h}</text>
+    <text x="45" y="78" font-size="10" fill="${col}" text-anchor="middle">${l}</text>
+    <text x="97" y="21" font-size="10" fill="${col}" text-anchor="start" dominant-baseline="middle">${b}</text>
+    <text x="12" y="46" font-size="10" fill="${col}" dominant-baseline="middle" text-anchor="middle">${h}</text>
   </svg></div>`;
 }
 
@@ -618,11 +618,11 @@ function kubSVG(s){
   /* Front: (20,22)-(64,22)-(64,66)-(20,66)  44×44 square face  Depth: dx=16,dy=14
      Top:   (20,22)-(36,8)-(80,8)-(64,22)
      Right: (64,22)-(80,8)-(80,52)-(64,66)  */
-  return `<div class="vis"><svg viewBox="0 0 100 78" style="max-width:180px;display:block;margin:8px auto" aria-hidden="true">
+  return `<div class="vis"><svg viewBox="0 0 100 84" style="max-width:180px;display:block;margin:8px auto" aria-hidden="true">
     <polygon points="20,22 64,22 64,66 20,66" fill="rgba(102,74,122,0.08)" stroke="#888" stroke-width="1.5"/>
     <polygon points="20,22 36,8 80,8 64,22"   fill="rgba(102,74,122,0.14)" stroke="#888" stroke-width="1.5"/>
     <polygon points="64,22 80,8 80,52 64,66"  fill="rgba(102,74,122,0.11)" stroke="#888" stroke-width="1.5"/>
-    <text x="42" y="75" font-size="9" fill="${col}" text-anchor="middle">${s}</text>
+    <text x="42" y="80" font-size="10" fill="${col}" text-anchor="middle">${s}</text>
   </svg></div>`;
 }
 
@@ -1018,12 +1018,12 @@ O = 4 × 5 = <strong>20 cm</strong></p>`},
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0">
   <div style="background:#fff;border:1.5px solid #b09ac4;border-radius:8px;padding:10px 14px;min-width:160px">
     <div style="font-size:11px;color:#664a7a;font-weight:600;margin-bottom:4px">Rätblock</div>
-    <svg viewBox="0 0 108 78" style="width:108px;display:block;margin:4px auto 6px" aria-hidden="true">
+    <svg viewBox="0 0 118 80" style="width:118px;display:block;margin:4px auto 6px" aria-hidden="true">
       <polygon points="16,28 74,28 74,64 16,64" fill="rgba(102,74,122,0.08)" stroke="#664a7a" stroke-width="1.5"/>
       <polygon points="16,28 34,14 92,14 74,28" fill="rgba(102,74,122,0.14)" stroke="#664a7a" stroke-width="1.5"/>
       <polygon points="74,28 92,14 92,50 74,64" fill="rgba(102,74,122,0.11)" stroke="#664a7a" stroke-width="1.5"/>
-      <text x="45" y="74" font-size="9" fill="#664a7a" text-anchor="middle">l</text>
-      <text x="63" y="11" font-size="9" fill="#664a7a" text-anchor="middle">b</text>
+      <text x="45" y="76" font-size="9" fill="#664a7a" text-anchor="middle">l</text>
+      <text x="97" y="21" font-size="9" fill="#664a7a" text-anchor="start" dominant-baseline="middle">b</text>
       <text x="9"  y="46" font-size="9" fill="#664a7a" dominant-baseline="middle" text-anchor="middle">h</text>
     </svg>
     <div style="font-size:13px;font-weight:600;color:#664a7a">V = l × b × h</div>
