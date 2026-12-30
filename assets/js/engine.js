@@ -166,8 +166,9 @@ function loadP(){try{const d=JSON.parse(localStorage.getItem(PKEY)||'null');if(d
 function saveP(d){memStore.d=d;try{localStorage.setItem(PKEY,JSON.stringify(d));}catch(e){}}
 function dayKey(t){const d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function dayOf(d,k){return d.days[k]||(d.days[k]={practice:{},tests:[]});}
-function logPractice(topic,lvl){const d=loadP(),day=dayOf(d,dayKey()),key=CH.id+'/'+topic,e=day.practice[key]||(day.practice[key]={right:0,lvl:1});e.right++;e.lvl=Math.max(e.lvl,lvl);saveP(d);}
-function logLevel(topic,lvl){const d=loadP(),day=dayOf(d,dayKey()),key=CH.id+'/'+topic,e=day.practice[key]||(day.practice[key]={right:0,lvl:1});e.lvl=Math.max(e.lvl,lvl);saveP(d);}
+function logPractice(topic,lvl){const d=loadP(),day=dayOf(d,dayKey()),key=CH.id+'/'+topic,e=day.practice[key]||(day.practice[key]={right:0,tried:0,lvl:1});e.right++;e.lvl=Math.max(e.lvl,lvl);saveP(d);}
+function logLevel(topic,lvl){const d=loadP(),day=dayOf(d,dayKey()),key=CH.id+'/'+topic,e=day.practice[key]||(day.practice[key]={right:0,tried:0,lvl:1});e.lvl=Math.max(e.lvl,lvl);saveP(d);}
+function logAttempt(topic){const d=loadP(),day=dayOf(d,dayKey()),key=CH.id+'/'+topic,e=day.practice[key]||(day.practice[key]={right:0,tried:0,lvl:1});e.tried=(e.tried||0)+1;saveP(d);}
 function logTest(kind,ids,score,total,per){const d=loadP();dayOf(d,dayKey()).tests.push({ch:CH.id,kind,ids,score,total,per,t:Date.now()});saveP(d);}
 const passed=(a,b)=>b>0&&a/b>=PASS-1e-9;
 
@@ -298,7 +299,7 @@ function doCheck(){if(S.solved)return;const a=document.getElementById('ans'),fb=
   }else{inputVal=a.value;}
   const r=check(S.task,inputVal);
   if(r.ok===null){fb.className='feedback info';fb.textContent=r.msg;return;}
-  if(!S.attempted){S.attempted=true;S.tried++;}
+  if(!S.attempted){S.attempted=true;S.tried++;logAttempt(S.topic);}
   if(r.ok){S.solved=true;if(isCells){[...document.querySelectorAll('#q .cell-ans')].forEach(c=>{c.disabled=true;c.style.background='#d4f7d4';});}else{a.className='ans ok';a.readOnly=true;}
     if(!S.usedHelp&&S.streak>=0){S.streak++;}S.right++;if(!S.usedHelp)logPractice(S.topic,S.lvl);
     fb.className='feedback ok';fb.innerHTML=pick(['Rätt!','Snyggt!','Helt rätt!','Bra jobbat!'])+(S.usedHelp?' Nu kan du prova en ny uppgift på egen hand.':' Tryck Enter för nästa uppgift.');
@@ -413,19 +414,19 @@ function renderProgress(grade){setColors({c:'#45765c',cl:'#e6eee6'});const d=loa
   const multi=chs.length>1;
   const best=(ch,f)=>{let b=null;keys.forEach(k=>d.days[k].tests.filter(t=>t.ch===ch&&f(t)).forEach(t=>{if(!b||t.score/t.total>b.score/b.total)b=t;}));return b;};
   const overview=chs.map(ch=>{const C=CHAPTERS[ch],started=[],not=[];
-    C.topics.forEach(T=>{let right=0,lvl=0;keys.forEach(k=>{const p=d.days[k].practice[ch+'/'+T.id];if(p){right+=p.right;lvl=Math.max(lvl,p.lvl);}});
+    C.topics.forEach(T=>{let right=0,tried=0,lvl=0;keys.forEach(k=>{const p=d.days[k].practice[ch+'/'+T.id];if(p){right+=p.right;tried+=(p.tried||p.right);lvl=Math.max(lvl,p.lvl);}});
       const b=best(ch,t=>t.kind==='forhor'&&t.ids.length===1&&t.ids[0]===T.id),nl=T.levels?T.levels.names.length:1;
       if(!right&&!lvl&&!b){not.push(T.name);return;}
       const st=b?(passed(b.score,b.total)?'<span class="pb ok">Godkänt</span>':'<span class="pb no">Inte godkänt än</span>'):'<span class="pb none">Inget förhör</span>';
       started.push(`<div class="pcard"><div class="pc-top"><span class="pc-ico" style="background:${T.cl};color:${T.c}" aria-hidden="true">${T.art||T.icon}</span>${st}</div>
         <b>${T.name}</b><div class="lvlbar" role="img" aria-label="Nivå ${lvl||0} av ${nl}">${[...Array(nl)].map((_,i)=>`<i class="${i<lvl?'f':''}"></i>`).join('')}</div>
-        <div class="pc-meta">${lvl?`Nivå ${lvl} av ${nl}`:'Ingen nivå än'} · ${right} rätt${b?` · Förhör ${b.score}/${b.total}`:''}</div></div>`);});
+        <div class="pc-meta">${lvl?`Nivå ${lvl} av ${nl}`:'Ingen nivå än'} · ${tried} gjorda · ${right} rätt${b?` · Förhör ${b.score}/${b.total}`:''}</div></div>`);});
     const bp=best(ch,t=>t.kind==='prov');
     const provCard=`<div class="pcard prov"><div class="pc-top"><span class="pc-ico" style="background:#4a3a31;color:#f3eee3" aria-hidden="true">${ICON.doc}</span>${bp?badge(bp.score,bp.total):'<span class="pb none">Inget prov</span>'}</div><b>Provläge</b><div class="pc-meta">${bp?`Bästa resultat ${bp.score} / ${bp.total}`:'Inte gjort än'}</div></div>`;
     return `<section class="p-chap"><h2>${esc(C.name)}</h2><div class="pgrid">${started.join('')}${provCard}${not.length?`<div class="pcard rest"><span class="kick">Inte påbörjade</span><p>${not.join(', ')}</p></div>`:''}</div></section>`;}).join('');
   const log=keys.map(k=>{const day=d.days[k],rows=[];
     chs.forEach(ch=>{const C=CHAPTERS[ch];C.topics.forEach(T=>{const p=day.practice[ch+'/'+T.id];
-      if(p)rows.push(`<span class="lg-k">Övning</span><span class="lg-n">${multi?esc(C.short||C.name)+' · ':''}${T.name}</span><span class="lg-v">${p.right} rätt${T.levels?` · nådde nivå ${p.lvl}`:''}</span>`);});});
+      if(p)rows.push(`<span class="lg-k">Övning</span><span class="lg-n">${multi?esc(C.short||C.name)+' · ':''}${T.name}</span><span class="lg-v">${p.tried||p.right} gjorda · ${p.right} rätt${T.levels?` · nådde nivå ${p.lvl}`:''}</span>`);});});
     day.tests.filter(t=>chs.includes(t.ch)).sort((a,b)=>a.t-b.t).forEach(t=>{const C=CHAPTERS[t.ch];
       const name=t.kind==='prov'?(t.ids.length===C.topics.length?'Alla områden':t.ids.map(i=>tName(t.ch,i)).join(', ')):tName(t.ch,t.ids[0]);
       const per=t.kind==='prov'?`<div class="lg-per">${Object.entries(t.per).map(([id,[a,b]])=>`${tName(t.ch,id)} ${a}/${b}`).join(' · ')}</div>`:'';
